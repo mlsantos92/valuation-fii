@@ -151,8 +151,13 @@ def _baixar_yahoo(simbolos: list[str]) -> pd.DataFrame:
     return yf.download(simbolos, period="10d", auto_adjust=False, progress=False, threads=True, group_by="column")
 
 
-def buscar_fechamentos_yahoo(tickers: list[str], baixar=_baixar_yahoo, lote: int = 100) -> pd.DataFrame:
-    """Fonte reserva: último fechamento de cada fundo no Yahoo Finance (código + ".SA"), sem cota mensal."""
+def buscar_fechamentos_yahoo(tickers: list[str], baixar=_baixar_yahoo, lote: int = 100, ate: date | None = None) -> pd.DataFrame:
+    """Fonte reserva: último fechamento de cada fundo no Yahoo Finance (código + ".SA"), sem cota mensal.
+
+    Só vale barra de dia útil até o último pregão encerrado: durante o pregão o Yahoo já traz
+    a barra parcial de hoje, que não é fechamento.
+    """
+    ate = ate or ultimo_pregao()
     linhas = []
     for i in range(0, len(tickers), lote):
         parte = tickers[i:i + lote]
@@ -168,6 +173,8 @@ def buscar_fechamentos_yahoo(tickers: list[str], baixar=_baixar_yahoo, lote: int
         for col in fech.columns:
             serie = pd.to_numeric(fech[col], errors="coerce").dropna()
             serie = serie[serie > 0]
+            dias = pd.DatetimeIndex(serie.index).tz_localize(None).normalize()
+            serie = serie[(dias.date <= ate) & (dias.dayofweek < 5)]
             if serie.empty:
                 continue
             linhas.append({"ticker": str(col).removesuffix(".SA").upper(),

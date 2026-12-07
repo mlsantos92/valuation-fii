@@ -135,6 +135,14 @@ def test_yahoo_pega_o_ultimo_fechamento_valido():
     from valuation_fii.precos import buscar_fechamentos_yahoo
     idx = pd.to_datetime(["2026-12-03", "2026-12-04"])
     fake = pd.concat({"Close": pd.DataFrame({"AAAA11.SA": [10.0, 10.5], "BBBB11.SA": [8.0, float("nan")]}, index=idx)}, axis=1)
-    out = buscar_fechamentos_yahoo(["AAAA11", "BBBB11"], baixar=lambda s: fake).set_index("ticker")
+    out = buscar_fechamentos_yahoo(["AAAA11", "BBBB11"], baixar=lambda s: fake, ate=date(2026, 12, 4)).set_index("ticker")
     assert out.loc["AAAA11", "preco"] == 10.5 and out.loc["AAAA11", "data"] == "2026-12-04"
     assert out.loc["BBBB11", "data"] == "2026-12-03"
+
+
+def test_yahoo_ignora_barra_parcial_do_pregao_em_andamento():
+    from valuation_fii.precos import buscar_fechamentos_yahoo
+    idx = pd.to_datetime(["2026-12-04", "2026-12-06", "2026-12-07"])
+    fake = pd.concat({"Close": pd.DataFrame({"AAAA11.SA": [10.0, 10.1, 10.2]}, index=idx)}, axis=1)
+    out = buscar_fechamentos_yahoo(["AAAA11"], baixar=lambda s: fake, ate=date(2026, 12, 4))
+    assert out.iloc[0].data == "2026-12-04" and out.iloc[0].preco == 10.0
