@@ -30,31 +30,47 @@ def main() -> int:
     # todos os fundos negociados: o painel mostra só os líquidos, mas a consulta aceita qualquer código
     ajustes = carregar_ajustes()
     fundos = aplicar_ajustes(carregar_fundos(), ajustes)
-    tickers = sorted(fundos.index)
     liquidos = set(so_liquidos(fundos).index)
+    # a cota gratuita da brapi (15 mil consultas por mês) não cobre todos os fundos duas vezes por dia:
+    # de manhã só os do painel; à noite (ou com TODOS=1) todos, para o campo de consulta
+    todos = os.environ.get("TODOS") == "1" or datetime.now(BRT).hour >= 15
+    tickers = sorted(fundos.index) if todos else sorted(liquidos)
+    anterior = pd.read_csv(SAIDA, dtype={"data": str}) if SAIDA.exists() else pd.DataFrame(columns=["ticker", "data", "preco"])
+
+    def falha(msg: str) -> int:
+        # o arquivo de preços anterior fica como está; o selo mostra que a atualização falhou
+        print(f"falha na busca: {msg}", file=sys.stderr)
+        STATUS.write_text(json.dumps({"status": "falha", "erro": msg, "gerado_em": datetime.now(BRT).strftime("%Y-%m-%d %H:%M")},
+                                     ensure_ascii=False, indent=2))
+        return 1
+
     try:
         fech = buscar_fechamentos(tickers, token)
     except Exception as e:  # rede, limite de uso ou token inválido
-        print(f"falha na busca: {e}", file=sys.stderr)
-        STATUS.write_text(json.dumps({"status": "falha", "erro": str(e)[:200]}, ensure_ascii=False, indent=2))
-        return 1
+        return falha(str(e)[:200])
+    if fech.empty:
+        return falha("nenhuma cotação retornada")
+    if not todos and len(anterior):   # os demais fundos ficam com o último preço consultado
+        fech = pd.concat([anterior[~anterior.ticker.isin(fech.ticker)], fech], ignore_index=True)
     fech.to_csv(SAIDA, index=False)
     cot = cotacoes_para_busca(fech)
     for antigo, novo in ajustes["renomear"].items():  # o código antigo também consulta o novo
         if novo in cot:
             cot[antigo] = cot[novo]
     COTACOES.write_text(json.dumps(cot, ensure_ascii=False), encoding="utf-8")
-    com_liquidos = set(fech.ticker) & liquidos
+    hoje = fech[fech.ticker.isin(tickers)]
+    com_liquidos = set(hoje.ticker) & liquidos
     STATUS.write_text(json.dumps({
         "status": "ok",
         "consultados": len(tickers),
+        "todos": todos,
         "com_cotacao": len(fech),
         "liquidos": len(liquidos),
         "sem_cotacao_liquidos": len(liquidos - com_liquidos),
         "data_mais_recente": fech.data.max() if len(fech) else None,
         "gerado_em": datetime.now(BRT).strftime("%Y-%m-%d %H:%M"),
     }, ensure_ascii=False, indent=2))
-    print(f"{len(fech)} de {len(tickers)} tickers com cotação · data mais recente {fech.data.max()}")
+    print(f"{len(hoje)} de {len(tickers)} tickers com cotação · data mais recente {fech.data.max()}")
     return 0
 
 

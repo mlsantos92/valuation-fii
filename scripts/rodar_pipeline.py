@@ -25,7 +25,7 @@ fundos = aplicar_ajustes(carregar_fundos())
 FECH = RAW / "precos_fechamento.csv"
 status_fech = json.loads((RAW / "precos_status.json").read_text()) if (RAW / "precos_status.json").exists() else {}
 fech = pd.read_csv(FECH, dtype={"data": str}) if FECH.exists() else None
-if fech is not None:
+if fech is not None and len(fech):
     fundos = aplicar_fechamentos(fundos, fech)
 cfg = carregar_config()
 val = avaliar(fundos, cfg)
@@ -39,7 +39,7 @@ atualizou = status_fech.get("status") == "ok"
 falhas = int(status_fech.get("sem_cotacao_liquidos", 0)) if atualizou else 0
 # o selo olha só os fundos do painel (líquidos)
 liquidos = set(so_liquidos(fundos).index)
-selo_info = selo(fech[fech.ticker.isin(liquidos)] if atualizou else None, ultimo_pregao(),
+selo_info = selo(fech[fech.ticker.isin(liquidos)] if atualizou and fech is not None else None, ultimo_pregao(),
                  os.environ.get("TESTES_OK", "0") == "1", falhas)
 painel = json.loads((RAIZ / "docs" / "dados.json").read_text(encoding="utf-8"))
 painel["meta"]["selo"] = selo_info

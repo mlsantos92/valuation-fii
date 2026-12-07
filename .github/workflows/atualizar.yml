@@ -7,6 +7,11 @@ on:
     # 19:00 em Brasília (22:00 UTC), de segunda a sexta: usa o fechamento do próprio dia
     - cron: "0 22 * * 1-5"
   workflow_dispatch:
+    inputs:
+      todos:
+        description: "Consultar todos os fundos (não só os do painel)"
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -31,6 +36,7 @@ jobs:
       - name: Buscar fechamentos (brapi)
         env:
           BRAPI_TOKEN: ${{ secrets.BRAPI_TOKEN }}
+          TODOS: ${{ inputs.todos && '1' || '0' }}
         run: python scripts/atualizar_precos.py
         continue-on-error: true
 

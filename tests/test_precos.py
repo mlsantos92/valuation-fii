@@ -107,3 +107,25 @@ def test_ajustes_do_arquivo_cobrem_os_casos_informados():
 def test_selo_amarelo_com_cotacao_parcial_do_dia():
     fech = pd.DataFrame({"ticker": ["A"], "data": ["2026-11-10"], "preco": [1.0]})
     assert selo(fech, date(2026, 11, 9), True)["cor"] == "amarelo"
+
+
+def test_aplicar_fechamentos_com_arquivo_vazio_mantem_a_planilha():
+    df = pd.DataFrame({"preco_b3": [10.0]}, index=pd.Index(["AAAA11"], name="ticker"))
+    vazio = pd.DataFrame(columns=["ticker", "data", "preco"])
+    out = aplicar_fechamentos(df, vazio)
+    assert out.loc["AAAA11", "preco_b3"] == 10.0 and out.loc["AAAA11", "preco_fonte"] == "planilha"
+
+
+def test_cota_esgotada_para_a_busca_na_hora():
+    import urllib.error
+    import pytest
+    from valuation_fii.precos import LimiteBrapi
+    chamadas = []
+
+    def falso(tickers, token):
+        chamadas.append(tickers)
+        raise urllib.error.HTTPError("u", 429, "Too Many Requests", {}, None)
+
+    with pytest.raises(LimiteBrapi):
+        buscar_fechamentos(["AAAA11", "BBBB11", "CCCC11"], "tok", ler=falso)
+    assert len(chamadas) == 1

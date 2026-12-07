@@ -35,15 +35,37 @@ def _ler_lote(tickers: list[str], token: str) -> list[dict]:
         return json.loads(r.read().decode("utf-8")).get("results", [])
 
 
+def erro_brapi(erro: Exception) -> str:
+    """Código e mensagem de uma falha da brapi, para o log e o status."""
+    if isinstance(erro, urllib.error.HTTPError):
+        try:
+            corpo = erro.read().decode("utf-8", "ignore")[:200]
+        except Exception:
+            corpo = ""
+        return f"HTTP {erro.code} {corpo}".strip()
+    return f"{type(erro).__name__}: {erro}"[:200]
+
+
+class LimiteBrapi(RuntimeError):
+    """Token inválido ou cota do plano esgotada: não adianta seguir consultando."""
+
+
 def buscar_fechamentos(tickers: list[str], token: str, ler=_ler_lote) -> pd.DataFrame:
-    """Uma linha por ticker: preço e data do último negócio informado pela API."""
+    """Uma linha por ticker: preço e data do último negócio informado pela API.
+
+    Código inexistente (404) ou falha pontual não derrubam os demais. Token recusado (401/403)
+    ou cota esgotada (402/429) param a busca na hora com ``LimiteBrapi``.
+    """
     linhas = []
     for i in range(0, len(tickers), LOTE):
         lote = tickers[i:i + LOTE]
         try:
             resultados = ler(lote, token)
+        except urllib.error.HTTPError as erro:
+            if erro.code in (401, 402, 403, 429):
+                raise LimiteBrapi(erro_brapi(erro)) from erro
+            continue
         except (urllib.error.URLError, ValueError):
-            # um código inexistente (404) ou falha pontual não derruba os demais
             continue
         for r in resultados:
             preco = r.get("regularMarketPrice")
@@ -58,10 +80,15 @@ def buscar_fechamentos(tickers: list[str], token: str, ler=_ler_lote) -> pd.Data
 def aplicar_fechamentos(df: pd.DataFrame, fech: pd.DataFrame) -> pd.DataFrame:
     """Substitui preco_b3 pelo fechamento onde ele existe. Mantém o preço da planilha nos demais."""
     out = df.copy()
+    out["preco_fonte"] = "planilha"
+    out["data_preco"] = None
+    if fech is None or not len(fech):
+        return out
+    fech = fech.dropna(subset=["preco"]).drop_duplicates("ticker", keep="last")
     mapa = fech.set_index("ticker")
     tem = out.index.isin(mapa.index)
     out["preco_fonte"] = "planilha"
-    out.loc[tem, "preco_b3"] = mapa.loc[out.index[tem], "preco"].to_numpy()
+    out.loc[tem, "preco_b3"] = mapa.loc[out.index[tem], "preco"].astype(float).to_numpy()
     out.loc[tem, "preco_fonte"] = "fechamento"
     out["data_preco"] = None
     out.loc[tem, "data_preco"] = mapa.loc[out.index[tem], "data"].to_numpy()
