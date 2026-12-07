@@ -129,3 +129,12 @@ def test_cota_esgotada_para_a_busca_na_hora():
     with pytest.raises(LimiteBrapi):
         buscar_fechamentos(["AAAA11", "BBBB11", "CCCC11"], "tok", ler=falso)
     assert len(chamadas) == 1
+
+
+def test_yahoo_pega_o_ultimo_fechamento_valido():
+    from valuation_fii.precos import buscar_fechamentos_yahoo
+    idx = pd.to_datetime(["2026-12-03", "2026-12-04"])
+    fake = pd.concat({"Close": pd.DataFrame({"AAAA11.SA": [10.0, 10.5], "BBBB11.SA": [8.0, float("nan")]}, index=idx)}, axis=1)
+    out = buscar_fechamentos_yahoo(["AAAA11", "BBBB11"], baixar=lambda s: fake).set_index("ticker")
+    assert out.loc["AAAA11", "preco"] == 10.5 and out.loc["AAAA11", "data"] == "2026-12-04"
+    assert out.loc["BBBB11", "data"] == "2026-12-03"

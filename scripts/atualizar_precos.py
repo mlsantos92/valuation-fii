@@ -14,7 +14,7 @@ RAIZ = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(RAIZ / "src"))
 
 from valuation_fii.carga import RAW, carregar_fundos  # noqa: E402
-from valuation_fii.precos import BRT, aplicar_ajustes, buscar_fechamentos, carregar_ajustes, cotacoes_para_busca, so_liquidos  # noqa: E402
+from valuation_fii.precos import BRT, aplicar_ajustes, buscar_fechamentos, buscar_fechamentos_yahoo, carregar_ajustes, cotacoes_para_busca, so_liquidos  # noqa: E402
 import pandas as pd  # noqa: E402
 
 SAIDA = RAW / "precos_fechamento.csv"
@@ -24,9 +24,6 @@ COTACOES = RAIZ / "docs" / "cotacoes.json"  # lido pelo campo de consulta do pai
 
 def main() -> int:
     token = os.environ.get("BRAPI_TOKEN", "").strip()
-    if not token:
-        print("BRAPI_TOKEN não definido", file=sys.stderr)
-        return 1
     # todos os fundos negociados: o painel mostra só os líquidos, mas a consulta aceita qualquer código
     ajustes = carregar_ajustes()
     fundos = aplicar_ajustes(carregar_fundos(), ajustes)
@@ -44,12 +41,18 @@ def main() -> int:
                                      ensure_ascii=False, indent=2))
         return 1
 
+    # brapi primeiro; se a cota acabou ou nada voltou, Yahoo Finance como reserva
+    fonte, aviso = "brapi", None
     try:
-        fech = buscar_fechamentos(tickers, token)
+        fech = buscar_fechamentos(tickers, token) if token else buscar_fechamentos([], "")
     except Exception as e:  # rede, limite de uso ou token inválido
-        return falha(str(e)[:200])
+        aviso, fech = str(e)[:200], pd.DataFrame(columns=["ticker", "data", "preco"])
     if fech.empty:
-        return falha("nenhuma cotação retornada")
+        if aviso:
+            print(f"brapi indisponível: {aviso}", file=sys.stderr)
+        fonte, fech = "yahoo", buscar_fechamentos_yahoo(tickers)
+    if fech.empty:
+        return falha(aviso or "nenhuma cotação retornada")
     if not todos and len(anterior):   # os demais fundos ficam com o último preço consultado
         fech = pd.concat([anterior[~anterior.ticker.isin(fech.ticker)], fech], ignore_index=True)
     fech.to_csv(SAIDA, index=False)
@@ -62,6 +65,8 @@ def main() -> int:
     com_liquidos = set(hoje.ticker) & liquidos
     STATUS.write_text(json.dumps({
         "status": "ok",
+        "fonte": fonte,
+        "aviso_brapi": aviso,
         "consultados": len(tickers),
         "todos": todos,
         "com_cotacao": len(fech),
@@ -70,7 +75,7 @@ def main() -> int:
         "data_mais_recente": fech.data.max() if len(fech) else None,
         "gerado_em": datetime.now(BRT).strftime("%Y-%m-%d %H:%M"),
     }, ensure_ascii=False, indent=2))
-    print(f"{len(hoje)} de {len(tickers)} tickers com cotação · data mais recente {fech.data.max()}")
+    print(f"[{fonte}] {len(hoje)} de {len(tickers)} tickers com cotação · data mais recente {fech.data.max()}")
     return 0
 
 

@@ -144,3 +144,33 @@ def aplicar_ajustes(df: pd.DataFrame, ajustes: dict | None = None) -> pd.DataFra
     antigos = [t for t in a["renomear"] if t in out.index and a["renomear"][t] in out.index]
     out = out.drop(index=antigos)
     return out.rename(index=a["renomear"])
+
+
+def _baixar_yahoo(simbolos: list[str]) -> pd.DataFrame:
+    import yfinance as yf  # só no workflow; os testes injetam um leitor falso
+    return yf.download(simbolos, period="10d", auto_adjust=False, progress=False, threads=True, group_by="column")
+
+
+def buscar_fechamentos_yahoo(tickers: list[str], baixar=_baixar_yahoo, lote: int = 100) -> pd.DataFrame:
+    """Fonte reserva: último fechamento de cada fundo no Yahoo Finance (código + ".SA"), sem cota mensal."""
+    linhas = []
+    for i in range(0, len(tickers), lote):
+        parte = tickers[i:i + lote]
+        try:
+            dados = baixar([t + ".SA" for t in parte])
+        except Exception:
+            continue
+        if dados is None or dados.empty or "Close" not in dados:
+            continue
+        fech = dados["Close"]
+        if isinstance(fech, pd.Series):
+            fech = fech.to_frame(parte[0] + ".SA")
+        for col in fech.columns:
+            serie = pd.to_numeric(fech[col], errors="coerce").dropna()
+            serie = serie[serie > 0]
+            if serie.empty:
+                continue
+            linhas.append({"ticker": str(col).removesuffix(".SA").upper(),
+                           "data": pd.Timestamp(serie.index[-1]).date().isoformat(),
+                           "preco": round(float(serie.iloc[-1]), 2)})
+    return pd.DataFrame(linhas, columns=["ticker", "data", "preco"]).drop_duplicates("ticker", keep="last")
