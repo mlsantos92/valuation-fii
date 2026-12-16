@@ -107,6 +107,7 @@ a{color:var(--accent)}
     <button role="tab" data-tab="valuation" aria-selected="false">Valuation de um fundo</button>
     <button role="tab" data-tab="metodo" aria-selected="false">Metodologia</button>
     <button role="tab" data-tab="carteira" aria-selected="false" id="tbCart" hidden>Minha carteira</button>
+    <button role="tab" data-tab="dy" aria-selected="false" id="tbDy" hidden>DY 12 meses</button>
   </nav>
 
   <section class="panel" id="tab-fundos">
@@ -169,6 +170,21 @@ a{color:var(--accent)}
     </div>
     <div class="tablebox" style="max-height:none"><table id="tCart"></table></div>
     <span class="hint">Preço do último fechamento; renda mensal estimada com o rendimento usado no valuation (ou o último pago, para fundos fora do painel). Sugestões de compra e venda em cotas inteiras, para levar cada fundo ao peso alvo. Cor do ticker: impacto da nova tributação de CRI, CRA e LCI.</span>
+  </section>
+
+  <section class="panel" id="tab-dy" hidden>
+    <style>
+      .dy-bars{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:6px;align-items:end;height:150px}
+      .dy-bars div{display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%;gap:4px}
+      .dy-bars i{display:block;width:100%;background:var(--accent);border-radius:3px 3px 0 0;min-height:2px}
+      .dy-bars span{font-size:11px;color:var(--muted);font-family:var(--f-data)}
+      #tDy td.tot,#tDy tr.tot td{font-weight:600;background:var(--sunk)}
+    </style>
+    <div><h2>DY pro rata em 12 meses</h2><p class="hint">Rendimentos dos últimos 12 meses das cotas que você tem hoje, mês a mês, e o DY que eles representam sobre o preço atual e sobre o seu preço médio. Só você vê esta aba.</p></div>
+    <div class="kpis" id="dyKpis"></div>
+    <div><div class="label" style="margin-bottom:6px">Renda da carteira por mês</div><div class="dy-bars" id="dyBars"></div></div>
+    <div class="tablebox" style="max-height:none"><table id="tDy"></table></div>
+    <span class="hint">Histórico da Status Invest, um pagamento por mês, do mais antigo (esquerda) ao mais recente; meses ordenados até o mês atual. Fundo com menos de 12 pagamentos tem o total levado a 12 meses na proporção dos meses pagos (pro rata). Fundos fora do painel (liquidez abaixo de R$ 1 mi/dia) não têm histórico aqui.</span>
   </section>
 
   <section class="panel prose" id="tab-metodo" hidden>
@@ -266,7 +282,7 @@ $("tk").addEventListener("change",e=>{const t=e.target.value.toUpperCase().trim(
 
 // ---------- Abas e metodologia ----------
 $("fConsulta").addEventListener("submit",e=>{e.preventDefault();const t=$("cTk").value.trim().toUpperCase();if(!t){$("cRes").textContent="";return}const c=COT[t];if(!c){$("cRes").textContent=t+": código não encontrado ou sem cotação no último pregão.";return}const fora=!F[t]?" · fora do painel (liquidez abaixo de R$ 1 mi/dia)":"";$("cRes").textContent=t+": "+fR(c.preco)+" (fechamento de "+c.data.split("-").reverse().join("/")+")"+fora});
-function show(n){["fundos","valuation","metodo","carteira"].forEach(k=>$("tab-"+k).hidden=k!==n);document.querySelectorAll(".tabs button").forEach(b=>b.setAttribute("aria-selected",String(b.dataset.tab===n)))}
+function show(n){["fundos","valuation","metodo","carteira","dy"].forEach(k=>$("tab-"+k).hidden=k!==n);document.querySelectorAll(".tabs button").forEach(b=>b.setAttribute("aria-selected",String(b.dataset.tab===n)))}
 document.querySelector(".tabs").addEventListener("click",e=>{const b=e.target.closest("[data-tab]");if(!b)return;if(b.dataset.tab==="valuation"&&!cur)open(rows.find(r=>r.rank_oportunidade===1)?.tk||TK[0]);show(b.dataset.tab)});
 const nEx=TK.filter(t=>F[t].excluido).length,nSu=TK.filter(t=>!F[t].excluido&&F[t].suspeito).length,nDv=TK.filter(t=>F[t].conferencia==="divergente").length;
 $("qual").textContent="Do retrato de "+TK.length+" fundos negociados na B3, "+nEx+" foram excluídos (encerrados, sem dados ou sem rendimento em 2026), "+nSu+" saíram por dados suspeitos (sem rendimento, sem preço, rendimento mensal acima de 4% do preço ou liquidez impossível) e "+nDv+" foram calculados mas ficaram fora do ranking por divergência com a Status Invest.";
@@ -279,8 +295,9 @@ render();
   if(!user||!db||!user.isOwner())return;
   const uid=await user.id();
   const ref=db.collection("data/users/"+uid).doc("carteira");
-  $("tbCart").hidden=false;
+  $("tbCart").hidden=false;$("tbDy").hidden=false;
   if(location.hash==="#carteira")show("carteira");
+  if(location.hash==="#dy")show("dy");
   let C={itens:[]},pend=null,saving=false,timer=null;
   const preco=t=>ok(COT[t]?.preco)?COT[t].preco:(ok(F[t]?.preco)?F[t].preco:NaN);
   const renda=t=>F[t]?(ok(F[t].rendimento_usado)?F[t].rendimento_usado:F[t].rendimento_ultimo):NaN;
@@ -304,7 +321,30 @@ render();
       it.forEach(x=>{x.acao=x.dif>0&&ok(x.p)&&x.p>0?Math.floor(x.dif*k/x.p):0})}
     const gasto=it.reduce((a,x)=>a+(x.acao>0?x.acao*x.p:0),0),venda=it.reduce((a,x)=>a+(x.acao<0?-x.acao*x.p:0),0);
     return{it,tot,ap,somaAlvo,semAlvo,nAlvo:comAlvo.length,gasto,venda,vende}}
+  const MES=["jan","fev","mar","abr","mai","jun","jul","ago","set","out","nov","dez"];
+  function drawDy(){
+    const hoje=new Date(),meses=Array.from({length:12},(_,i)=>{const d=new Date(hoje.getFullYear(),hoje.getMonth()-11+i,1);return MES[d.getMonth()]+"/"+String(d.getFullYear()).slice(2)});
+    const H=D.rendimentos||{},tot=Array(12).fill(0);let soma12=0,valor=0,custo=0;
+    const linhas=C.itens.map(x=>{const h=(H[x.tk]||[]).slice(0,12),n=h.length,p=preco(x.tk);
+      const serie=Array(12).fill(null);h.forEach((v,i)=>{serie[11-i]=v});
+      const porCota=h.reduce((a,v)=>a+v,0),ano=n?porCota*12/n:NaN,receb=ok(ano)?ano*x.cotas:NaN;
+      serie.forEach((v,i)=>{if(ok(v))tot[i]+=v*x.cotas});
+      if(ok(receb)){soma12+=receb;if(ok(p))valor+=p*x.cotas;if(ok(+x.pm)&&x.pm>0)custo+=x.pm*x.cotas}
+      return{tk:x.tk,serie,n,cotas:x.cotas,ano,receb,dy:ok(p)&&ok(ano)?ano/p:NaN,yoc:ok(+x.pm)&&x.pm>0&&ok(ano)?ano/x.pm:NaN}});
+    $("dyKpis").innerHTML=[["Renda em 12 meses",fR(soma12)],["Média por mês",fR(soma12/12)],["DY sobre o preço atual",valor?fP(soma12/valor,2):"–"],["DY sobre o preço médio",custo?fP(soma12/custo,2):"–"]]
+      .map(([a,b],i)=>'<div class="kpi'+(i?'':' main')+'"><span class="label">'+a+'</span><span class="v">'+b+'</span></div>').join("");
+    const mx=Math.max(...tot,1);
+    $("dyBars").innerHTML=tot.map((v,i)=>'<div title="'+meses[i]+': '+fR(v)+'"><span>'+(v?fN(v,0):"")+'</span><i style="height:'+(v/mx*100).toFixed(1)+'%"></i><span>'+meses[i]+'</span></div>').join("");
+    const cab=["Fundo","Cotas",...meses,"12 meses por cota","Renda 12 meses","DY (preço atual)","DY (preço médio)"];
+    $("tDy").innerHTML='<thead><tr>'+cab.map((c,i)=>'<th'+(i===0?' class="txt"':'')+'>'+c+'</th>').join("")+'</tr></thead><tbody>'+
+      (linhas.length?linhas.sort((a,b)=>(b.receb||0)-(a.receb||0)).map(l=>{const f=F[l.tk],cls=f&&f.impacto_ir?' class="tk-'+esc(f.impacto_ir)+'"':'';
+        return '<tr><td class="txt"><span'+cls+'>'+esc(l.tk)+'</span>'+(l.n&&l.n<12?' <span class="hint">('+l.n+' meses)</span>':'')+'</td><td>'+fN(l.cotas,0)+'</td>'+
+        l.serie.map(v=>'<td>'+(ok(v)?fN(v,2):'–')+'</td>').join("")+
+        '<td>'+(l.n?fR(l.ano):'<span class="hint">sem histórico</span>')+'</td><td>'+fR(l.receb)+'</td><td>'+fP(l.dy,2)+'</td><td>'+fP(l.yoc,2)+'</td></tr>'}).join("")+
+        '<tr class="tot"><td class="txt">Carteira</td><td></td>'+tot.map(v=>'<td>'+(v?fN(v,2):'–')+'</td>').join("")+'<td></td><td>'+fR(soma12)+'</td><td>'+(valor?fP(soma12/valor,2):'–')+'</td><td>'+(custo?fP(soma12/custo,2):'–')+'</td></tr>'
+      :'<tr><td class="txt" colspan="18">Adicione fundos na aba Minha carteira.</td></tr>')+'</tbody>'}
   function draw(){
+    drawDy();
     const P=plano(),inv=C.itens.reduce((a,x)=>a+(ok(+x.pm)?x.cotas*x.pm:0),0),rm=P.it.reduce((a,x)=>a+(ok(renda(x.tk))?x.cotas*renda(x.tk):0),0);
     $("ctKpis").innerHTML=[["Valor atual",fR(P.tot)],["Custo (preço médio)",inv?fR(inv):"–"],["Resultado",inv?(P.tot>=inv?"+":"")+fP(P.tot/inv-1):"–"],["Renda mensal estimada",fR(rm)],["DY da carteira",P.tot?fP(rm*12/P.tot):"–"]]
       .map(([a,b],i)=>'<div class="kpi'+(i?'':' main')+'"><span class="label">'+a+'</span><span class="v">'+b+'</span></div>').join("");
