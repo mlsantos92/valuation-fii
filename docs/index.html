@@ -289,7 +289,7 @@ render();
     try{await ref.set(d);$("ctSave").textContent="Salvo."}catch(e){$("ctSave").textContent="Não foi possível salvar: "+(e&&e.message||e)}
     saving=false;if(pend)flush()}
   const to=setTimeout(()=>{$("ctSave").textContent="Sem resposta do armazenamento; tente recarregar a página."},10000);
-  ref.onSnapshot(s=>{clearTimeout(to);if(pend||saving)return;const d=s.exists?s.data():null;C={itens:Array.isArray(d?.itens)?d.itens:[]};draw()},e=>{clearTimeout(to);$("ctSave").textContent="Erro ao ler a carteira: "+(e&&e.message||e)});
+  ref.onSnapshot(s=>{clearTimeout(to);if(pend||saving||s.metadata?.hasPendingWrites)return;const d=s.exists?s.data():null;C={itens:Array.isArray(d?.itens)?JSON.parse(JSON.stringify(d.itens)):[]};draw()},e=>{clearTimeout(to);$("ctSave").textContent="Erro ao ler a carteira: "+(e&&e.message||e)});
   const fillList=()=>{$("ctTks").innerHTML=[...new Set([...Object.keys(COT),...TK])].sort().map(t=>'<option value="'+esc(t)+'">').join("")};
   fillList();setTimeout(()=>{fillList();draw()},2500);
   function plano(){
