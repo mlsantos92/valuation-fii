@@ -12,6 +12,8 @@ PVP_MAX = 1.5
 DY_NAO_RECORRENTE = 0.25
 DY_IRREAL = 0.40
 DIVERGENCIA_SI = 0.25
+DIVERGENCIA_CVM = 0.25
+MESES_MIN_CVM = 3
 
 
 def ok(x) -> bool:
@@ -57,3 +59,28 @@ def conferencia_statusinvest(rend_normal: float, preco: float, dy: float, pvp: f
         why.append(f"rendimento anualizado {y:.1%} muito acima do DY 12m {dy_si:.1%}")
     status = "divergente" if why else ("ok" if ok(rend_si) or ok(dy_si) else "sem_conferencia")
     return dy_zero, why, status
+
+
+def conferencia_cvm(rend_normal: float, rend_si: float, motivos_si: list[str], status_si: str,
+                    cvm: dict | None) -> tuple[list[str], str, float]:
+    """Segunda conferência com o informe mensal entregue à CVM (fonte oficial).
+
+    - Se a CVM confirma o rendimento usado (diferença de até 25% sobre a mediana dos 3 últimos
+      meses), uma divergência só de rendimento com a Status Invest deixa de valer.
+    - Se a CVM contradiz o rendimento, o motivo é registrado; o fundo só fica divergente se a
+      Status Invest também discordar ou não tiver dado (o DY mensal informado à CVM tem erros de
+      preenchimento, então sozinho ele não derruba um dado que a Status Invest confirma).
+    Devolve (motivos, status, rendimento_cvm).
+    """
+    motivos = list(motivos_si)
+    rc = (cvm or {}).get("rendimento_mediana_3m")
+    n = len((cvm or {}).get("rendimentos") or [])
+    if not (ok(rc) and rc > 0 and n >= MESES_MIN_CVM and ok(rend_normal) and rend_normal > 0):
+        return motivos, status_si, rc if ok(rc) else math.nan
+    if abs(rend_normal - rc) / rc <= DIVERGENCIA_CVM:
+        motivos = [m for m in motivos if "diferente da Status Invest" not in m]
+        status = "divergente" if motivos else "ok"
+    else:
+        motivos.append(f"rendimento {rend_normal:.2f} diferente do informado à CVM ({rc:.2f})")
+        status = "ok" if status_si == "ok" else "divergente"
+    return motivos, status, rc

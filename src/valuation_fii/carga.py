@@ -107,5 +107,6 @@ def carregar_config() -> dict:
         "premissas": ler_json("premissas_fundos.json"),
         "shopping": ler_json("shopping_premium.json").get("fundos", {}),
         "impacto_ir": ler_json("impacto_tributario.json").get("fundos", {}),
+        "cvm": ler_json("cvm_fii.json").get("fundos", {}) if (RAW / "cvm_fii.json").exists() else {},
         "meta": ler_json("metadados.json"),
     }

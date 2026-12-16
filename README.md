@@ -45,6 +45,7 @@ planilha (5 fontes)  →  carga e normalização  →  classificação de setor 
 | Setor e prêmio de risco (setor manual → ANBIMA → segmento da fonte; FIAGRO/FI-INFRA ficam com o maior prêmio; shoppings divididos em premium 3% e geral 10%, carteira mista com média ponderada) | `classificacao.py`, `data/raw/shopping_premium.json` |
 | Rendimento com haircut e ajuste de risco por vacância e saúde do fundo | `risco.py` |
 | Regras de qualidade de dados | `qualidade.py` |
+| Segunda conferência: informe mensal da CVM (dados abertos), com VP da cota, rendimento do mês e fatia em CRI/CRA/LCI | `cvm.py`, `scripts/atualizar_cvm.py` |
 | Modelo FCD, cenários e matriz de sensibilidade | `fcd.py` |
 | Orquestração e ranking | `pipeline.py` |
 | Banco SQLite (`sql/schema.sql`) e saídas | `banco.py`, `scripts/rodar_pipeline.py` |

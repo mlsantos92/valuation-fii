@@ -57,7 +57,8 @@ def exportar_painel(val: pd.DataFrame, cfg: dict, destino) -> None:
     keep = ["tipo", "setor", "segmento_fonte", "preco", "rendimento_ultimo", "rendimento_usado", "rendimento_media_12m", "rendimento_desvio",
             "dy_12m", "pvp", "liquidez_diaria", "premio_setor", "ajuste_risco", "premio", "taxa_desconto", "periodo", "cap", "saude",
             "excluido", "suspeito", "vj_base", "vj_otimista", "vj_pessimista", "faixa_min", "faixa_base", "faixa_max", "posicao",
-            "desconto", "margem_base", "conferencia", "conferencia_motivos", "rank_oportunidade", "impacto_ir", "impacto_ir_nota"]
+            "desconto", "margem_base", "conferencia", "conferencia_motivos", "rank_oportunidade", "impacto_ir", "impacto_ir_nota", "pvp_cvm", "vp_cota_cvm", "cvm_referencia",
+            "fatia_cri_cra_lci", "rendimento_cvm"]
     from .precos import so_liquidos  # import local: evita ciclo com carga
     fundos = {tk: {k: _limpo(r[k]) for k in keep} for tk, r in so_liquidos(val).iterrows()}
     hist = {tk: v for tk, v in cfg["hist"].get("fundos", {}).items() if tk in fundos}

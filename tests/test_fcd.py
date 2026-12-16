@@ -65,6 +65,7 @@ def test_paridade_com_painel_original():
     js = json.loads(arq.read_text())
     cfg = carregar_config()
     cfg["shopping"] = {}  # o painel original não separava shoppings premium
+    cfg["cvm"] = {}       # nem conferia com a CVM
     py = avaliar(cfg=cfg)
     assert set(js) == set(py.index)
     for tk, r in js.items():
@@ -88,3 +89,24 @@ def test_shopping_premium_media_ponderada():
     s, p = setor_shopping("SHOPPING", {"premium": 0.4}, premios)
     assert s == "SHOPPING MISTO" and p == pytest.approx(0.4 * 0.03 + 0.6 * 0.10)
     assert setor_shopping("LAJES", {"premium": 1}, premios + [{"nome": "LAJES", "premio": 0.15}]) == ("LAJES", 0.15)
+
+
+def test_conferencia_cvm():
+    from valuation_fii.qualidade import conferencia_cvm
+    cvm = {"rendimento_mediana_3m": 1.0, "rendimentos": [1.0, 1.0, 1.0]}
+    si_div = ["rendimento 1.02 diferente da Status Invest (0.70)"]
+    # CVM confirma: divergência só de rendimento com a Status Invest cai
+    assert conferencia_cvm(1.02, 0.70, si_div, "divergente", cvm)[:2] == ([], "ok")
+    # CVM contradiz sem Status Invest: divergente
+    assert conferencia_cvm(1.50, float("nan"), [], "sem_conferencia", cvm)[1] == "divergente"
+    # CVM contradiz, mas Status Invest confirma: fica ok, com o motivo registrado
+    m, st, _ = conferencia_cvm(1.50, 1.50, [], "ok", cvm)
+    assert st == "ok" and "CVM" in m[0]
+    # poucos meses informados: não confere
+    assert conferencia_cvm(1.50, float("nan"), [], "sem_conferencia", {"rendimento_mediana_3m": 1.0, "rendimentos": [1.0]})[1] == "sem_conferencia"
+
+
+def test_ticker_do_isin():
+    from valuation_fii.cvm import ticker_do_isin
+    assert ticker_do_isin("BRXPMLCTF000") == "XPML11"
+    assert ticker_do_isin("BRXPMLR01M10") == ""
