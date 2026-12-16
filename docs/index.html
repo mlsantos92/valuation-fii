@@ -158,8 +158,8 @@ a{color:var(--accent)}
     <form class="ct-form" id="ctForm" autocomplete="off">
       <div class="field"><label class="label" for="ctTk">Fundo</label><input id="ctTk" list="ctTks" required style="text-transform:uppercase;font-family:var(--f-data)"><datalist id="ctTks"></datalist></div>
       <div class="field"><label class="label" for="ctQt">Cotas</label><input id="ctQt" type="number" min="0" step="1" required></div>
-      <div class="field"><label class="label" for="ctPm">Preço médio (R$)</label><input id="ctPm" type="number" min="0" step="0.01"></div>
-      <div class="field"><label class="label" for="ctAl">Peso alvo (%)</label><input id="ctAl" type="number" min="0" max="100" step="0.5"></div>
+      <div class="field"><label class="label" for="ctPm">Preço médio (R$)</label><input id="ctPm" type="number" min="0" step="0.01" placeholder="opcional"></div>
+      <div class="field"><label class="label" for="ctAl">Peso alvo (%)</label><input id="ctAl" type="number" min="0" max="100" step="0.5" placeholder="opcional"></div>
       <button class="pri" type="submit">Adicionar ou atualizar</button>
     </form>
     <div class="ct-reb">
@@ -295,28 +295,33 @@ render();
   function plano(){
     const it=C.itens.map(x=>({...x,p:preco(x.tk)})).map(x=>({...x,v:ok(x.p)?x.cotas*x.p:0}));
     const tot=it.reduce((a,x)=>a+x.v,0),ap=Math.max(0,+$("ctAp").value||0),vende=$("ctVd").checked,T=tot+ap;
-    const somaAlvo=it.reduce((a,x)=>a+(+x.alvo||0),0);
-    it.forEach(x=>{x.peso=tot?x.v/tot:0;x.dif=((+x.alvo||0)/100)*T-x.v});
+    const temAlvo=x=>x.alvo!==null&&x.alvo!==undefined&&x.alvo!==""&&ok(+x.alvo);
+    const comAlvo=it.filter(temAlvo),somaAlvo=comAlvo.reduce((a,x)=>a+(+x.alvo),0),semAlvo=it.length-comAlvo.length;
+    // fundo sem peso alvo fica como está: não entra nas sugestões de compra ou venda
+    it.forEach(x=>{x.peso=tot?x.v/tot:0;x.temAlvo=temAlvo(x);x.dif=x.temAlvo?(+x.alvo/100)*T-x.v:0});
     if(vende){it.forEach(x=>{x.acao=ok(x.p)&&x.p>0?Math.round(x.dif/x.p):0})}
     else{const pos=it.filter(x=>x.dif>0),sp=pos.reduce((a,x)=>a+x.dif,0),k=sp>0?Math.min(1,ap/sp):0;
       it.forEach(x=>{x.acao=x.dif>0&&ok(x.p)&&x.p>0?Math.floor(x.dif*k/x.p):0})}
     const gasto=it.reduce((a,x)=>a+(x.acao>0?x.acao*x.p:0),0),venda=it.reduce((a,x)=>a+(x.acao<0?-x.acao*x.p:0),0);
-    return{it,tot,ap,somaAlvo,gasto,venda,vende}}
+    return{it,tot,ap,somaAlvo,semAlvo,nAlvo:comAlvo.length,gasto,venda,vende}}
   function draw(){
     const P=plano(),inv=C.itens.reduce((a,x)=>a+(ok(+x.pm)?x.cotas*x.pm:0),0),rm=P.it.reduce((a,x)=>a+(ok(renda(x.tk))?x.cotas*renda(x.tk):0),0);
     $("ctKpis").innerHTML=[["Valor atual",fR(P.tot)],["Custo (preço médio)",inv?fR(inv):"–"],["Resultado",inv?(P.tot>=inv?"+":"")+fP(P.tot/inv-1):"–"],["Renda mensal estimada",fR(rm)],["DY da carteira",P.tot?fP(rm*12/P.tot):"–"]]
       .map(([a,b],i)=>'<div class="kpi'+(i?'':' main')+'"><span class="label">'+a+'</span><span class="v">'+b+'</span></div>').join("");
-    $("ctMsg").innerHTML=(Math.abs(P.somaAlvo-100)>0.01&&C.itens.length?'<span class="ct-warn">Pesos alvo somam '+fN(P.somaAlvo,1)+'%: ajuste para 100%.</span> ':'')+
+    const avisoAlvo=!P.nAlvo?(C.itens.length?'Defina pesos alvo para receber sugestões de rebalanceamento. ':''):
+      (P.semAlvo?(P.somaAlvo>100.01?'<span class="ct-warn">Pesos alvo somam '+fN(P.somaAlvo,1)+'%, acima de 100%.</span> ':P.semAlvo+' fundo(s) sem peso alvo ficam como estão. '):
+      (Math.abs(P.somaAlvo-100)>0.01?'<span class="ct-warn">Pesos alvo somam '+fN(P.somaAlvo,1)+'%: ajuste para 100%.</span> ':''));
+    $("ctMsg").innerHTML=avisoAlvo+
       (P.gasto||P.venda?'Compras: '+fR(P.gasto)+(P.vende?' · vendas: '+fR(P.venda):'')+(P.ap?' · sobra do aporte: '+fR(P.ap-P.gasto+P.venda):''):'');
     const cols=["Fundo","Cotas","Preço médio","Preço","Valor","Peso atual","Peso alvo","Diferença","Posição na faixa","Sugestão",""];
     $("tCart").innerHTML='<thead><tr>'+cols.map((c,i)=>'<th'+(i===0||i===8?' class="txt"':'')+'>'+c+'</th>').join("")+'</tr></thead><tbody>'+
-      (P.it.length?P.it.sort((a,b)=>b.v-a.v).map(x=>{const f=F[x.tk],cls=f&&f.impacto_ir?' class="tk-'+esc(f.impacto_ir)+'"':'',d=(+x.alvo||0)/100-x.peso;
+      (P.it.length?P.it.sort((a,b)=>b.v-a.v).map(x=>{const f=F[x.tk],cls=f&&f.impacto_ir?' class="tk-'+esc(f.impacto_ir)+'"':'',d=x.temAlvo?(+x.alvo)/100-x.peso:NaN;
         return '<tr data-ct="'+esc(x.tk)+'"><td class="txt"><span'+cls+'>'+esc(x.tk)+'</span></td>'+
         '<td><input type="number" min="0" step="1" data-k="cotas" value="'+esc(x.cotas)+'" aria-label="Cotas de '+esc(x.tk)+'"></td>'+
         '<td><input type="number" min="0" step="0.01" data-k="pm" value="'+esc(ok(+x.pm)?x.pm:"")+'" aria-label="Preço médio de '+esc(x.tk)+'"></td>'+
         '<td>'+fR(x.p)+'</td><td>'+fR(x.v)+'</td><td>'+fP(x.peso)+'</td>'+
-        '<td><input type="number" min="0" max="100" step="0.5" data-k="alvo" value="'+esc(ok(+x.alvo)?x.alvo:"")+'" aria-label="Peso alvo de '+esc(x.tk)+'"></td>'+
-        '<td>'+(d>0?"+":"")+fN(d*100,1)+' p.p.</td>'+
+        '<td><input type="number" min="0" max="100" step="0.5" data-k="alvo" value="'+esc(x.temAlvo?x.alvo:"")+'" placeholder="–" aria-label="Peso alvo de '+esc(x.tk)+'"></td>'+
+        '<td>'+(ok(d)?(d>0?"+":"")+fN(d*100,1)+' p.p.':'<span class="hint">sem alvo</span>')+'</td>'+
         '<td class="txt">'+(f&&f.posicao?'<span class="pill '+esc(f.posicao)+'">'+esc(f.posicao)+'</span>':'<span class="hint">fora do painel</span>')+'</td>'+
         '<td>'+(x.acao>0?'<span class="buy">Comprar '+x.acao+'</span>':x.acao<0?'<span class="sell">Vender '+(-x.acao)+'</span>':'–')+'</td>'+
         '<td><button type="button" data-rm aria-label="Remover '+esc(x.tk)+'">Remover</button></td></tr>'}).join("")
@@ -324,11 +329,11 @@ render();
   $("ctForm").addEventListener("submit",e=>{e.preventDefault();const tk=$("ctTk").value.trim().toUpperCase(),q=Math.max(0,Math.round(+$("ctQt").value||0));
     if(!/^[A-Z]{4}\d{2}[A-Z]?$/.test(tk)){$("ctSave").textContent="Código inválido.";return}
     const pm=parseFloat($("ctPm").value),al=parseFloat($("ctAl").value),i=C.itens.findIndex(x=>x.tk===tk);
-    const novo={tk,cotas:q,pm:ok(pm)?pm:(i>=0?C.itens[i].pm:null),alvo:ok(al)?al:(i>=0?C.itens[i].alvo:0)};
+    const novo={tk,cotas:q,pm:ok(pm)?pm:(i>=0?C.itens[i].pm:null),alvo:ok(al)?al:(i>=0?C.itens[i].alvo:null)};
     if(i>=0)C.itens[i]=novo;else C.itens.push(novo);
     $("ctForm").reset();salvar();draw()});
   $("tCart").addEventListener("change",e=>{const inp=e.target.closest("input[data-k]");if(!inp)return;const tk=inp.closest("tr").dataset.ct,x=C.itens.find(y=>y.tk===tk);if(!x)return;
-    const v=parseFloat(inp.value);x[inp.dataset.k]=inp.dataset.k==="cotas"?Math.max(0,Math.round(v||0)):(ok(v)?v:null);salvar();draw()});
+    const v=parseFloat(inp.value);x[inp.dataset.k]=inp.dataset.k==="cotas"?Math.max(0,Math.round(v||0)):(inp.value.trim()===""||!ok(v)?null:v);salvar();draw()});
   $("tCart").addEventListener("click",e=>{const b=e.target.closest("[data-rm]");if(!b)return;const tk=b.closest("tr").dataset.ct;C.itens=C.itens.filter(x=>x.tk!==tk);salvar();draw()});
   ["ctAp","ctVd"].forEach(id=>$(id).addEventListener("input",draw));
   draw();
