@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Valuation FII</title>
+<meta name="claude:search" content="Painel de valuation por fluxo de caixa descontado dos fundos imobiliários, FIAGROs e FI-INFRAs da B3, com faixa de preço justo, ranking de oportunidades e metodologia. Tabela filtrável por tipo, setor e liquidez, e aba de valuation de um fundo com cenários e sensibilidade. Tem também uma aba de carteira pessoal para montar e rebalancear posições.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=Figtree:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
 <style>
@@ -105,6 +106,7 @@ a{color:var(--accent)}
     <button role="tab" data-tab="fundos" aria-selected="true">Todos os fundos</button>
     <button role="tab" data-tab="valuation" aria-selected="false">Valuation de um fundo</button>
     <button role="tab" data-tab="metodo" aria-selected="false">Metodologia</button>
+    <button role="tab" data-tab="carteira" aria-selected="false" id="tbCart" hidden>Minha carteira</button>
   </nav>
 
   <section class="panel" id="tab-fundos">
@@ -138,6 +140,35 @@ a{color:var(--accent)}
           <div style="display:flex;flex-direction:column;gap:8px;min-width:0"><div class="label">Sensibilidade · taxas da matriz × (1 + prêmio)</div><div class="tablebox" style="max-height:none"><table id="tSens" class="sens"></table></div></div></div></div>
       </div>
     </div>
+  </section>
+
+  <section class="panel" id="tab-carteira" hidden>
+    <style>
+      .ct-top{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end;justify-content:space-between}
+      .ct-form{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;align-items:end}
+      .ct-form button,.ct-reb button,#tCart button{font:inherit;font-weight:600;border-radius:6px;padding:8px 12px;cursor:pointer;border:1px solid var(--line);background:var(--surface);color:var(--fg)}
+      .ct-form button.pri{background:var(--accent);border-color:var(--accent);color:#fff}
+      #tCart input{width:90px;padding:4px 6px;text-align:right;font-family:var(--f-data)}
+      .ct-reb{display:flex;flex-wrap:wrap;gap:12px;align-items:end;padding:12px;border-radius:8px;background:var(--sunk)}
+      .buy{color:var(--good);font-weight:600}.sell{color:var(--bad);font-weight:600}
+      .ct-warn{color:var(--warn);font-weight:600}
+    </style>
+    <div class="ct-top"><div><h2>Minha carteira</h2><p class="hint">Só você vê esta aba e estes dados: ficam guardados na sua conta, fora do repositório e do painel público. <span id="ctSave"></span></p></div></div>
+    <div class="kpis" id="ctKpis"></div>
+    <form class="ct-form" id="ctForm" autocomplete="off">
+      <div class="field"><label class="label" for="ctTk">Fundo</label><input id="ctTk" list="ctTks" required style="text-transform:uppercase;font-family:var(--f-data)"><datalist id="ctTks"></datalist></div>
+      <div class="field"><label class="label" for="ctQt">Cotas</label><input id="ctQt" type="number" min="0" step="1" required></div>
+      <div class="field"><label class="label" for="ctPm">Preço médio (R$)</label><input id="ctPm" type="number" min="0" step="0.01"></div>
+      <div class="field"><label class="label" for="ctAl">Peso alvo (%)</label><input id="ctAl" type="number" min="0" max="100" step="0.5"></div>
+      <button class="pri" type="submit">Adicionar ou atualizar</button>
+    </form>
+    <div class="ct-reb">
+      <div class="field"><label class="label" for="ctAp">Aporte para rebalancear (R$)</label><input id="ctAp" type="number" min="0" step="100" value="0"></div>
+      <label class="hint" style="display:flex;gap:6px;align-items:center"><input type="checkbox" id="ctVd"> permitir vendas</label>
+      <span class="hint" id="ctMsg"></span>
+    </div>
+    <div class="tablebox" style="max-height:none"><table id="tCart"></table></div>
+    <span class="hint">Preço do último fechamento; renda mensal estimada com o rendimento usado no valuation (ou o último pago, para fundos fora do painel). Sugestões de compra e venda em cotas inteiras, para levar cada fundo ao peso alvo. Cor do ticker: impacto da nova tributação de CRI, CRA e LCI.</span>
   </section>
 
   <section class="panel prose" id="tab-metodo" hidden>
@@ -235,11 +266,73 @@ $("tk").addEventListener("change",e=>{const t=e.target.value.toUpperCase().trim(
 
 // ---------- Abas e metodologia ----------
 $("fConsulta").addEventListener("submit",e=>{e.preventDefault();const t=$("cTk").value.trim().toUpperCase();if(!t){$("cRes").textContent="";return}const c=COT[t];if(!c){$("cRes").textContent=t+": código não encontrado ou sem cotação no último pregão.";return}const fora=!F[t]?" · fora do painel (liquidez abaixo de R$ 1 mi/dia)":"";$("cRes").textContent=t+": "+fR(c.preco)+" (fechamento de "+c.data.split("-").reverse().join("/")+")"+fora});
-function show(n){["fundos","valuation","metodo"].forEach(k=>$("tab-"+k).hidden=k!==n);document.querySelectorAll(".tabs button").forEach(b=>b.setAttribute("aria-selected",String(b.dataset.tab===n)))}
+function show(n){["fundos","valuation","metodo","carteira"].forEach(k=>$("tab-"+k).hidden=k!==n);document.querySelectorAll(".tabs button").forEach(b=>b.setAttribute("aria-selected",String(b.dataset.tab===n)))}
 document.querySelector(".tabs").addEventListener("click",e=>{const b=e.target.closest("[data-tab]");if(!b)return;if(b.dataset.tab==="valuation"&&!cur)open(rows.find(r=>r.rank_oportunidade===1)?.tk||TK[0]);show(b.dataset.tab)});
 const nEx=TK.filter(t=>F[t].excluido).length,nSu=TK.filter(t=>!F[t].excluido&&F[t].suspeito).length,nDv=TK.filter(t=>F[t].conferencia==="divergente").length;
 $("qual").textContent="Do retrato de "+TK.length+" fundos negociados na B3, "+nEx+" foram excluídos (encerrados, sem dados ou sem rendimento em 2026), "+nSu+" saíram por dados suspeitos (sem rendimento, sem preço, rendimento mensal acima de 4% do preço ou liquidez impossível) e "+nDv+" foram calculados mas ficaram fora do ranking por divergência com a Status Invest.";
 render();
+
+// ---------- Minha carteira (só para o dono, dados privados na conta) ----------
+(async()=>{
+  if(!window.claude||typeof window.claude.use!=="function")return;
+  const [user,db]=await Promise.all([claude.use("user"),claude.use("db")]);
+  if(!user||!db||!user.isOwner())return;
+  const uid=await user.id();
+  const ref=db.collection("data/users/"+uid).doc("carteira");
+  $("tbCart").hidden=false;
+  if(location.hash==="#carteira")show("carteira");
+  let C={itens:[]},pend=null,saving=false,timer=null;
+  const preco=t=>ok(COT[t]?.preco)?COT[t].preco:(ok(F[t]?.preco)?F[t].preco:NaN);
+  const renda=t=>F[t]?(ok(F[t].rendimento_usado)?F[t].rendimento_usado:F[t].rendimento_ultimo):NaN;
+  const salvar=()=>{pend={itens:C.itens,atualizado:new Date().toISOString()};clearTimeout(timer);timer=setTimeout(flush,600)};
+  async function flush(){if(saving||!pend)return;saving=true;const d=pend;pend=null;$("ctSave").textContent="Salvando…";
+    try{await ref.set(d);$("ctSave").textContent="Salvo."}catch(e){$("ctSave").textContent="Não foi possível salvar: "+(e&&e.message||e)}
+    saving=false;if(pend)flush()}
+  const to=setTimeout(()=>{$("ctSave").textContent="Sem resposta do armazenamento; tente recarregar a página."},10000);
+  ref.onSnapshot(s=>{clearTimeout(to);if(pend||saving)return;const d=s.exists?s.data():null;C={itens:Array.isArray(d?.itens)?d.itens:[]};draw()},e=>{clearTimeout(to);$("ctSave").textContent="Erro ao ler a carteira: "+(e&&e.message||e)});
+  const fillList=()=>{$("ctTks").innerHTML=[...new Set([...Object.keys(COT),...TK])].sort().map(t=>'<option value="'+esc(t)+'">').join("")};
+  fillList();setTimeout(()=>{fillList();draw()},2500);
+  function plano(){
+    const it=C.itens.map(x=>({...x,p:preco(x.tk)})).map(x=>({...x,v:ok(x.p)?x.cotas*x.p:0}));
+    const tot=it.reduce((a,x)=>a+x.v,0),ap=Math.max(0,+$("ctAp").value||0),vende=$("ctVd").checked,T=tot+ap;
+    const somaAlvo=it.reduce((a,x)=>a+(+x.alvo||0),0);
+    it.forEach(x=>{x.peso=tot?x.v/tot:0;x.dif=((+x.alvo||0)/100)*T-x.v});
+    if(vende){it.forEach(x=>{x.acao=ok(x.p)&&x.p>0?Math.round(x.dif/x.p):0})}
+    else{const pos=it.filter(x=>x.dif>0),sp=pos.reduce((a,x)=>a+x.dif,0),k=sp>0?Math.min(1,ap/sp):0;
+      it.forEach(x=>{x.acao=x.dif>0&&ok(x.p)&&x.p>0?Math.floor(x.dif*k/x.p):0})}
+    const gasto=it.reduce((a,x)=>a+(x.acao>0?x.acao*x.p:0),0),venda=it.reduce((a,x)=>a+(x.acao<0?-x.acao*x.p:0),0);
+    return{it,tot,ap,somaAlvo,gasto,venda,vende}}
+  function draw(){
+    const P=plano(),inv=C.itens.reduce((a,x)=>a+(ok(+x.pm)?x.cotas*x.pm:0),0),rm=P.it.reduce((a,x)=>a+(ok(renda(x.tk))?x.cotas*renda(x.tk):0),0);
+    $("ctKpis").innerHTML=[["Valor atual",fR(P.tot)],["Custo (preço médio)",inv?fR(inv):"–"],["Resultado",inv?(P.tot>=inv?"+":"")+fP(P.tot/inv-1):"–"],["Renda mensal estimada",fR(rm)],["DY da carteira",P.tot?fP(rm*12/P.tot):"–"]]
+      .map(([a,b],i)=>'<div class="kpi'+(i?'':' main')+'"><span class="label">'+a+'</span><span class="v">'+b+'</span></div>').join("");
+    $("ctMsg").innerHTML=(Math.abs(P.somaAlvo-100)>0.01&&C.itens.length?'<span class="ct-warn">Pesos alvo somam '+fN(P.somaAlvo,1)+'%: ajuste para 100%.</span> ':'')+
+      (P.gasto||P.venda?'Compras: '+fR(P.gasto)+(P.vende?' · vendas: '+fR(P.venda):'')+(P.ap?' · sobra do aporte: '+fR(P.ap-P.gasto+P.venda):''):'');
+    const cols=["Fundo","Cotas","Preço médio","Preço","Valor","Peso atual","Peso alvo","Diferença","Posição na faixa","Sugestão",""];
+    $("tCart").innerHTML='<thead><tr>'+cols.map((c,i)=>'<th'+(i===0||i===8?' class="txt"':'')+'>'+c+'</th>').join("")+'</tr></thead><tbody>'+
+      (P.it.length?P.it.sort((a,b)=>b.v-a.v).map(x=>{const f=F[x.tk],cls=f&&f.impacto_ir?' class="tk-'+esc(f.impacto_ir)+'"':'',d=(+x.alvo||0)/100-x.peso;
+        return '<tr data-ct="'+esc(x.tk)+'"><td class="txt"><span'+cls+'>'+esc(x.tk)+'</span></td>'+
+        '<td><input type="number" min="0" step="1" data-k="cotas" value="'+esc(x.cotas)+'" aria-label="Cotas de '+esc(x.tk)+'"></td>'+
+        '<td><input type="number" min="0" step="0.01" data-k="pm" value="'+esc(ok(+x.pm)?x.pm:"")+'" aria-label="Preço médio de '+esc(x.tk)+'"></td>'+
+        '<td>'+fR(x.p)+'</td><td>'+fR(x.v)+'</td><td>'+fP(x.peso)+'</td>'+
+        '<td><input type="number" min="0" max="100" step="0.5" data-k="alvo" value="'+esc(ok(+x.alvo)?x.alvo:"")+'" aria-label="Peso alvo de '+esc(x.tk)+'"></td>'+
+        '<td>'+(d>0?"+":"")+fN(d*100,1)+' p.p.</td>'+
+        '<td class="txt">'+(f&&f.posicao?'<span class="pill '+esc(f.posicao)+'">'+esc(f.posicao)+'</span>':'<span class="hint">fora do painel</span>')+'</td>'+
+        '<td>'+(x.acao>0?'<span class="buy">Comprar '+x.acao+'</span>':x.acao<0?'<span class="sell">Vender '+(-x.acao)+'</span>':'–')+'</td>'+
+        '<td><button type="button" data-rm aria-label="Remover '+esc(x.tk)+'">Remover</button></td></tr>'}).join("")
+      :'<tr><td class="txt" colspan="11">Nenhum fundo ainda. Adicione o primeiro no formulário acima.</td></tr>')+'</tbody>'}
+  $("ctForm").addEventListener("submit",e=>{e.preventDefault();const tk=$("ctTk").value.trim().toUpperCase(),q=Math.max(0,Math.round(+$("ctQt").value||0));
+    if(!/^[A-Z]{4}\d{2}[A-Z]?$/.test(tk)){$("ctSave").textContent="Código inválido.";return}
+    const pm=parseFloat($("ctPm").value),al=parseFloat($("ctAl").value),i=C.itens.findIndex(x=>x.tk===tk);
+    const novo={tk,cotas:q,pm:ok(pm)?pm:(i>=0?C.itens[i].pm:null),alvo:ok(al)?al:(i>=0?C.itens[i].alvo:0)};
+    if(i>=0)C.itens[i]=novo;else C.itens.push(novo);
+    $("ctForm").reset();salvar();draw()});
+  $("tCart").addEventListener("change",e=>{const inp=e.target.closest("input[data-k]");if(!inp)return;const tk=inp.closest("tr").dataset.ct,x=C.itens.find(y=>y.tk===tk);if(!x)return;
+    const v=parseFloat(inp.value);x[inp.dataset.k]=inp.dataset.k==="cotas"?Math.max(0,Math.round(v||0)):(ok(v)?v:null);salvar();draw()});
+  $("tCart").addEventListener("click",e=>{const b=e.target.closest("[data-rm]");if(!b)return;const tk=b.closest("tr").dataset.ct;C.itens=C.itens.filter(x=>x.tk!==tk);salvar();draw()});
+  ["ctAp","ctVd"].forEach(id=>$(id).addEventListener("input",draw));
+  draw();
+})();
 })();
 </script>
 </body>
