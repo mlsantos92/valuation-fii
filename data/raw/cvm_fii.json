@@ -2,6 +2,24 @@
  "fonte": "CVM, dados abertos: informe mensal de FII",
  "gerado_em": "2026-12-16",
  "fundos": {
+  "AAZQ11": {
+   "cnpj": "44.625.826/0001-11",
+   "nome": "AZ QUEST SOLE FIAGRO - IMOBILIÁRIO",
+   "data_referencia": "2025-08-01",
+   "vp_cota": 8.63860047457941,
+   "patrimonio": 207648492.97,
+   "cotas": 24037284.0,
+   "rendimentos": [
+    0.094876,
+    0.095243,
+    0.095202,
+    0.134505,
+    0.100273,
+    0.099957
+   ],
+   "rendimento_mediana_3m": 0.10027296573210724,
+   "fatia_cri_cra_lci": 0.7444144886806436
+  },
   "ABCP11": {
    "cnpj": "01.201.140/0001-90",
    "nome": "GRAND PLAZA SHOPPING FII DE RESPONSABILIDADE LIMITADA",
@@ -57,6 +75,17 @@
    "rendimento_mediana_3m": null,
    "fatia_cri_cra_lci": 1.0
   },
+  "AGRX11": {
+   "cnpj": "43.951.911/0001-07",
+   "nome": "FUNDO DE INVESTIMENTO EXES ARAGUAIA FIAGRO IMOBILIARIO",
+   "data_referencia": "2025-09-01",
+   "vp_cota": 10.5560214590158,
+   "patrimonio": 188986046.14,
+   "cotas": 17903151.0,
+   "rendimentos": [],
+   "rendimento_mediana_3m": null,
+   "fatia_cri_cra_lci": 0.8851631003687163
+  },
   "AIEC11": {
    "cnpj": "35.765.826/0001-26",
    "nome": "ARCH EDIFICIOS CORPORATIVOS FII",
@@ -77,7 +106,7 @@
   },
   "AJFI11": {
    "cnpj": "51.472.985/0001-99",
-   "nome": "AJ MALLS FUNDO DE INVESTIMENTO IMOBILIRIO",
+   "nome": "AJ MALLS FUNDO DE INVESTIMENTO IMOBILIÁRIO",
    "data_referencia": "2026-10-01",
    "vp_cota": 10.4227963549491,
    "patrimonio": 350476720.93,
@@ -124,7 +153,7 @@
   },
   "ALZC11": {
    "cnpj": "40.011.324/0001-40",
-   "nome": "ALIANZA CR?ITO FII",
+   "nome": "ALIANZA CRÉDITO FII",
    "data_referencia": "2026-10-01",
    "vp_cota": 8.691844,
    "patrimonio": 244396505.99,
@@ -152,7 +181,7 @@
   },
   "ANCR11": {
    "cnpj": "07.789.135/0001-27",
-   "nome": "FUNDO DE INVESTIMENTO IMOBILIRIO ANCAR IC",
+   "nome": "FUNDO DE INVESTIMENTO IMOBILIÁRIO ANCAR IC",
    "data_referencia": "2026-10-01",
    "vp_cota": 122.69418172201,
    "patrimonio": 4399409687.91,
@@ -176,7 +205,7 @@
   },
   "APTO11": {
    "cnpj": "42.432.327/0001-82",
-   "nome": "NAVI RESIDENCIAL FUNDO DE INVESTIMENTO IMOBILIRIO",
+   "nome": "NAVI RESIDENCIAL FUNDO DE INVESTIMENTO IMOBILIÁRIO",
    "data_referencia": "2026-10-01",
    "vp_cota": 9.90603786630623,
    "patrimonio": 45688895.31,
@@ -216,7 +245,7 @@
   },
   "AQLL11": {
    "cnpj": "13.555.918/0001-49",
-   "nome": "AQUILLA FUNDO DE INVESTIMENTO IMOBILIRIO",
+   "nome": "AQUILLA FUNDO DE INVESTIMENTO IMOBILIÁRIO",
    "data_referencia": "2026-11-01",
    "vp_cota": 761.299145464912,
    "patrimonio": 111011116.51,
@@ -274,7 +303,7 @@
   },
   "ASMT11": {
    "cnpj": "38.293.921/0001-62",
-   "nome": "DAYCOVAL RE MULTIESTRAT?IA FII RL",
+   "nome": "DAYCOVAL RE MULTIESTRATÉGIA FII RL",
    "data_referencia": "2026-10-01",
    "vp_cota": 9.639805,
    "patrimonio": 164849690.88,
@@ -328,7 +357,7 @@
   },
   "ATSA11": {
    "cnpj": "12.809.972/0001-00",
-   "nome": "HEDGE ATRIUM SHOPPING SANTO ANDR?FUNDO DE INVEST IMOB",
+   "nome": "HEDGE ATRIUM SHOPPING SANTO ANDRÉ FUNDO DE INVEST IMOB",
    "data_referencia": "2026-10-01",
    "vp_cota": 74.8837177474572,
    "patrimonio": 131131948.38,
@@ -346,7 +375,7 @@
   },
   "AUGM11": {
    "cnpj": "55.296.764/0001-68",
-   "nome": "AUGME CR?ITO ESTRUTURADO FUNDO DE INVESTIMENTO IMOBILIRIO",
+   "nome": "AUGME CRÉDITO ESTRUTURADO FUNDO DE INVESTIMENTO IMOBILIÁRIO",
    "data_referencia": "2026-10-01",
    "vp_cota": 6.64533675843917,
    "patrimonio": 112614767.43,
@@ -364,7 +393,7 @@
   },
   "AUMT11": {
    "cnpj": "65.427.709/0001-13",
-   "nome": "FUNDO DE INVESTIMENTO IMOBILIRIO AURUM TERRA RL",
+   "nome": "FUNDO DE INVESTIMENTO IMOBILIÁRIO AURUM TERRA RL",
    "data_referencia": "2026-11-01",
    "vp_cota": 122.771558536585,
    "patrimonio": 25168169.5,
@@ -449,7 +478,7 @@
   },
   "AZPR11": {
    "cnpj": "51.665.327/0001-13",
-   "nome": "AZ PANORAMA CR?ITO IMOBILIRIO FII",
+   "nome": "AZ PANORAMA CRÉDITO IMOBILIÁRIO FII",
    "data_referencia": "2026-10-01",
    "vp_cota": 9.64115603930684,
    "patrimonio": 144267405.19,
@@ -467,7 +496,7 @@
   },
   "AZSG11": {
    "cnpj": "65.782.151/0001-94",
-   "nome": "AZ SOLARGRID RENDA SOLAR FUNDO DE INVESTIMENTO IMOBILIRIO",
+   "nome": "AZ SOLARGRID RENDA SOLAR FUNDO DE INVESTIMENTO IMOBILIÁRIO",
    "data_referencia": "2026-10-01",
    "vp_cota": 2169.31438002476,
    "patrimonio": 43374898.7,
@@ -476,9 +505,39 @@
    "rendimento_mediana_3m": null,
    "fatia_cri_cra_lci": 0.0
   },
+  "BARI11": {
+   "cnpj": "29.267.567/0001-00",
+   "nome": "VBI RENDIMENTOS IMOBILIARIOS I FII RESP LIMITADA",
+   "data_referencia": "2025-08-01",
+   "vp_cota": 78.481069759533,
+   "patrimonio": 363696267.15,
+   "cotas": 4634191.0,
+   "rendimentos": [
+    0.957475,
+    1.003341,
+    0.967761,
+    1.048592,
+    0.674466
+   ],
+   "rendimento_mediana_3m": 0.967761121485109,
+   "fatia_cri_cra_lci": 0.0
+  },
+  "BBFI11": {
+   "cnpj": "07.000.400/0001-46",
+   "nome": "BB PROGRESSIVO FII",
+   "data_referencia": "2026-01-01",
+   "vp_cota": 33.912882,
+   "patrimonio": 4408674.69,
+   "cotas": 130000.0,
+   "rendimentos": [
+    5.845267
+   ],
+   "rendimento_mediana_3m": 5.845267276122,
+   "fatia_cri_cra_lci": null
+  },
   "BBFO11": {
    "cnpj": "37.180.091/0001-02",
-   "nome": "BB FUNDO DE FUNDOS - FUNDO DE INVESTIMENTO IMOBILIRIO",
+   "nome": "BB FUNDO DE FUNDOS - FUNDO DE INVESTIMENTO IMOBILIÁRIO",
    "data_referencia": "2026-11-01",
    "vp_cota": 64.8928214590774,
    "patrimonio": 259824367.84,
@@ -493,6 +552,24 @@
    ],
    "rendimento_mediana_3m": 0.7700241465713427,
    "fatia_cri_cra_lci": 0.0
+  },
+  "BBGO11": {
+   "cnpj": "42.592.257/0001-20",
+   "nome": "BB FUNDO DE INVESTIMENTO DE CRÉDITO FIAGRO-IMOBILIÁRIO",
+   "data_referencia": "2025-09-01",
+   "vp_cota": 93.2296931636258,
+   "patrimonio": 373400210.79,
+   "cotas": 4005164.0,
+   "rendimentos": [
+    0.954308,
+    0.953173,
+    0.957585,
+    0.902104,
+    0.903384,
+    0.889971
+   ],
+   "rendimento_mediana_3m": 0.9021042439420903,
+   "fatia_cri_cra_lci": 0.9593123482350103
   },
   "BBIG11": {
    "cnpj": "54.375.187/0001-37",
@@ -514,7 +591,7 @@
   },
   "BBPO11": {
    "cnpj": "14.410.722/0001-29",
-   "nome": "TIVIO RENDA IMOBILIRIA",
+   "nome": "TIVIO RENDA IMOBILIÁRIA",
    "data_referencia": "2026-11-01",
    "vp_cota": 101.53469231122,
    "patrimonio": 1616400825.84,
@@ -532,7 +609,7 @@
   },
   "BBRC11": {
    "cnpj": "12.681.340/0001-04",
-   "nome": "BB RENDA CORPORATIVA FUNDO DE INVESTIMENTO IMOBILIRIO - FII",
+   "nome": "BB RENDA CORPORATIVA FUNDO DE INVESTIMENTO IMOBILIÁRIO - FII",
    "data_referencia": "2026-11-01",
    "vp_cota": 103.786917320755,
    "patrimonio": 165021198.54,
@@ -549,7 +626,7 @@
   },
   "BCIA11": {
    "cnpj": "20.216.935/0001-17",
-   "nome": "BRADESCO CARTEIRA IMOBILIRIA ATIVA FII",
+   "nome": "BRADESCO CARTEIRA IMOBILIÁRIA ATIVA FII",
    "data_referencia": "2026-11-01",
    "vp_cota": 94.1322322681296,
    "patrimonio": 350081348.83,
@@ -603,7 +680,7 @@
   },
   "BGRJ11": {
    "cnpj": "63.941.672/0001-11",
-   "nome": "BGR CIDADE JARDIM FUNDO DE INVESTIMENTO IMOBILIRIO - RL",
+   "nome": "BGR CIDADE JARDIM FUNDO DE INVESTIMENTO IMOBILIÁRIO - RL",
    "data_referencia": "2026-10-01",
    "vp_cota": 109.597921992813,
    "patrimonio": 150514662.2,
@@ -621,7 +698,7 @@
   },
   "BICE11": {
    "cnpj": "39.332.032/0001-20",
-   "nome": "BRIO CR?ITO ESTRUTURADO - FUNDO DE INVESTIMENTO IMOBILIRIO",
+   "nome": "BRIO CRÉDITO ESTRUTURADO - FUNDO DE INVESTIMENTO IMOBILIÁRIO",
    "data_referencia": "2026-10-01",
    "vp_cota": 780.484562339784,
    "patrimonio": 104127567.4,
@@ -636,6 +713,19 @@
    ],
    "rendimento_mediana_3m": 3.9397993890863776,
    "fatia_cri_cra_lci": 0.17653903393938983
+  },
+  "BICR11": {
+   "cnpj": "34.007.109/0001-72",
+   "nome": "ALIANZA TÍTULOS FII",
+   "data_referencia": "2025-01-01",
+   "vp_cota": 41.611821,
+   "patrimonio": 20805910.51,
+   "cotas": 500000.0,
+   "rendimentos": [
+    0.81555
+   ],
+   "rendimento_mediana_3m": 0.815550079779,
+   "fatia_cri_cra_lci": 0.0
   },
   "BIPD11": {
    "cnpj": "42.869.892/0001-01",
@@ -668,7 +758,7 @@
   },
   "BLCA11": {
    "cnpj": "41.076.748/0001-55",
-   "nome": "CATUA?VBI FII RL",
+   "nome": "CATUAÍ VBI FII RL",
    "data_referencia": "2026-11-01",
    "vp_cota": 119.951617,
    "patrimonio": 191922587.79,
@@ -681,7 +771,7 @@
   },
   "BLMG11": {
    "cnpj": "34.081.637/0001-71",
-   "nome": "BLUEMACAW LOG?TICA FUNDO INVESTIMENTO",
+   "nome": "BLUEMACAW LOGÍSTICA FUNDO INVESTIMENTO",
    "data_referencia": "2026-10-01",
    "vp_cota": 42.15352294,
    "patrimonio": 195803114.05,
@@ -728,7 +818,7 @@
   },
   "BLSC11": {
    "cnpj": "53.095.823/0001-04",
-   "nome": "BLUE SECURITIES FUNDO DE INVESTIMENTO IMOBILIRIO",
+   "nome": "BLUE SECURITIES FUNDO DE INVESTIMENTO IMOBILIÁRIO",
    "data_referencia": "2026-10-01",
    "vp_cota": 98.1483017666667,
    "patrimonio": 29444490.53,
@@ -743,6 +833,32 @@
    ],
    "rendimento_mediana_3m": 0.9845209141096003,
    "fatia_cri_cra_lci": 0.9808394488237312
+  },
+  "BLUR11": {
+   "cnpj": "38.051.307/0001-94",
+   "nome": "FII BLUE RECEBÍVEIS",
+   "data_referencia": "2025-06-01",
+   "vp_cota": 76.130227,
+   "patrimonio": 6851720.42,
+   "cotas": 90000.0,
+   "rendimentos": [
+    0.470499,
+    0.510808,
+    0.540565
+   ],
+   "rendimento_mediana_3m": 0.5108083017127499,
+   "fatia_cri_cra_lci": null
+  },
+  "BMII11": {
+   "cnpj": "02.027.437/0001-44",
+   "nome": "FUNDO DE INVESTIMENTO IMOB BRASILIO MACH",
+   "data_referencia": "2025-01-01",
+   "vp_cota": 454.05717676,
+   "patrimonio": 34190505.41,
+   "cotas": 75300.0,
+   "rendimentos": [],
+   "rendimento_mediana_3m": null,
+   "fatia_cri_cra_lci": 0.0
   },
   "BMLC11": {
    "cnpj": "14.376.247/0001-11",
@@ -810,6 +926,17 @@
    "rendimento_mediana_3m": null,
    "fatia_cri_cra_lci": 0.0
   },
+  "BPFF11": {
+   "cnpj": "17.324.357/0001-28",
+   "nome": "FII BRASIL PLURAL ABSOLUTO FUNDOS DE FUNDOS",
+   "data_referencia": "2025-09-01",
+   "vp_cota": 62.148381032454,
+   "patrimonio": 279190787.97,
+   "cotas": 4492326.0,
+   "rendimentos": [],
+   "rendimento_mediana_3m": null,
+   "fatia_cri_cra_lci": 0.0
+  },
   "BPLC11": {
    "cnpj": "28.267.555/0001-13",
    "nome": "BASILICA PARTNERS LED COPORATE FII",
@@ -841,7 +968,7 @@
   },
   "BRCO11": {
    "cnpj": "20.748.515/0001-81",
-   "nome": "BRESCO LOGISTICA FUNDO DE INVESTIMENTO IMOBILIRIO",
+   "nome": "BRESCO LOGISTICA FUNDO DE INVESTIMENTO IMOBILIÁRIO",
    "data_referencia": "2026-10-01",
    "vp_cota": 114.561905459781,
    "patrimonio": 2064554810.56,
@@ -887,7 +1014,7 @@
   },
   "BRHT11": {
    "cnpj": "15.461.076/0001-91",
-   "nome": "FUNDO DE INVESTIMENTO IMOBILIRIO BR HOT?S",
+   "nome": "FUNDO DE INVESTIMENTO IMOBILIÁRIO BR HOTÉIS",
    "data_referencia": "2026-11-01",
    "vp_cota": 58.3266936818997,
    "patrimonio": 107418930.24,
@@ -909,7 +1036,7 @@
   },
   "BRIP11": {
    "cnpj": "34.895.752/0001-80",
-   "nome": "BRIO REAL ESTATE III FUNDO DE INVESTIMENTO IMOBILIRIO",
+   "nome": "BRIO REAL ESTATE III FUNDO DE INVESTIMENTO IMOBILIÁRIO",
    "data_referencia": "2026-10-01",
    "vp_cota": 537.301183849635,
    "patrimonio": 115774972.59,
@@ -978,9 +1105,27 @@
    "rendimento_mediana_3m": null,
    "fatia_cri_cra_lci": 0.0
   },
+  "BTAL11": {
+   "cnpj": "36.642.244/0001-15",
+   "nome": "BTGP AGRO LOG FII",
+   "data_referencia": "2026-01-01",
+   "vp_cota": 115.961163,
+   "patrimonio": 693765025.57,
+   "cotas": 5982736.0,
+   "rendimentos": [
+    1.536601,
+    0.855525,
+    0.789427,
+    0.884286,
+    0.630728,
+    0.756879
+   ],
+   "rendimento_mediana_3m": 0.756878510901,
+   "fatia_cri_cra_lci": 0.0
+  },
   "BTCI11": {
    "cnpj": "09.552.812/0001-14",
-   "nome": "BTG CR?ITO IMOB FII",
+   "nome": "BTG CRÉDITO IMOB FII",
    "data_referencia": "2026-11-01",
    "vp_cota": 10.007598,
    "patrimonio": 995967889.54,
@@ -1088,6 +1233,24 @@
    "rendimento_mediana_3m": 1.3878323446255851,
    "fatia_cri_cra_lci": 0.0
   },
+  "BTRA11": {
+   "cnpj": "41.076.607/0001-32",
+   "nome": "TERRAS AGRICOLAS FII",
+   "data_referencia": "2025-12-01",
+   "vp_cota": 113.351806,
+   "patrimonio": 381378840.51,
+   "cotas": 3364559.0,
+   "rendimentos": [
+    0.229751,
+    0.14993,
+    0.976495,
+    0.422836,
+    0.438443,
+    0.671269
+   ],
+   "rendimento_mediana_3m": 0.4384428692699999,
+   "fatia_cri_cra_lci": 0.0
+  },
   "BTRU11": {
    "cnpj": "08.098.114/0001-28",
    "nome": "BTG RENDA URB FII",
@@ -1103,7 +1266,7 @@
   },
   "BTSG11": {
    "cnpj": "36.098.375/0001-83",
-   "nome": "BTSP I FUNDO DE INVESTIMENTO IMOBILIRIO",
+   "nome": "BTSP I FUNDO DE INVESTIMENTO IMOBILIÁRIO",
    "data_referencia": "2026-11-01",
    "vp_cota": 156.1721068,
    "patrimonio": 121035725.35,
@@ -1121,7 +1284,7 @@
   },
   "BTSI11": {
    "cnpj": "36.930.464/0001-44",
-   "nome": "BTSP II FUNDO DE INVESTIMENTO IMOBILIRI",
+   "nome": "BTSP II FUNDO DE INVESTIMENTO IMOBILIÁRI",
    "data_referencia": "2026-11-01",
    "vp_cota": 134.51893087,
    "patrimonio": 857418419.13,
@@ -1173,7 +1336,7 @@
   },
   "BVAR11": {
    "cnpj": "21.126.204/0001-43",
-   "nome": "FUNDO DE INVESTIMENTO IMOBILIRIO BRASIL VAREJO",
+   "nome": "FUNDO DE INVESTIMENTO IMOBILIÁRIO BRASIL VAREJO",
    "data_referencia": "2026-10-01",
    "vp_cota": 597.513094814081,
    "patrimonio": 373768341.33,
@@ -1191,7 +1354,7 @@
   },
   "CACR11": {
    "cnpj": "32.065.364/0001-46",
-   "nome": "CARTESIA RECEB?EIS IMOBILIRIOS FII RESP LIMITADA",
+   "nome": "CARTESIA RECEBÍVEIS IMOBILIÁRIOS FII RESP LIMITADA",
    "data_referencia": "2026-10-01",
    "vp_cota": 89.402962493828,
    "patrimonio": 432381693.18,
@@ -1327,9 +1490,24 @@
    "rendimento_mediana_3m": null,
    "fatia_cri_cra_lci": 0.0
   },
+  "CFHI11": {
+   "cnpj": "34.508.923/0001-70",
+   "nome": "CF2 FUNDO DE INVESTIMENTO IMOBILIÁRIO",
+   "data_referencia": "2025-11-01",
+   "vp_cota": 26.5754222,
+   "patrimonio": 2514034.94,
+   "cotas": 94600.0,
+   "rendimentos": [
+    23.143337,
+    9.165131,
+    1.117019
+   ],
+   "rendimento_mediana_3m": 9.165131489863615,
+   "fatia_cri_cra_lci": null
+  },
   "CFII11": {
    "cnpj": "41.325.993/0001-59",
-   "nome": "CF3 FUNDO DE INVESTIMENTO IMOBILIRIO",
+   "nome": "CF3 FUNDO DE INVESTIMENTO IMOBILIÁRIO",
    "data_referencia": "2026-10-01",
    "vp_cota": 125.63302401064,
    "patrimonio": 15869837.96,
@@ -1342,7 +1520,7 @@
   },
   "CHLL11": {
    "cnpj": "18.950.957/0001-64",
-   "nome": "CHALLENGER FUNDO DE INVESTIMENTO IMOBILIRIO - FII",
+   "nome": "CHALLENGER FUNDO DE INVESTIMENTO IMOBILIÁRIO - FII",
    "data_referencia": "2026-10-01",
    "vp_cota": 5653.82663800139,
    "patrimonio": 4034850914.86,
@@ -1427,6 +1605,37 @@
    "rendimento_mediana_3m": null,
    "fatia_cri_cra_lci": 0.0
   },
+  "CPAC11": {
+   "cnpj": "49.844.718/0001-53",
+   "nome": "CAPITÂNIA AGRO CRÉDITO FIAGRO-IMOBILIÁRIO",
+   "data_referencia": "2025-08-01",
+   "vp_cota": 9.98177857690767,
+   "patrimonio": 262598434.81,
+   "cotas": 26307780.0,
+   "rendimentos": [
+    0.090759,
+    0.099649,
+    0.101142,
+    0.105343,
+    0.105125,
+    0.105138
+   ],
+   "rendimento_mediana_3m": 0.1051380737505685,
+   "fatia_cri_cra_lci": 0.7388283758013727
+  },
+  "CPFF11": {
+   "cnpj": "34.081.611/0001-23",
+   "nome": "CAPITANIA FOF FII RL",
+   "data_referencia": "2025-05-01",
+   "vp_cota": 62.485006,
+   "patrimonio": 67464811.29,
+   "cotas": 1079696.0,
+   "rendimentos": [
+    0.511558
+   ],
+   "rendimento_mediana_3m": 0.511558275646,
+   "fatia_cri_cra_lci": 0.0
+  },
   "CPHG11": {
    "cnpj": "69.205.494/0001-47",
    "nome": "CAP CRED HG FII",
@@ -1437,6 +1646,17 @@
    "rendimentos": [],
    "rendimento_mediana_3m": null,
    "fatia_cri_cra_lci": 0.3728523973615594
+  },
+  "CPHH11": {
+   "cnpj": "60.105.999/0001-65",
+   "nome": "CAPIT REIT III FII",
+   "data_referencia": "2025-04-01",
+   "vp_cota": 73.461371,
+   "patrimonio": 108236367.68,
+   "cotas": 1473378.0,
+   "rendimentos": [],
+   "rendimento_mediana_3m": null,
+   "fatia_cri_cra_lci": 0.0
   },
   "CPLG11": {
    "cnpj": "52.371.756/0001-40",
@@ -1458,7 +1678,7 @@
   },
   "CPOF11": {
    "cnpj": "48.916.699/0001-60",
-   "nome": "CAPITIA OFFICE FII",
+   "nome": "CAPITÂNIA OFFICE FII",
    "data_referencia": "2026-11-01",
    "vp_cota": 126.207499,
    "patrimonio": 759491107.98,
@@ -1472,7 +1692,7 @@
   },
   "CPSH11": {
    "cnpj": "47.896.665/0001-99",
-   "nome": "FII CAPITIA SHOPP",
+   "nome": "FII CAPITÂNIA SHOPP",
    "data_referencia": "2026-10-01",
    "vp_cota": 11.452108,
    "patrimonio": 1410485632.82,
@@ -1487,6 +1707,28 @@
    ],
    "rendimento_mediana_3m": 0.138582280338,
    "fatia_cri_cra_lci": 0.0
+  },
+  "CPTA11": {
+   "cnpj": "60.607.442/0001-22",
+   "nome": "CAPITANIA AGRO CART",
+   "data_referencia": "2025-07-01",
+   "vp_cota": 4.964361,
+   "patrimonio": 107008707.67,
+   "cotas": 21555382.0,
+   "rendimentos": [],
+   "rendimento_mediana_3m": null,
+   "fatia_cri_cra_lci": 0.8463105664519626
+  },
+  "CPTR11": {
+   "cnpj": "42.537.579/0001-76",
+   "nome": "CAPITANIA FIAGRO RL",
+   "data_referencia": "2025-08-01",
+   "vp_cota": 9.866708,
+   "patrimonio": 195604315.69,
+   "cotas": 19824678.0,
+   "rendimentos": [],
+   "rendimento_mediana_3m": null,
+   "fatia_cri_cra_lci": 0.8080630058358579
   },
   "CPTS11": {
    "cnpj": "18.979.895/0001-13",
@@ -1521,9 +1763,20 @@
    "rendimento_mediana_3m": 0.099949307328,
    "fatia_cri_cra_lci": 0.0
   },
+  "CRAA11": {
+   "cnpj": "48.903.610/0001-21",
+   "nome": "SPARTA FIAGRO RL",
+   "data_referencia": "2025-08-01",
+   "vp_cota": 102.130405,
+   "patrimonio": 242032309.76,
+   "cotas": 2369836.0,
+   "rendimentos": [],
+   "rendimento_mediana_3m": null,
+   "fatia_cri_cra_lci": 1.0
+  },
   "CRFF11": {
    "cnpj": "31.887.401/0001-39",
-   "nome": "CX RIO BRAVO FUNDO DE FUNDOS DE INVESTIMENTO IMOBILIRIO II",
+   "nome": "CX RIO BRAVO FUNDO DE FUNDOS DE INVESTIMENTO IMOBILIÁRIO II",
    "data_referencia": "2026-10-01",
    "vp_cota": 76.9571394266999,
    "patrimonio": 53103504.49,
@@ -1541,7 +1794,7 @@
   },
   "CSMC11": {
    "cnpj": "41.081.336/0001-03",
-   "nome": "COSMIC FUNDO DE INVESTIMENTO IMOBILIRIO",
+   "nome": "COSMIC FUNDO DE INVESTIMENTO IMOBILIÁRIO",
    "data_referencia": "2026-10-01",
    "vp_cota": 1094.51785969105,
    "patrimonio": 2064599810.98,
@@ -1603,7 +1856,7 @@
   },
   "CXAG11": {
    "cnpj": "40.189.596/0001-34",
-   "nome": "FUNDO DE INVESTIMENTO IMOBILIRIO CAIXA AGENCIAS",
+   "nome": "FUNDO DE INVESTIMENTO IMOBILIÁRIO CAIXA AGENCIAS",
    "data_referencia": "2026-10-01",
    "vp_cota": 103.491210927279,
    "patrimonio": 216360898.88,
@@ -1639,7 +1892,7 @@
   },
   "CXCI11": {
    "cnpj": "42.066.916/0001-94",
-   "nome": "FUNDO DE INVESTIMENTO IMOBILIRIO CAIXA CARTEIRA IMOBILIRIA",
+   "nome": "FUNDO DE INVESTIMENTO IMOBILIÁRIO CAIXA CARTEIRA IMOBILIÁRIA",
    "data_referencia": "2026-10-01",
    "vp_cota": 72.4430015366477,
    "patrimonio": 149067847.78,
@@ -1657,7 +1910,7 @@
   },
   "CXCO11": {
    "cnpj": "38.658.984/0001-75",
-   "nome": "FII CAIXA IM?EIS CORPORATIVOS",
+   "nome": "FII CAIXA IMÓVEIS CORPORATIVOS",
    "data_referencia": "2026-10-01",
    "vp_cota": 97.21867793,
    "patrimonio": 381534701.55,
@@ -1704,7 +1957,7 @@
   },
   "CXSP11": {
    "cnpj": "22.211.522/0001-75",
-   "nome": "FUNDO DE INVESTIMENTO IMOBILIRIO CAIXA CONVIDA SUAPE RL",
+   "nome": "FUNDO DE INVESTIMENTO IMOBILIÁRIO CAIXA CONVIDA SUAPE RL",
    "data_referencia": "2026-10-01",
    "vp_cota": 404579.6645,
    "patrimonio": 72824339.61,
@@ -1731,7 +1984,7 @@
   },
   "CYCR11": {
    "cnpj": "36.501.233/0001-15",
-   "nome": "CYRELA CR?ITO - FUNDO DE INVESTIMENTO IMOBILIRIO",
+   "nome": "CYRELA CRÉDITO - FUNDO DE INVESTIMENTO IMOBILIÁRIO",
    "data_referencia": "2026-10-01",
    "vp_cota": 9.47004282828371,
    "patrimonio": 346124809.5,
@@ -1805,9 +2058,20 @@
    "rendimento_mediana_3m": 0.10259785052999999,
    "fatia_cri_cra_lci": 0.0
   },
+  "DCRA11": {
+   "cnpj": "42.888.360/0001-11",
+   "nome": "FIAGRO DEVANT",
+   "data_referencia": "2025-08-01",
+   "vp_cota": 9.694796,
+   "patrimonio": 65332307.14,
+   "cotas": 6738905.0,
+   "rendimentos": [],
+   "rendimento_mediana_3m": null,
+   "fatia_cri_cra_lci": 0.9814631447664086
+  },
   "DEVA11": {
    "cnpj": "37.087.810/0001-37",
-   "nome": "DEVANT RECEB?EIS IMOBILIRIOS FII",
+   "nome": "DEVANT RECEBÍVEIS IMOBILIÁRIOS FII",
    "data_referencia": "2026-10-01",
    "vp_cota": 94.90287382,
    "patrimonio": 1332902131.67,
@@ -1825,7 +2089,7 @@
   },
   "DLMT11": {
    "cnpj": "28.108.193/0001-18",
-   "nome": "DEL MONTE AJAX FUNDO DE INVESTIMENTO IMOBILIRIO - FII DE RL",
+   "nome": "DEL MONTE AJAX FUNDO DE INVESTIMENTO IMOBILIÁRIO - FII DE RL",
    "data_referencia": "2026-10-01",
    "vp_cota": 0.775971484315821,
    "patrimonio": 10262841.05,
@@ -1854,7 +2118,7 @@
   },
   "DPRO11": {
    "cnpj": "42.922.127/0001-08",
-   "nome": "DEVANT PROPERTIES FUNDO DE INVESTIMENTO IMOBILIRIO",
+   "nome": "DEVANT PROPERTIES FUNDO DE INVESTIMENTO IMOBILIÁRIO",
    "data_referencia": "2026-10-01",
    "vp_cota": 9.43094549909858,
    "patrimonio": 47185095.14,
@@ -1870,9 +2134,24 @@
    "rendimento_mediana_3m": 0.05999024431976607,
    "fatia_cri_cra_lci": 0.0
   },
+  "DRIT11": {
+   "cnpj": "10.456.810/0001-00",
+   "nome": "DRIT11 FII",
+   "data_referencia": "2025-05-01",
+   "vp_cota": 133.562299,
+   "patrimonio": 61876341.24,
+   "cotas": 463277.0,
+   "rendimentos": [
+    0.530576,
+    0.434328,
+    0.52609
+   ],
+   "rendimento_mediana_3m": 0.52608987515409,
+   "fatia_cri_cra_lci": 0.0
+  },
   "DUTR11": {
    "cnpj": "19.267.845/0001-76",
-   "nome": "VGS FUNDO DE INVESTIMENTO IMOBILIRIO - FII",
+   "nome": "VGS FUNDO DE INVESTIMENTO IMOBILIÁRIO - FII",
    "data_referencia": "2026-11-01",
    "vp_cota": 3577.52558202286,
    "patrimonio": 102111924.25,
@@ -1930,7 +2209,7 @@
   },
   "EDFO11": {
    "cnpj": "06.175.262/0001-73",
-   "nome": "FII EDIF?IO OURINVEST",
+   "nome": "FII EDIFÍCIO OURINVEST",
    "data_referencia": "2026-10-01",
    "vp_cota": 190.531606867672,
    "patrimonio": 56873684.65,
@@ -1971,9 +2250,27 @@
    "rendimento_mediana_3m": 53.71063821594035,
    "fatia_cri_cra_lci": 0.0
   },
+  "EGAF11": {
+   "cnpj": "41.224.330/0001-48",
+   "nome": "FII ECOAGRO I - FIAGRO",
+   "data_referencia": "2025-06-01",
+   "vp_cota": 99.04400363,
+   "patrimonio": 310197301.58,
+   "cotas": 3131914.0,
+   "rendimentos": [
+    1.220448,
+    1.324752,
+    1.255591,
+    1.222624,
+    1.316987,
+    1.408926
+   ],
+   "rendimento_mediana_3m": 1.316986862636502,
+   "fatia_cri_cra_lci": 0.8851157841726347
+  },
   "EGDB11": {
    "cnpj": "53.866.393/0001-87",
-   "nome": "FII DE DESENVO DE ESCRIT?IOS BOUTIQUE RESPONSABILIDADE LTDA",
+   "nome": "FII DE DESENVO DE ESCRITÓRIOS BOUTIQUE RESPONSABILIDADE LTDA",
    "data_referencia": "2026-10-01",
    "vp_cota": 1416.21297506262,
    "patrimonio": 169066088.75,
@@ -1995,7 +2292,7 @@
   },
   "EIRA11": {
    "cnpj": "59.202.651/0001-07",
-   "nome": "AROEIRA FUNDO DE INVESTIMENTO IMOBILIRIO",
+   "nome": "AROEIRA FUNDO DE INVESTIMENTO IMOBILIÁRIO",
    "data_referencia": "2026-10-01",
    "vp_cota": 103.364238359931,
    "patrimonio": 35793898.74,
@@ -2058,7 +2355,7 @@
   },
   "ESTQ11": {
    "cnpj": "18.497.672/0001-10",
-   "nome": "FUNDO DE INVESTIMENTO IMOBILIRIO POLO ESTOQUE II - FII",
+   "nome": "FUNDO DE INVESTIMENTO IMOBILIÁRIO POLO ESTOQUE II - FII",
    "data_referencia": "2026-10-01",
    "vp_cota": 0.0157568300589474,
    "patrimonio": 1029897.53,
@@ -2109,6 +2406,17 @@
    "rendimento_mediana_3m": null,
    "fatia_cri_cra_lci": 0.8546176688176294
   },
+  "EXTU11": {
+   "cnpj": "12.358.507/0001-09",
+   "nome": "EXITUS FIAGRO IMOBILIARIO",
+   "data_referencia": "2025-09-01",
+   "vp_cota": 1844.15722309974,
+   "patrimonio": 761057884.4,
+   "cotas": 412686.00901651,
+   "rendimentos": [],
+   "rendimento_mediana_3m": null,
+   "fatia_cri_cra_lci": 0.0
+  },
   "EZTB11": {
    "cnpj": "18.312.285/0001-61",
    "nome": "PRIME OFFICES I FII",
@@ -2133,7 +2441,7 @@
   },
   "FAMB11": {
    "cnpj": "05.562.312/0001-02",
-   "nome": "FII EDIF?IO ALMIRANTE BARROSO RL",
+   "nome": "FII EDIFÍCIO ALMIRANTE BARROSO RL",
    "data_referencia": "2026-10-01",
    "vp_cota": 1032.27708816857,
    "patrimonio": 126493169.83,
@@ -2141,6 +2449,17 @@
    "rendimentos": [],
    "rendimento_mediana_3m": null,
    "fatia_cri_cra_lci": 0.0
+  },
+  "FAOE11": {
+   "cnpj": "49.553.783/0001-20",
+   "nome": "FUNDO DE INVESTIMENTO IMOBILIÁRIO FATOR RENDA ESTRUTURADA",
+   "data_referencia": "2025-07-01",
+   "vp_cota": 0.0,
+   "patrimonio": 0.0,
+   "cotas": 0.0,
+   "rendimentos": [],
+   "rendimento_mediana_3m": null,
+   "fatia_cri_cra_lci": null
   },
   "FAVM11": {
    "cnpj": "33.354.650/0001-94",
@@ -2163,6 +2482,24 @@
    "rendimentos": [],
    "rendimento_mediana_3m": null,
    "fatia_cri_cra_lci": 0.0
+  },
+  "FGAA11": {
+   "cnpj": "42.405.905/0001-91",
+   "nome": "FG AGRO FI NAS CADEIAS PROD AGROIND FIAGRO IMOBILIARIO",
+   "data_referencia": "2025-09-01",
+   "vp_cota": 9.40986108905388,
+   "patrimonio": 424181943.2,
+   "cotas": 45078449.0,
+   "rendimentos": [
+    0.114258,
+    0.119292,
+    0.119332,
+    0.120041,
+    0.120041,
+    0.120126
+   ],
+   "rendimento_mediana_3m": 0.12004137076893355,
+   "fatia_cri_cra_lci": 0.9147247085449497
   },
   "FIGS11": {
    "cnpj": "17.590.518/0001-25",
@@ -2224,7 +2561,7 @@
   },
   "FIIT11": {
    "cnpj": "29.242.844/0001-20",
-   "nome": "TRANCOSO - FUNDO DE INVESTIMENTO IMOBILIRIO - FII",
+   "nome": "TRANCOSO - FUNDO DE INVESTIMENTO IMOBILIÁRIO - FII",
    "data_referencia": "2026-10-01",
    "vp_cota": 219.596339913606,
    "patrimonio": 14114882.15,
@@ -2235,7 +2572,7 @@
   },
   "FINF11": {
    "cnpj": "18.369.510/0001-04",
-   "nome": "FUNDO DE INVESTIMENTO IMOBILIRIO INFRA REAL ESTATE - FII RL",
+   "nome": "FUNDO DE INVESTIMENTO IMOBILIÁRIO INFRA REAL ESTATE - FII RL",
    "data_referencia": "2026-10-01",
    "vp_cota": 114.898551521052,
    "patrimonio": 94229768.36,
@@ -2264,7 +2601,7 @@
   },
   "FISD11": {
    "cnpj": "16.543.270/0001-89",
-   "nome": "SÏ DOMINGOS FUNDO DE INVESTIMENTO IMOBILIARIO- FII",
+   "nome": "SÃO DOMINGOS FUNDO DE INVESTIMENTO IMOBILIARIO- FII",
    "data_referencia": "2026-11-01",
    "vp_cota": 14.4024180229075,
    "patrimonio": 15447865.79,
@@ -2275,7 +2612,7 @@
   },
   "FISP11": {
    "cnpj": "13.598.226/0001-88",
-   "nome": "FII ESTADO DE SÏ PAULO",
+   "nome": "FII ESTADO DE SÃO PAULO",
    "data_referencia": "2026-10-01",
    "vp_cota": 523.01382964,
    "patrimonio": 443444670.93,
@@ -2286,7 +2623,7 @@
   },
   "FIVN11": {
    "cnpj": "17.854.016/0001-64",
-   "nome": "FUNDO DE INVESTIMENTO IMOBILIRIO VIDA NOVA - FII",
+   "nome": "FUNDO DE INVESTIMENTO IMOBILIÁRIO VIDA NOVA - FII",
    "data_referencia": "2026-10-01",
    "vp_cota": 5.95949111247335,
    "patrimonio": 56094484.83,
@@ -2297,7 +2634,7 @@
   },
   "FLCR11": {
    "cnpj": "33.884.145/0001-51",
-   "nome": "FARIA LIMA CAPITAL RECEB?EIS IMOBILIRIOS I - FII",
+   "nome": "FARIA LIMA CAPITAL RECEBÍVEIS IMOBILIÁRIOS I - FII",
    "data_referencia": "2026-10-01",
    "vp_cota": 94.1962524273652,
    "patrimonio": 70820887.21,
@@ -2311,6 +2648,17 @@
    ],
    "rendimento_mediana_3m": 1.0057324504151661,
    "fatia_cri_cra_lci": 0.8966029404263854
+  },
+  "FLEM11": {
+   "cnpj": "48.565.175/0001-72",
+   "nome": "051 AGRO FAZENDAS II FI NAS CANDEIAS PRODUTIVAS - FIAGRO",
+   "data_referencia": "2025-08-01",
+   "vp_cota": 150.632419401709,
+   "patrimonio": 440599826.75,
+   "cotas": 2925000.0,
+   "rendimentos": [],
+   "rendimento_mediana_3m": null,
+   "fatia_cri_cra_lci": 0.0
   },
   "FLFL11": {
    "cnpj": "50.808.042/0001-21",
@@ -2415,7 +2763,7 @@
   },
   "FPNG11": {
    "cnpj": "17.161.979/0001-82",
-   "nome": "FII PEDRA NEGRA RENDA IMOBILIRIA - RESP. LIMITADA",
+   "nome": "FII PEDRA NEGRA RENDA IMOBILIÁRIA - RESP. LIMITADA",
    "data_referencia": "2026-10-01",
    "vp_cota": 219.241670293585,
    "patrimonio": 667250403.73,
@@ -2461,7 +2809,7 @@
   },
   "FRLS11": {
    "cnpj": "16.685.929/0001-31",
-   "nome": "FUNDO DE INVESTIMENTO IMOBILIRIO MACAM SHOPPING",
+   "nome": "FUNDO DE INVESTIMENTO IMOBILIÁRIO MACAM SHOPPING",
    "data_referencia": "2026-10-01",
    "vp_cota": 534.882722476801,
    "patrimonio": 466899128.45,
@@ -2472,7 +2820,7 @@
   },
   "FTCE11": {
    "cnpj": "01.235.622/0001-61",
-   "nome": "OPPORTUNITY FUNDO DE INVESTIMENTO IMOBILIRIO",
+   "nome": "OPPORTUNITY FUNDO DE INVESTIMENTO IMOBILIÁRIO",
    "data_referencia": "2026-10-01",
    "vp_cota": 2984.40181486315,
    "patrimonio": 4041291904.87,
@@ -2487,7 +2835,7 @@
   },
   "FTLZ11": {
    "cnpj": "01.601.918/0001-59",
-   "nome": "FORTALEZA FUNDO DE INVESTIMENTO IMOBILIRIO DE RESP LTDA",
+   "nome": "FORTALEZA FUNDO DE INVESTIMENTO IMOBILIÁRIO DE RESP LTDA",
    "data_referencia": "2026-11-01",
    "vp_cota": 95.9846835,
    "patrimonio": 47992341.75,
@@ -2518,7 +2866,7 @@
   },
   "FVRE11": {
    "cnpj": "21.826.249/0001-20",
-   "nome": "VRE DESENVOLVIMENTO III FUNDO DE INVESTIMENTO IMOBILIRIO",
+   "nome": "VRE DESENVOLVIMENTO III FUNDO DE INVESTIMENTO IMOBILIÁRIO",
    "data_referencia": "2026-10-01",
    "vp_cota": 117.57292694231,
    "patrimonio": 7260222.25,
@@ -2545,9 +2893,33 @@
    "rendimento_mediana_3m": null,
    "fatia_cri_cra_lci": 1.0
   },
+  "FZDA11": {
+   "cnpj": "59.680.687/0001-04",
+   "nome": "TANE FZMG FIAGRO",
+   "data_referencia": "2026-03-01",
+   "vp_cota": 94.620339093386,
+   "patrimonio": 128679118.7,
+   "cotas": 1359951.9927,
+   "rendimentos": [],
+   "rendimento_mediana_3m": null,
+   "fatia_cri_cra_lci": 0.0
+  },
+  "FZDB11": {
+   "cnpj": "49.489.928/0001-70",
+   "nome": "051 AGRO FAZ III FDO INV NAS CAD PROD AGRO - FIAGRO",
+   "data_referencia": "2025-08-01",
+   "vp_cota": 178.395367219444,
+   "patrimonio": 642223321.99,
+   "cotas": 3600000.0,
+   "rendimentos": [
+    4.227311
+   ],
+   "rendimento_mediana_3m": 4.227310968703425,
+   "fatia_cri_cra_lci": 0.0
+  },
   "GAME11": {
    "cnpj": "41.269.052/0001-45",
-   "nome": "FII GUARDIAN MULTIESTRAT?IA",
+   "nome": "FII GUARDIAN MULTIESTRATÉGIA",
    "data_referencia": "2026-10-01",
    "vp_cota": 9.322517,
    "patrimonio": 265003052.2,
@@ -2594,7 +2966,7 @@
   },
   "GATT11": {
    "cnpj": "69.011.838/0001-87",
-   "nome": "GATTI LOG?TICA FUNDO DE INVESTIMENTO IM",
+   "nome": "GATTI LOGÍSTICA FUNDO DE INVESTIMENTO IM",
    "data_referencia": "2026-11-01",
    "vp_cota": 100.0,
    "patrimonio": 19400500.0,
@@ -2605,7 +2977,7 @@
   },
   "GBXR11": {
    "cnpj": "17.786.606/0001-05",
-   "nome": "NF CAPITAL II FUNDO DE INVESTIMENTO IMOBILIRIO",
+   "nome": "NF CAPITAL II FUNDO DE INVESTIMENTO IMOBILIÁRIO",
    "data_referencia": "2026-11-01",
    "vp_cota": -198.163399332022,
    "patrimonio": -3734988.09,
@@ -2636,6 +3008,17 @@
    "rendimento_mediana_3m": null,
    "fatia_cri_cra_lci": 0.0
   },
+  "GCRA11": {
+   "cnpj": "37.037.297/0001-70",
+   "nome": "GALAPAGOS RECEBIVEIS DO AGRONEGOCIO - FIAGRO - IMOBILIARIO",
+   "data_referencia": "2025-08-01",
+   "vp_cota": 85.1398826065973,
+   "patrimonio": 149068440.56,
+   "cotas": 1750865.0,
+   "rendimentos": [],
+   "rendimento_mediana_3m": null,
+   "fatia_cri_cra_lci": 0.9079696731708167
+  },
   "GCRI11": {
    "cnpj": "38.293.897/0001-61",
    "nome": "GALAPAGOS CRI FII",
@@ -2649,7 +3032,7 @@
   },
   "GEOG11": {
    "cnpj": "01.964.775/0001-40",
-   "nome": "FUNDO DE INVESTIMENTO IMOBILIRIO GEO GUARARAPES",
+   "nome": "FUNDO DE INVESTIMENTO IMOBILIÁRIO GEO GUARARAPES",
    "data_referencia": "2026-11-01",
    "vp_cota": 0.128031415401732,
    "patrimonio": 1611019.3,
@@ -2671,7 +3054,7 @@
   },
   "GGRC11": {
    "cnpj": "26.614.291/0001-00",
-   "nome": "ZAGROS RENDA IMOBILIRIA FII RESPONSABIL",
+   "nome": "ZAGROS RENDA IMOBILIÁRIA FII RESPONSABIL",
    "data_referencia": "2026-10-01",
    "vp_cota": 11.32851396,
    "patrimonio": 3912346681.07,
@@ -2723,15 +3106,18 @@
   },
   "GLOG11": {
    "cnpj": "36.501.198/0001-34",
-   "nome": "GENIAL LOG?TICA FUNDO DE INVESTIMENTO IMOBILIRIO",
+   "nome": "GENIAL LOGÍSTICA FUNDO DE INVESTIMENTO IMOBILIÁRIO",
    "data_referencia": "2026-07-01",
    "vp_cota": 78.09303344,
    "patrimonio": 58569775.08,
    "cotas": 750000.0,
    "rendimentos": [
+    0.549213,
+    0.549213,
+    0.549213,
     0.600716
    ],
-   "rendimento_mediana_3m": 0.6007163464997848,
+   "rendimento_mediana_3m": 0.5492127208936683,
    "fatia_cri_cra_lci": null
   },
   "GLPF11": {
@@ -2802,6 +3188,24 @@
    "rendimento_mediana_3m": 0.08000053061862,
    "fatia_cri_cra_lci": 0.016973426996039424
   },
+  "GRWA11": {
+   "cnpj": "47.240.671/0001-93",
+   "nome": "GREENWICH FIAGRO",
+   "data_referencia": "2025-08-01",
+   "vp_cota": 10.1069,
+   "patrimonio": 27879741.98,
+   "cotas": 2758486.0,
+   "rendimentos": [
+    0.099567,
+    0.099846,
+    0.060085,
+    0.06041,
+    0.059891,
+    0.060471
+   ],
+   "rendimento_mediana_3m": 0.06041003614668,
+   "fatia_cri_cra_lci": 0.8664124782005794
+  },
   "GSFI11": {
    "cnpj": "11.769.604/0001-13",
    "nome": "GENERAL SHOPPING E OUTLETS DO BRASIL FII",
@@ -2826,7 +3230,7 @@
   },
   "GTWR11": {
    "cnpj": "23.740.527/0001-58",
-   "nome": "FUNDO DE INVESTIMENTO IMOBILIRIO GREEN TOWERS",
+   "nome": "FUNDO DE INVESTIMENTO IMOBILIÁRIO GREEN TOWERS",
    "data_referencia": "2026-11-01",
    "vp_cota": 101.401739688333,
    "patrimonio": 1216820876.26,
@@ -2861,7 +3265,7 @@
   },
   "HAAA11": {
    "cnpj": "27.445.482/0001-40",
-   "nome": "HEDGE AAA FUNDO DE INVESTIMENTO IMOBILIRIO",
+   "nome": "HEDGE AAA FUNDO DE INVESTIMENTO IMOBILIÁRIO",
    "data_referencia": "2026-10-01",
    "vp_cota": 68.0121613024602,
    "patrimonio": 234982017.3,
@@ -2875,7 +3279,7 @@
   },
   "HABT11": {
    "cnpj": "30.578.417/0001-05",
-   "nome": "HABITAT RECEB?EIS PULVERIZADOS FII RL",
+   "nome": "HABITAT RECEBÍVEIS PULVERIZADOS FII RL",
    "data_referencia": "2026-10-01",
    "vp_cota": 92.8090430653802,
    "patrimonio": 754238953.43,
@@ -2920,12 +3324,14 @@
   },
   "HCHG11": {
    "cnpj": "34.508.959/0001-54",
-   "nome": "FII HECTARE RECEB?EIS HIGH GRADE",
+   "nome": "FII HECTARE RECEBÍVEIS HIGH GRADE",
    "data_referencia": "2026-07-01",
    "vp_cota": 80.27842128,
    "patrimonio": 96334105.53,
    "cotas": 1200000.0,
    "rendimentos": [
+    0.620587,
+    0.791469,
     0.706374,
     0.678897,
     1.072754
@@ -2975,7 +3381,7 @@
   },
   "HDEL11": {
    "cnpj": "44.514.162/0001-13",
-   "nome": "HEDGE DESENVOLVIMENTO LOG?TICO FUNDO DE INV IMOB",
+   "nome": "HEDGE DESENVOLVIMENTO LOGÍSTICO FUNDO DE INV IMOB",
    "data_referencia": "2026-10-01",
    "vp_cota": 4.76849354761905,
    "patrimonio": 4005534.58,
@@ -3015,7 +3421,7 @@
   },
   "HFOF11": {
    "cnpj": "18.307.582/0001-19",
-   "nome": "HEDGE TOP FOFII 3 FUNDO DE INVESTIMENTO IMOBILIRIO",
+   "nome": "HEDGE TOP FOFII 3 FUNDO DE INVESTIMENTO IMOBILIÁRIO",
    "data_referencia": "2026-10-01",
    "vp_cota": 7.30943669802117,
    "patrimonio": 1588340594.48,
@@ -3031,9 +3437,26 @@
    "rendimento_mediana_3m": 0.05888166820733723,
    "fatia_cri_cra_lci": 0.0
   },
+  "HGAG11": {
+   "cnpj": "40.343.867/0001-64",
+   "nome": "HIGH FIAGRO IMOBILIARIO",
+   "data_referencia": "2025-08-01",
+   "vp_cota": 23.4930086,
+   "patrimonio": 5832186.37,
+   "cotas": 248252.0,
+   "rendimentos": [
+    0.142199,
+    0.199459,
+    1.071886,
+    0.099558,
+    0.120221
+   ],
+   "rendimento_mediana_3m": 0.12022077290878,
+   "fatia_cri_cra_lci": 0.6292327138390975
+  },
   "HGBL11": {
    "cnpj": "53.466.467/0001-98",
-   "nome": "HEDGE BRASIL LOG?TICO INDUSTRIAL FII DE RESP LIMITADA",
+   "nome": "HEDGE BRASIL LOGÍSTICO INDUSTRIAL FII DE RESP LIMITADA",
    "data_referencia": "2026-10-01",
    "vp_cota": 9.28896674074384,
    "patrimonio": 243945005.33,
@@ -3051,7 +3474,7 @@
   },
   "HGBS11": {
    "cnpj": "08.431.747/0001-06",
-   "nome": "HEDGE BRASIL SHOPPING FUNDO DE INVESTIMENTO IMOBILIRIO",
+   "nome": "HEDGE BRASIL SHOPPING FUNDO DE INVESTIMENTO IMOBILIÁRIO",
    "data_referencia": "2026-10-01",
    "vp_cota": 20.714291859713,
    "patrimonio": 3209184659.23,
@@ -3069,7 +3492,7 @@
   },
   "HGCR11": {
    "cnpj": "11.160.521/0001-22",
-   "nome": "PTRIA RECEB?EIS IMOBILIRIOS - FII",
+   "nome": "PÁTRIA RECEBÍVEIS IMOBILIÁRIOS - FII",
    "data_referencia": "2026-10-01",
    "vp_cota": 97.6453948189226,
    "patrimonio": 1505507047.73,
@@ -3084,6 +3507,24 @@
    ],
    "rendimento_mediana_3m": 1.003820229171157,
    "fatia_cri_cra_lci": 0.8513420049847424
+  },
+  "HGFF11": {
+   "cnpj": "32.784.898/0001-22",
+   "nome": "PATRIA IMOBILIÁRIO FOF - FUNDO DE INVESTIMENTO IMOBILIÁRIO",
+   "data_referencia": "2025-09-01",
+   "vp_cota": 71.1778980038043,
+   "patrimonio": 203824815.19,
+   "cotas": 2863597.0,
+   "rendimentos": [
+    0.688184,
+    0.679615,
+    0.677607,
+    0.665642,
+    0.686423,
+    1.751902
+   ],
+   "rendimento_mediana_3m": 0.6864228926778454,
+   "fatia_cri_cra_lci": 0.0
   },
   "HGIC11": {
    "cnpj": "38.456.508/0001-71",
@@ -3105,7 +3546,7 @@
   },
   "HGLG11": {
    "cnpj": "11.728.688/0001-47",
-   "nome": "PTRIA LOG - FUNDO DE INVESTIMENTO IMOBILIRIO",
+   "nome": "PÁTRIA LOG - FUNDO DE INVESTIMENTO IMOBILIÁRIO",
    "data_referencia": "2026-10-01",
    "vp_cota": 165.02474631029,
    "patrimonio": 7656899371.48,
@@ -3123,21 +3564,23 @@
   },
   "HGPO11": {
    "cnpj": "11.260.134/0001-68",
-   "nome": "PTRIA PRIME OFFICES - FUNDO DE INVESTIMENTO IMOBILIRIO",
+   "nome": "PÁTRIA PRIME OFFICES - FUNDO DE INVESTIMENTO IMOBILIÁRIO",
    "data_referencia": "2026-06-01",
    "vp_cota": 50.4232972458967,
    "patrimonio": 88394914.2,
    "cotas": 1753057.0,
    "rendimentos": [
+    0.025445,
+    0.037984,
     34.124581,
     0.136647
    ],
-   "rendimento_mediana_3m": 17.130614227473696,
+   "rendimento_mediana_3m": 0.13664713553638005,
    "fatia_cri_cra_lci": null
   },
   "HGRE11": {
    "cnpj": "09.072.017/0001-29",
-   "nome": "PTRIA ESCRIT?IOS FUNDO DE INVESTIMENTO IMOBILIRIO",
+   "nome": "PÁTRIA ESCRITÓRIOS FUNDO DE INVESTIMENTO IMOBILIÁRIO",
    "data_referencia": "2026-10-01",
    "vp_cota": 150.696307070532,
    "patrimonio": 1780893844.72,
@@ -3155,7 +3598,7 @@
   },
   "HGRU11": {
    "cnpj": "29.641.226/0001-53",
-   "nome": "PTRIA RENDA URBANA - FUNDO DE INVESTIMENTO IMOBILIRIO",
+   "nome": "PÁTRIA RENDA URBANA - FUNDO DE INVESTIMENTO IMOBILIÁRIO",
    "data_referencia": "2026-10-01",
    "vp_cota": 129.983550604239,
    "patrimonio": 3228038012.35,
@@ -3225,7 +3668,7 @@
   },
   "HLOG11": {
    "cnpj": "27.486.542/0001-72",
-   "nome": "HEDGE LOG?TICA FUNDO DE INVESTIMENTO IMOBILIRIO",
+   "nome": "HEDGE LOGÍSTICA FUNDO DE INVESTIMENTO IMOBILIÁRIO",
    "data_referencia": "2026-10-01",
    "vp_cota": 11.9285197550588,
    "patrimonio": 506962089.59,
@@ -3265,7 +3708,7 @@
   },
   "HOSI11": {
    "cnpj": "34.081.631/0001-02",
-   "nome": "FUNDO DE INVESTIMENTO IMOBILIRIO HOUSI",
+   "nome": "FUNDO DE INVESTIMENTO IMOBILIÁRIO HOUSI",
    "data_referencia": "2026-10-01",
    "vp_cota": 123.80279634,
    "patrimonio": 70994713.56,
@@ -3300,7 +3743,7 @@
   },
   "HRDF11": {
    "cnpj": "16.929.519/0001-99",
-   "nome": "HEDGE REALTY DEVELOPMENT FUNDO DE INVESTIMENTO IMOBILIRIO",
+   "nome": "HEDGE REALTY DEVELOPMENT FUNDO DE INVESTIMENTO IMOBILIÁRIO",
    "data_referencia": "2026-10-01",
    "vp_cota": 7.64036784684581,
    "patrimonio": 11593685.18,
@@ -3311,7 +3754,7 @@
   },
   "HREC11": {
    "cnpj": "35.507.262/0001-21",
-   "nome": "HEDGE RECEB?EIS IMOBILIRIOS FUNDO DE INVESTIMENTO IMOB",
+   "nome": "HEDGE RECEBÍVEIS IMOBILIÁRIOS FUNDO DE INVESTIMENTO IMOB",
    "data_referencia": "2026-10-01",
    "vp_cota": 8.96533324251556,
    "patrimonio": 463381469.85,
@@ -3358,7 +3801,7 @@
   },
   "HSLG11": {
    "cnpj": "32.903.621/0001-71",
-   "nome": "HSI LOG?TICA FUNDO DE INVESTIMENTO IMOBILIRIO",
+   "nome": "HSI LOGÍSTICA FUNDO DE INVESTIMENTO IMOBILIÁRIO",
    "data_referencia": "2026-10-01",
    "vp_cota": 110.158915034968,
    "patrimonio": 1394619244.99,
@@ -3427,7 +3870,7 @@
   },
   "HUSC11": {
    "cnpj": "08.696.175/0001-97",
-   "nome": "RB ASSET RENDA I FUNDO DE INVESTIMENTO IMOBILIRIO - FII",
+   "nome": "RB ASSET RENDA I FUNDO DE INVESTIMENTO IMOBILIÁRIO - FII",
    "data_referencia": "2026-11-01",
    "vp_cota": 200.368979358516,
    "patrimonio": 185774503.64,
@@ -3445,7 +3888,7 @@
   },
   "HUSI11": {
    "cnpj": "30.017.492/0001-99",
-   "nome": "HUSI FUNDO DE INVESTIMENTO IMOBILIRIO",
+   "nome": "HUSI FUNDO DE INVESTIMENTO IMOBILIÁRIO",
    "data_referencia": "2026-10-01",
    "vp_cota": 1316.10189494852,
    "patrimonio": 153144248.7,
@@ -3464,6 +3907,39 @@
    "rendimentos": [],
    "rendimento_mediana_3m": null,
    "fatia_cri_cra_lci": null
+  },
+  "IAAG11": {
+   "cnpj": "42.692.399/0001-69",
+   "nome": "INTER AMERRA - FIAGRO - IMOBILIÁRIO",
+   "data_referencia": "2025-11-01",
+   "vp_cota": 9.80896932575078,
+   "patrimonio": 102544691.71,
+   "cotas": 10454176.0,
+   "rendimentos": [
+    0.109883,
+    0.110381,
+    0.120273,
+    0.120211,
+    0.120221,
+    0.119375
+   ],
+   "rendimento_mediana_3m": 0.12021129742464638,
+   "fatia_cri_cra_lci": 0.9741178376480027
+  },
+  "IAGR11": {
+   "cnpj": "44.286.898/0001-81",
+   "nome": "SFI FIAGRO",
+   "data_referencia": "2025-08-01",
+   "vp_cota": 6.199806,
+   "patrimonio": 17346686.43,
+   "cotas": 2797940.0,
+   "rendimentos": [
+    0.006004,
+    0.005996,
+    0.005978
+   ],
+   "rendimento_mediana_3m": 0.005995881933749999,
+   "fatia_cri_cra_lci": 1.0
   },
   "IBBP11": {
    "cnpj": "52.551.605/0001-74",
@@ -3496,7 +3972,7 @@
   },
   "ICDI11": {
    "cnpj": "64.542.109/0001-33",
-   "nome": "ITA?CR?ITO IMOBILIRIO CDI FII",
+   "nome": "ITAÚ CRÉDITO IMOBILIÁRIO CDI FII",
    "data_referencia": "2026-10-01",
    "vp_cota": 100.225633175083,
    "patrimonio": 740114384.12,
@@ -3514,7 +3990,7 @@
   },
   "ICNE11": {
    "cnpj": "53.137.434/0001-02",
-   "nome": "?ONE - FII RESPONSABILIDADE LIMITADA",
+   "nome": "ÍCONE - FII RESPONSABILIDADE LIMITADA",
    "data_referencia": "2026-10-01",
    "vp_cota": 482.14105075,
    "patrimonio": 57856926.09,
@@ -3532,7 +4008,7 @@
   },
   "ICRI11": {
    "cnpj": "51.294.441/0001-84",
-   "nome": "ITA?CR?ITO IMOBILIRIO IPCA FII",
+   "nome": "ITAÚ CRÉDITO IMOBILIÁRIO IPCA FII",
    "data_referencia": "2026-10-01",
    "vp_cota": 99.9601793143962,
    "patrimonio": 385582297.32,
@@ -3550,7 +4026,7 @@
   },
   "ICTU11": {
    "cnpj": "19.249.956/0001-50",
-   "nome": "LA DEFENSE FUNDO DE INVESTIMENTO IMOBILIRIO - FII",
+   "nome": "LA DEFENSE FUNDO DE INVESTIMENTO IMOBILIÁRIO - FII",
    "data_referencia": "2026-10-01",
    "vp_cota": 1095.29159512195,
    "patrimonio": 15717434.39,
@@ -3561,9 +4037,31 @@
    "rendimento_mediana_3m": 0.3366702972439034,
    "fatia_cri_cra_lci": 0.0
   },
+  "IDGO11": {
+   "cnpj": "49.112.611/0001-10",
+   "nome": "ID GOIANA FUNDO DE INVESTIMENTO FIAGRO IMOBILIARIO",
+   "data_referencia": "2026-02-01",
+   "vp_cota": 200.564783412951,
+   "patrimonio": 106753891.84,
+   "cotas": 532266.38307783,
+   "rendimentos": [],
+   "rendimento_mediana_3m": null,
+   "fatia_cri_cra_lci": 0.0
+  },
+  "IDGR11": {
+   "cnpj": "44.177.538/0001-41",
+   "nome": "FUNDO DE INVESTIMENTO IMOBILIARIO DE UNIDADES AUTONOMAS II",
+   "data_referencia": "2025-01-01",
+   "vp_cota": 0.0,
+   "patrimonio": 0.0,
+   "cotas": 883359.0,
+   "rendimentos": [],
+   "rendimento_mediana_3m": null,
+   "fatia_cri_cra_lci": null
+  },
   "ILOG11": {
    "cnpj": "63.186.685/0001-22",
-   "nome": "ITAU RBR DESENVOLVIMENTO LOG?TICO FII RESP LTDA",
+   "nome": "ITAU RBR DESENVOLVIMENTO LOGÍSTICO FII RESP LTDA",
    "data_referencia": "2026-10-01",
    "vp_cota": 94.697746671349,
    "patrimonio": 129166874.18,
@@ -3585,7 +4083,7 @@
   },
   "INCP11": {
    "cnpj": "12.969.125/0001-03",
-   "nome": "FII CAIXA INCORPORA?O",
+   "nome": "FII CAIXA INCORPORAÇÃO",
    "data_referencia": "2026-10-01",
    "vp_cota": 418557.452162741,
    "patrimonio": 195466330.16,
@@ -3607,7 +4105,7 @@
   },
   "INLG11": {
    "cnpj": "34.598.181/0001-11",
-   "nome": "INTER LOG?TICO FII",
+   "nome": "INTER LOGÍSTICO FII",
    "data_referencia": "2026-11-01",
    "vp_cota": 106.32122953,
    "patrimonio": 476942056.47,
@@ -3675,6 +4173,19 @@
    "rendimento_mediana_3m": 1.245850855118,
    "fatia_cri_cra_lci": 0.0
   },
+  "IRDM11": {
+   "cnpj": "28.830.325/0001-10",
+   "nome": "IRIDIUM REC IMOB FII",
+   "data_referencia": "2025-10-01",
+   "vp_cota": 78.624686,
+   "patrimonio": 2959621783.69,
+   "cotas": 37642399.0,
+   "rendimentos": [
+    0.863
+   ],
+   "rendimento_mediana_3m": 0.862999866512,
+   "fatia_cri_cra_lci": 0.7860558505664179
+  },
   "IRIM11": {
    "cnpj": "41.076.564/0001-95",
    "nome": "IRIDIUM CRI FII RL",
@@ -3688,7 +4199,7 @@
   },
   "ITIP11": {
    "cnpj": "36.312.772/0001-06",
-   "nome": "INTER TEVA ?DICE DE PAPEL FII",
+   "nome": "INTER TEVA ÍNDICE DE PAPEL FII",
    "data_referencia": "2026-11-01",
    "vp_cota": 0.0,
    "patrimonio": 0.0,
@@ -3703,7 +4214,7 @@
   },
   "ITIT11": {
    "cnpj": "36.293.425/0001-83",
-   "nome": "INTER TEVA ?DICE DE TIJOLO FII",
+   "nome": "INTER TEVA ÍNDICE DE TIJOLO FII",
    "data_referencia": "2026-11-01",
    "vp_cota": 71.78145717,
    "patrimonio": 64638771.49,
@@ -3721,7 +4232,7 @@
   },
   "ITRI11": {
    "cnpj": "52.270.671/0001-76",
-   "nome": "ITA?TOTAL RETURN FUNDO DE INVESTIMENTO IMOBILIRIO",
+   "nome": "ITAÚ TOTAL RETURN FUNDO DE INVESTIMENTO IMOBILIÁRIO",
    "data_referencia": "2026-10-01",
    "vp_cota": 82.400972592,
    "patrimonio": 515006078.7,
@@ -3750,7 +4261,7 @@
   },
   "IVCI11": {
    "cnpj": "53.305.536/0001-81",
-   "nome": "ICATU VANGUARDA CR?ITO IMOBILIRIO FII",
+   "nome": "ICATU VANGUARDA CRÉDITO IMOBILIÁRIO FII",
    "data_referencia": "2026-10-01",
    "vp_cota": 99.46194914,
    "patrimonio": 49730974.57,
@@ -3783,6 +4294,22 @@
    ],
    "rendimento_mediana_3m": 0.72730547325,
    "fatia_cri_cra_lci": 0.0
+  },
+  "JBFO11": {
+   "cnpj": "36.615.915/0001-59",
+   "nome": "JBFO FOF FUNDO DE INVESTIMENTO IMOBILIÁRIO",
+   "data_referencia": "2025-08-01",
+   "vp_cota": 7.7554730780958,
+   "patrimonio": 9919792.95,
+   "cotas": 1279070.0,
+   "rendimentos": [
+    0.03561,
+    0.04027,
+    0.042999,
+    0.043555
+   ],
+   "rendimento_mediana_3m": 0.04299861285699767,
+   "fatia_cri_cra_lci": null
   },
   "JCAT11": {
    "cnpj": "14.609.653/0001-87",
@@ -3901,6 +4428,24 @@
    "rendimento_mediana_3m": 0.150629869597058,
    "fatia_cri_cra_lci": 0.0
   },
+  "JGPX11": {
+   "cnpj": "42.888.292/0001-90",
+   "nome": "JGP CRÉD. FIAGRO",
+   "data_referencia": "2025-08-01",
+   "vp_cota": 96.172357,
+   "patrimonio": 205928866.53,
+   "cotas": 2141248.0,
+   "rendimentos": [
+    0.553041,
+    0.554951,
+    0.554776,
+    0.653655,
+    1.201426,
+    1.220067
+   ],
+   "rendimento_mediana_3m": 1.20142645851564,
+   "fatia_cri_cra_lci": 0.9969274057439088
+  },
   "JKDF11": {
    "cnpj": "23.533.796/0001-43",
    "nome": "FUNDO DE INVESTIMENTO IMOB JK D",
@@ -3936,7 +4481,7 @@
   },
   "JPPA11": {
    "cnpj": "30.982.880/0001-00",
-   "nome": "JPP CAPITAL RECEB?EIS IMOBILIRIOS FII DE RL",
+   "nome": "JPP CAPITAL RECEBÍVEIS IMOBILIÁRIOS FII DE RL",
    "data_referencia": "2026-10-01",
    "vp_cota": 100.65517481334,
    "patrimonio": 90997310.79,
@@ -3951,6 +4496,20 @@
    ],
    "rendimento_mediana_3m": 1.2169031906214032,
    "fatia_cri_cra_lci": 1.0
+  },
+  "JPPC11": {
+   "cnpj": "17.216.625/0001-98",
+   "nome": "JPP CAPITAL FUNDO DE INVESTIMENTO IMOBILIÁRIO - FII",
+   "data_referencia": "2025-09-01",
+   "vp_cota": 61.1609947272727,
+   "patrimonio": 3363854.71,
+   "cotas": 55000.0,
+   "rendimentos": [
+    19.179194,
+    0.257182
+   ],
+   "rendimento_mediana_3m": 9.718188016152721,
+   "fatia_cri_cra_lci": null
   },
   "JPPD11": {
    "cnpj": "11.268.335/0001-01",
@@ -3978,7 +4537,7 @@
   },
   "JSAF11": {
    "cnpj": "42.085.661/0001-07",
-   "nome": "JS ATIVOS FINANCEIROS FUNDO DE INVESTIMENTO IMOBILIRIO",
+   "nome": "JS ATIVOS FINANCEIROS FUNDO DE INVESTIMENTO IMOBILIÁRIO",
    "data_referencia": "2026-10-01",
    "vp_cota": 8.62545628133171,
    "patrimonio": 668673748.68,
@@ -3996,7 +4555,7 @@
   },
   "JSCE11": {
    "cnpj": "60.176.399/0001-98",
-   "nome": "JS CR?ITO ESTRUTURADO FI IMOBILIARIO RESP LIMITADA",
+   "nome": "JS CRÉDITO ESTRUTURADO FI IMOBILIARIO RESP LIMITADA",
    "data_referencia": "2026-10-01",
    "vp_cota": 969.330962549264,
    "patrimonio": 1736660137.82,
@@ -4014,7 +4573,7 @@
   },
   "JSCR11": {
    "cnpj": "54.866.214/0001-74",
-   "nome": "JS RECEB?EIS FUNDO DE INVESTIMENTO IMOBILIRIO",
+   "nome": "JS RECEBÍVEIS FUNDO DE INVESTIMENTO IMOBILIÁRIO",
    "data_referencia": "2026-10-01",
    "vp_cota": 9.46689600263811,
    "patrimonio": 209569623.5,
@@ -4032,7 +4591,7 @@
   },
   "JSRE11": {
    "cnpj": "13.371.132/0001-71",
-   "nome": "JS REAL ESTATE MULTIGESTÏ FUNDO DE INVESTIMENTO IMOBILIRIO",
+   "nome": "JS REAL ESTATE MULTIGESTÃO FUNDO DE INVESTIMENTO IMOBILIÁRIO",
    "data_referencia": "2026-10-01",
    "vp_cota": 101.74204386573,
    "patrimonio": 2112910396.35,
@@ -4068,7 +4627,7 @@
   },
   "KDLG11": {
    "cnpj": "59.436.431/0001-48",
-   "nome": "KINEA DESENVOLVIMENTO LOG?TICO II FII",
+   "nome": "KINEA DESENVOLVIMENTO LOGÍSTICO II FII",
    "data_referencia": "2026-10-01",
    "vp_cota": 10.4545094896411,
    "patrimonio": 460485481.55,
@@ -4076,6 +4635,24 @@
    "rendimentos": [],
    "rendimento_mediana_3m": null,
    "fatia_cri_cra_lci": 0.18687291855129148
+  },
+  "KDOL11": {
+   "cnpj": "51.641.681/0001-08",
+   "nome": "KINEA AGRO INCOME USD FIAGRO IMOBI RESPONSABILIDADE LIMITADA",
+   "data_referencia": "2025-08-01",
+   "vp_cota": 98.2427987039891,
+   "patrimonio": 65919149.56,
+   "cotas": 670982.0,
+   "rendimentos": [
+    0.496909,
+    0.443193,
+    0.414149,
+    0.494334,
+    0.451666,
+    0.483551
+   ],
+   "rendimento_mediana_3m": 0.48355105522103436,
+   "fatia_cri_cra_lci": 0.0
   },
   "KEVE11": {
    "cnpj": "32.317.313/0001-64",
@@ -4097,7 +4674,7 @@
   },
   "KFEN11": {
    "cnpj": "55.753.193/0001-43",
-   "nome": "KINEA F?IX FII RESPONSABILIDADE LIMITADA",
+   "nome": "KINEA FÊNIX FII RESPONSABILIDADE LIMITADA",
    "data_referencia": "2026-10-01",
    "vp_cota": 943.379978057778,
    "patrimonio": 168535776.46,
@@ -4115,7 +4692,7 @@
   },
   "KFOF11": {
    "cnpj": "30.091.444/0001-40",
-   "nome": "FUNDO DE FUNDOS DE INVESTIMENTO IMOBILIRIO KINEA FII",
+   "nome": "FUNDO DE FUNDOS DE INVESTIMENTO IMOBILIÁRIO KINEA FII",
    "data_referencia": "2026-10-01",
    "vp_cota": 83.318633886777,
    "patrimonio": 584443973.11,
@@ -4179,7 +4756,7 @@
   },
   "KLOG11": {
    "cnpj": "51.734.924/0001-52",
-   "nome": "KINEA DESENVOLVIMENTO LOG?TICO FII",
+   "nome": "KINEA DESENVOLVIMENTO LOGÍSTICO FII",
    "data_referencia": "2026-10-01",
    "vp_cota": 0.955221004538246,
    "patrimonio": 420726815.39,
@@ -4187,6 +4764,23 @@
    "rendimentos": [],
    "rendimento_mediana_3m": null,
    "fatia_cri_cra_lci": 0.07270066958408518
+  },
+  "KNCA11": {
+   "cnpj": "41.745.701/0001-37",
+   "nome": "KINEA CRÉDITO AGRO FIAGRO-IMOBILIÁRIO",
+   "data_referencia": "2025-05-01",
+   "vp_cota": 102.665099409401,
+   "patrimonio": 2217557831.37,
+   "cotas": 21599919.0,
+   "rendimentos": [
+    1.127237,
+    1.195768,
+    1.001708,
+    1.206888,
+    1.179109
+   ],
+   "rendimento_mediana_3m": 1.1791086667169706,
+   "fatia_cri_cra_lci": 0.8598974844830126
   },
   "KNCR11": {
    "cnpj": "16.706.958/0001-32",
@@ -4255,7 +4849,7 @@
   },
   "KNIP11": {
    "cnpj": "24.960.430/0001-13",
-   "nome": "KINEA INDICES DE PRE?S FII RESPONSABILIDADE LIMITADA",
+   "nome": "KINEA INDICES DE PREÇOS FII RESPONSABILIDADE LIMITADA",
    "data_referencia": "2026-10-01",
    "vp_cota": 93.878464960982,
    "patrimonio": 7517617178.54,
@@ -4376,6 +4970,17 @@
    "rendimento_mediana_3m": null,
    "fatia_cri_cra_lci": 0.0
   },
+  "KOPA11": {
+   "cnpj": "51.475.461/0001-51",
+   "nome": "KINEA OPORTUNIDADES AGRO I FIAGRO IMOBILIÁRIO",
+   "data_referencia": "2025-05-01",
+   "vp_cota": 986.490200238527,
+   "patrimonio": 349885384.75,
+   "cotas": 354677.0,
+   "rendimentos": [],
+   "rendimento_mediana_3m": null,
+   "fatia_cri_cra_lci": 0.7147649390529188
+  },
   "KORE11": {
    "cnpj": "52.219.978/0001-42",
    "nome": "KINEA OPORTUNIDADES REAL ESTATE FII",
@@ -4420,13 +5025,27 @@
   },
   "KRES11": {
    "cnpj": "53.654.501/0001-58",
-   "nome": "KINEA AQUISI?ES RESIDENCIAIS FII RESPONSABILIDADE LIMITADA",
+   "nome": "KINEA AQUISIÇÕES RESIDENCIAIS FII RESPONSABILIDADE LIMITADA",
    "data_referencia": "2026-10-01",
    "vp_cota": 0.993372840351664,
    "patrimonio": 243475426.88,
    "cotas": 245099742.0,
    "rendimentos": [],
    "rendimento_mediana_3m": null,
+   "fatia_cri_cra_lci": 0.0
+  },
+  "LAFI11": {
+   "cnpj": "51.710.043/0001-00",
+   "nome": "LAVOURA I FIAGRO IMOBILIÁRIO",
+   "data_referencia": "2026-04-01",
+   "vp_cota": 119.408628046369,
+   "patrimonio": 92098322.5,
+   "cotas": 771287.0,
+   "rendimentos": [
+    3.75436,
+    3.357953
+   ],
+   "rendimento_mediana_3m": 3.5561565550476337,
    "fatia_cri_cra_lci": 0.0
   },
   "LASC11": {
@@ -4532,7 +5151,7 @@
   },
   "LPLP11": {
    "cnpj": "37.262.752/0001-30",
-   "nome": "LAGO DA PEDRA - FUNDO DE INVESTIMENTO IMOBILIRIO",
+   "nome": "LAGO DA PEDRA - FUNDO DE INVESTIMENTO IMOBILIÁRIO",
    "data_referencia": "2026-10-01",
    "vp_cota": 262.368308292069,
    "patrimonio": 210247269.64,
@@ -4569,6 +5188,23 @@
    "rendimentos": [],
    "rendimento_mediana_3m": null,
    "fatia_cri_cra_lci": 0.0
+  },
+  "LSAG11": {
+   "cnpj": "42.592.476/0001-09",
+   "nome": "LESTE FIAGRO - IMOBILIÁRIO",
+   "data_referencia": "2025-05-01",
+   "vp_cota": 98.2458459835892,
+   "patrimonio": 99162872.71,
+   "cotas": 1009334.0,
+   "rendimentos": [
+    1.110199,
+    1.069808,
+    1.010472,
+    1.101409,
+    1.101532
+   ],
+   "rendimento_mediana_3m": 1.1014091393887253,
+   "fatia_cri_cra_lci": 1.0
   },
   "LSII11": {
    "cnpj": "63.279.000/0001-92",
@@ -4637,7 +5273,7 @@
   },
   "MALL11": {
    "cnpj": "26.499.833/0001-32",
-   "nome": "PATRIA MALLS FUNDO DE INVESTIMENTO IMOBILIRIO",
+   "nome": "PATRIA MALLS FUNDO DE INVESTIMENTO IMOBILIÁRIO",
    "data_referencia": "2026-10-01",
    "vp_cota": 118.725320249798,
    "patrimonio": 2387379554.02,
@@ -4655,7 +5291,7 @@
   },
   "MANA11": {
    "cnpj": "42.888.583/0001-89",
-   "nome": "MANAT?CAPITAL HEDGE FUND FII",
+   "nome": "MANATÍ CAPITAL HEDGE FUND FII",
    "data_referencia": "2026-10-01",
    "vp_cota": 9.043711,
    "patrimonio": 339466000.99,
@@ -4673,7 +5309,7 @@
   },
   "MARE11": {
    "cnpj": "65.837.970/0001-91",
-   "nome": "MANAT?RENDA CDI PLUS FII",
+   "nome": "MANATÍ RENDA CDI PLUS FII",
    "data_referencia": "2026-10-01",
    "vp_cota": 100.09913971,
    "patrimonio": 375371773.9,
@@ -4739,7 +5375,7 @@
   },
   "MCFA11": {
    "cnpj": "54.698.848/0001-65",
-   "nome": "MAU`CAPITAL HIGH GRADE FUNDO DE INVESTIMENTO IMOBILIRIO",
+   "nome": "MAUÁ CAPITAL HIGH GRADE FUNDO DE INVESTIMENTO IMOBILIÁRIO",
    "data_referencia": "2026-10-01",
    "vp_cota": 4.39443164665496,
    "patrimonio": 39279346.03,
@@ -4757,7 +5393,7 @@
   },
   "MCLG11": {
    "cnpj": "57.979.459/0001-04",
-   "nome": "MAU`CAPITAL LOG?TICA FEEDER FII",
+   "nome": "MAUÁ CAPITAL LOGÍSTICA FEEDER FII",
    "data_referencia": "2026-10-01",
    "vp_cota": 10.9228122715,
    "patrimonio": 873824981.72,
@@ -4775,7 +5411,7 @@
   },
   "MCLO11": {
    "cnpj": "57.466.934/0001-30",
-   "nome": "MAU`CAPITAL LOG?TICA FII - RESPONSABILIDADE LIMITADA",
+   "nome": "MAUÁ CAPITAL LOGÍSTICA FII - RESPONSABILIDADE LIMITADA",
    "data_referencia": "2026-10-01",
    "vp_cota": 13.8694462111187,
    "patrimonio": 1728727442.37,
@@ -4793,7 +5429,7 @@
   },
   "MCRE11": {
    "cnpj": "36.655.973/0001-06",
-   "nome": "MAU`CAP REAL FII RL",
+   "nome": "MAUÁ CAP REAL FII RL",
    "data_referencia": "2026-11-01",
    "vp_cota": 9.660355,
    "patrimonio": 1149516578.0,
@@ -4802,9 +5438,31 @@
    "rendimento_mediana_3m": null,
    "fatia_cri_cra_lci": 0.5048394310799179
   },
+  "MFAI11": {
+   "cnpj": "32.397.369/0001-76",
+   "nome": "MÉRITO FUNDOS E AÇÕES IMOBILIÁRIAS FII",
+   "data_referencia": "2025-02-01",
+   "vp_cota": 0.0,
+   "patrimonio": 0.0,
+   "cotas": 0.0,
+   "rendimentos": [],
+   "rendimento_mediana_3m": null,
+   "fatia_cri_cra_lci": null
+  },
+  "MFCR11": {
+   "cnpj": "45.403.337/0001-88",
+   "nome": "MERITO RECEBIVEIS IMOBILIARIOS FII",
+   "data_referencia": "2025-02-01",
+   "vp_cota": 0.0,
+   "patrimonio": 0.0,
+   "cotas": 0.0,
+   "rendimentos": [],
+   "rendimento_mediana_3m": null,
+   "fatia_cri_cra_lci": null
+  },
   "MFII11": {
    "cnpj": "16.915.968/0001-88",
-   "nome": "M?ITO DESENVOLVIMENTO IMOBILIRIO FII",
+   "nome": "MÉRITO DESENVOLVIMENTO IMOBILIÁRIO FII",
    "data_referencia": "2026-10-01",
    "vp_cota": 97.1285812367647,
    "patrimonio": 660474352.41,
@@ -4846,7 +5504,7 @@
   },
   "MIDW11": {
    "cnpj": "63.992.956/0001-37",
-   "nome": "MIDWAY MALL FUNDO DE INVESTIMENTO IMOBILIRIO RL",
+   "nome": "MIDWAY MALL FUNDO DE INVESTIMENTO IMOBILIÁRIO RL",
    "data_referencia": "2026-10-01",
    "vp_cota": 10.009046852381,
    "patrimonio": 189170985.51,
@@ -4864,7 +5522,7 @@
   },
   "MIST11": {
    "cnpj": "01.497.954/0001-14",
-   "nome": "FUNDO DE INVESTIMENTO IMOBILIRIO MISTRAL",
+   "nome": "FUNDO DE INVESTIMENTO IMOBILIÁRIO MISTRAL",
    "data_referencia": "2026-10-01",
    "vp_cota": 18.8253248887809,
    "patrimonio": 163855514.88,
@@ -4893,7 +5551,7 @@
   },
   "MMVE11": {
    "cnpj": "41.251.337/0001-59",
-   "nome": "MARESIAS IMOBILIRIAS FUNDO DE INVESTIMENTO IMOBILIRIO",
+   "nome": "MARESIAS IMOBILIÁRIAS FUNDO DE INVESTIMENTO IMOBILIÁRIO",
    "data_referencia": "2026-10-01",
    "vp_cota": 151.973708802861,
    "patrimonio": 79542735.24,
@@ -4904,7 +5562,7 @@
   },
   "MOFF11": {
    "cnpj": "31.508.219/0001-20",
-   "nome": "MULTIOFFICES 2 - FUNDO DE INVESTIMENTO IMOBILIRIO",
+   "nome": "MULTIOFFICES 2 - FUNDO DE INVESTIMENTO IMOBILIÁRIO",
    "data_referencia": "2026-10-01",
    "vp_cota": 145.771102850963,
    "patrimonio": 32079263.52,
@@ -4915,7 +5573,7 @@
   },
   "MTOF11": {
    "cnpj": "22.862.226/0001-34",
-   "nome": "ALIANZA MULTIOFFICES - FUNDO DE INVESTIMENTO IMOBILIRIO",
+   "nome": "ALIANZA MULTIOFFICES - FUNDO DE INVESTIMENTO IMOBILIÁRIO",
    "data_referencia": "2026-10-01",
    "vp_cota": 41.7378624011408,
    "patrimonio": 81013983.94,
@@ -4968,6 +5626,22 @@
    "rendimento_mediana_3m": null,
    "fatia_cri_cra_lci": 0.0
   },
+  "NCRA11": {
+   "cnpj": "42.537.438/0001-53",
+   "nome": "NCH CRA FIAGRO",
+   "data_referencia": "2025-08-01",
+   "vp_cota": 10.609595,
+   "patrimonio": 47318286.53,
+   "cotas": 4459952.0,
+   "rendimentos": [
+    0.045388,
+    0.099331,
+    0.128463,
+    0.37262
+   ],
+   "rendimento_mediana_3m": 0.12846271884600002,
+   "fatia_cri_cra_lci": 0.9857608778158091
+  },
   "NCRI11": {
    "cnpj": "40.041.603/0001-56",
    "nome": "NAVI CREDITO IMOBILIARIO - FII",
@@ -4981,7 +5655,7 @@
   },
   "NELO11": {
    "cnpj": "30.495.165/0001-42",
-   "nome": "NE LOGISTIC FUNDO DE INVESTIMENTO IMOBILIRIO",
+   "nome": "NE LOGISTIC FUNDO DE INVESTIMENTO IMOBILIÁRIO",
    "data_referencia": "2026-10-01",
    "vp_cota": 611.089935901527,
    "patrimonio": 268085154.88,
@@ -5032,6 +5706,24 @@
    ],
    "rendimento_mediana_3m": 0.6943609620841348,
    "fatia_cri_cra_lci": 0.0
+  },
+  "NEXG11": {
+   "cnpj": "52.044.477/0001-72",
+   "nome": "NEX CREDITO AGRO FIAGRO IMOBILIARIO",
+   "data_referencia": "2025-07-01",
+   "vp_cota": 100.19944523,
+   "patrimonio": 69989312.49,
+   "cotas": 698500.0,
+   "rendimentos": [
+    0.899469,
+    0.950762,
+    0.953235,
+    0.97234,
+    0.981834,
+    0.980841
+   ],
+   "rendimento_mediana_3m": 0.9808413474174946,
+   "fatia_cri_cra_lci": 0.9600530669607639
   },
   "NMKS11": {
    "cnpj": "43.011.068/0001-89",
@@ -5093,7 +5785,7 @@
   },
   "OBAL11": {
    "cnpj": "42.273.290/0001-97",
-   "nome": "OPPORTUNITY BALASSIANO FUNDO DE INVESTIMENTO IMOBILIRIO",
+   "nome": "OPPORTUNITY BALASSIANO FUNDO DE INVESTIMENTO IMOBILIÁRIO",
    "data_referencia": "2026-10-01",
    "vp_cota": 1847.22237522916,
    "patrimonio": 260973729.95,
@@ -5127,9 +5819,20 @@
    "rendimento_mediana_3m": 0.35461166211391315,
    "fatia_cri_cra_lci": 0.18802138027730755
   },
+  "OIAG11": {
+   "cnpj": "41.218.352/0001-03",
+   "nome": "OURINVEST INNOVATION FIAGRO IMOBILIARIO",
+   "data_referencia": "2025-08-01",
+   "vp_cota": 9.80148050719368,
+   "patrimonio": 88536763.62,
+   "cotas": 9032999.0,
+   "rendimentos": [],
+   "rendimento_mediana_3m": null,
+   "fatia_cri_cra_lci": 0.475853954144277
+  },
   "OLMP11": {
    "cnpj": "04.644.612/0001-78",
-   "nome": "STARK FUNDO DE INVESTIMENTO IMOBILIRIO-FII",
+   "nome": "STARK FUNDO DE INVESTIMENTO IMOBILIÁRIO-FII",
    "data_referencia": "2026-11-01",
    "vp_cota": 13.6327246961654,
    "patrimonio": 28369736.4,
@@ -5140,7 +5843,7 @@
   },
   "ONDV11": {
    "cnpj": "52.966.340/0001-75",
-   "nome": "ONDA DESENVOLVIMENTO IMOBILIRIO FII",
+   "nome": "ONDA DESENVOLVIMENTO IMOBILIÁRIO FII",
    "data_referencia": "2026-10-01",
    "vp_cota": 9.95508205739477,
    "patrimonio": 83208129.8,
@@ -5151,7 +5854,7 @@
   },
   "ONHI11": {
    "cnpj": "59.693.395/0001-06",
-   "nome": "MINAS AGRO FI NAS CADEIAS PRODUTIVAS DO AGRONEG?IO",
+   "nome": "MINAS AGRO FI NAS CADEIAS PRODUTIVAS DO AGRONEGÓCIO",
    "data_referencia": "2026-05-01",
    "vp_cota": 1054.50725608923,
    "patrimonio": 13298479.24,
@@ -5162,7 +5865,7 @@
   },
   "ORCE11": {
    "cnpj": "54.505.439/0001-03",
-   "nome": "ORIZ RE CR?ITO ESTRUTURADO FII",
+   "nome": "ORIZ RE CRÉDITO ESTRUTURADO FII",
    "data_referencia": "2026-10-01",
    "vp_cota": 97.0320368103755,
    "patrimonio": 93625339.03,
@@ -5180,7 +5883,7 @@
   },
   "ORPD11": {
    "cnpj": "19.107.604/0001-60",
-   "nome": "OURO REC DESENVOLVIMENTO IMOBILIRIO I FII - FII DE RL",
+   "nome": "OURO REC DESENVOLVIMENTO IMOBILIÁRIO I FII - FII DE RL",
    "data_referencia": "2026-10-01",
    "vp_cota": 140.347015862069,
    "patrimonio": 40700634.6,
@@ -5188,6 +5891,28 @@
    "rendimentos": [],
    "rendimento_mediana_3m": null,
    "fatia_cri_cra_lci": 0.0
+  },
+  "ORRZ11": {
+   "cnpj": "52.984.403/0001-16",
+   "nome": "ORIZ RAIZ FI CADEIAS PROD AGROINDUSTRIAIS FIAGRO IMOBILIÁRIO",
+   "data_referencia": "2025-11-01",
+   "vp_cota": 0.0569082961719018,
+   "patrimonio": 109774.15,
+   "cotas": 1928965.67608363,
+   "rendimentos": [],
+   "rendimento_mediana_3m": null,
+   "fatia_cri_cra_lci": null
+  },
+  "OUFF11": {
+   "cnpj": "30.791.386/0001-68",
+   "nome": "FUNDO DE INVESTIMENTO IMOB OURINVEST FUNDO DE FUNDOS",
+   "data_referencia": "2025-02-01",
+   "vp_cota": 0.0,
+   "patrimonio": 0.0,
+   "cotas": 0.0,
+   "rendimentos": [],
+   "rendimento_mediana_3m": null,
+   "fatia_cri_cra_lci": null
   },
   "OUJP11": {
    "cnpj": "26.091.656/0001-50",
@@ -5217,6 +5942,34 @@
    "rendimentos": [],
    "rendimento_mediana_3m": null,
    "fatia_cri_cra_lci": 0.0
+  },
+  "OURE11": {
+   "cnpj": "28.516.650/0001-03",
+   "nome": "FUNDO DE INVESTIMENTO IMOB OURINVEST RENDA ESTRUTURADA",
+   "data_referencia": "2025-06-01",
+   "vp_cota": 0.0,
+   "patrimonio": 0.0,
+   "cotas": 0.0,
+   "rendimentos": [],
+   "rendimento_mediana_3m": null,
+   "fatia_cri_cra_lci": null
+  },
+  "PAAG11": {
+   "cnpj": "51.575.078/0001-75",
+   "nome": "PÁTRIA CRÉDITO AGRÍCOLA FIAGRO - IMOBILIÁRIO",
+   "data_referencia": "2025-08-01",
+   "vp_cota": 10.1013415495802,
+   "patrimonio": 117803643.19,
+   "cotas": 11662178.0,
+   "rendimentos": [
+    0.11007,
+    0.110168,
+    0.120231,
+    0.120425,
+    0.120256
+   ],
+   "rendimento_mediana_3m": 0.12025647114775229,
+   "fatia_cri_cra_lci": 0.4987828237669489
   },
   "PABY11": {
    "cnpj": "00.613.094/0001-74",
@@ -5282,7 +6035,7 @@
   },
   "PATL11": {
    "cnpj": "35.754.164/0001-99",
-   "nome": "PTRIA LOG?TICA FII",
+   "nome": "PÁTRIA LOGÍSTICA FII",
    "data_referencia": "2026-10-01",
    "vp_cota": 0.31664959,
    "patrimonio": 1580567.52,
@@ -5306,7 +6059,7 @@
   },
   "PCIV11": {
    "cnpj": "17.655.102/0001-48",
-   "nome": "PESCARA FUNDO DE INVESTIMENTO IMOBILIRIO - FII",
+   "nome": "PESCARA FUNDO DE INVESTIMENTO IMOBILIÁRIO - FII",
    "data_referencia": "2026-11-01",
    "vp_cota": 2458731.23519801,
    "patrimonio": 419734680.75,
@@ -5335,7 +6088,7 @@
   },
   "PEMA11": {
    "cnpj": "34.736.510/0001-43",
-   "nome": "PERFORMA REAL ESTATE - FUNDO DE INVESTIMENTO IMOBILIRIO",
+   "nome": "PERFORMA REAL ESTATE - FUNDO DE INVESTIMENTO IMOBILIÁRIO",
    "data_referencia": "2026-10-01",
    "vp_cota": 61.93403625,
    "patrimonio": 34187588.01,
@@ -5365,6 +6118,41 @@
    ],
    "rendimento_mediana_3m": 0.323258907672,
    "fatia_cri_cra_lci": 0.15982417134081373
+  },
+  "PLCA11": {
+   "cnpj": "41.272.747/0001-86",
+   "nome": "PLURAL BRB CRÉDITO AGRO - FIAGRO - IMOBILIÁRIO",
+   "data_referencia": "2025-05-01",
+   "vp_cota": 95.3946876856983,
+   "patrimonio": 53136653.54,
+   "cotas": 557019.0,
+   "rendimentos": [
+    1.001038,
+    0.998952,
+    1.00104,
+    0.242535,
+    1.000595
+   ],
+   "rendimento_mediana_3m": 1.0005948791352894,
+   "fatia_cri_cra_lci": 0.9999999999999998
+  },
+  "PLCR11": {
+   "cnpj": "32.527.683/0001-26",
+   "nome": "PLURAL RECEBÍVEIS FUNDO DE INVESTIMENTO IMOBILIÁRIO",
+   "data_referencia": "2025-08-01",
+   "vp_cota": 83.4045285844804,
+   "patrimonio": 175914246.15,
+   "cotas": 2109169.0,
+   "rendimentos": [
+    0.902712,
+    0.903792,
+    0.899988,
+    0.900182,
+    0.896901,
+    0.732542
+   ],
+   "rendimento_mediana_3m": 0.8969009182373717,
+   "fatia_cri_cra_lci": 0.0
   },
   "PLRI11": {
    "cnpj": "14.080.689/0001-16",
@@ -5412,7 +6200,7 @@
   },
   "PMIS11": {
    "cnpj": "51.868.778/0001-58",
-   "nome": "PARAMIS HEDGE FUND FUNDO DE INVESTIMENTO IMOBILIRIO - FII",
+   "nome": "PARAMIS HEDGE FUND FUNDO DE INVESTIMENTO IMOBILIÁRIO - FII",
    "data_referencia": "2026-10-01",
    "vp_cota": 9.28919135619076,
    "patrimonio": 137510147.63,
@@ -5457,9 +6245,27 @@
    "rendimento_mediana_3m": null,
    "fatia_cri_cra_lci": 0.0
   },
+  "PNCR11": {
+   "cnpj": "50.569.855/0001-06",
+   "nome": "PANORAMA CREDITO RESIDENCIAL FII",
+   "data_referencia": "2025-09-01",
+   "vp_cota": 46.07409424,
+   "patrimonio": 23037047.12,
+   "cotas": 500000.0,
+   "rendimentos": [
+    0.661526,
+    0.719534,
+    0.808156,
+    0.671889,
+    0.796026,
+    1.515653
+   ],
+   "rendimento_mediana_3m": 0.7960263768688,
+   "fatia_cri_cra_lci": 0.0
+  },
   "PNDL11": {
    "cnpj": "37.899.400/0001-90",
-   "nome": "PANORAMA DESENVOLVIMENTO LOG?TICO - FII",
+   "nome": "PANORAMA DESENVOLVIMENTO LOGÍSTICO - FII",
    "data_referencia": "2026-10-01",
    "vp_cota": 89.9276897015215,
    "patrimonio": 12979443.31,
@@ -5527,7 +6333,7 @@
   },
   "PQAG11": {
    "cnpj": "12.978.943/0001-72",
-   "nome": "PARQUE ANHANGUERA FUNDO DE INVESTIMENTO IMOBILIRIO",
+   "nome": "PARQUE ANHANGUERA FUNDO DE INVESTIMENTO IMOBILIÁRIO",
    "data_referencia": "2026-10-01",
    "vp_cota": 56.520074980578,
    "patrimonio": 790822671.92,
@@ -5585,7 +6391,7 @@
   },
   "PRSN11": {
    "cnpj": "14.056.001/0001-62",
-   "nome": "PERSONALE I FUNDO DE INVESTIMENTO IMOBILIRIO - FII",
+   "nome": "PERSONALE I FUNDO DE INVESTIMENTO IMOBILIÁRIO - FII",
    "data_referencia": "2026-10-01",
    "vp_cota": 26.1027275847374,
    "patrimonio": 8434436.02,
@@ -5598,7 +6404,7 @@
   },
   "PRSV11": {
    "cnpj": "11.281.322/0001-72",
-   "nome": "PRESIDENTE VARGAS FUNDO DE INVESTIMENTO IMOBILIRIO",
+   "nome": "PRESIDENTE VARGAS FUNDO DE INVESTIMENTO IMOBILIÁRIO",
    "data_referencia": "2026-10-01",
    "vp_cota": 90.1732641889769,
    "patrimonio": 29568985.58,
@@ -5616,6 +6422,20 @@
    "cotas": 366914.37294542,
    "rendimentos": [],
    "rendimento_mediana_3m": null,
+   "fatia_cri_cra_lci": null
+  },
+  "PULV11": {
+   "cnpj": "53.018.363/0001-10",
+   "nome": "FII RBR CRED PULVERIZADO RESPON LIMITADA",
+   "data_referencia": "2026-02-01",
+   "vp_cota": 0.0,
+   "patrimonio": 0.0,
+   "cotas": 0.0,
+   "rendimentos": [
+    0.096544,
+    0.095444
+   ],
+   "rendimento_mediana_3m": 0.095993535919237,
    "fatia_cri_cra_lci": null
   },
   "PVBI11": {
@@ -5686,9 +6506,22 @@
    "rendimento_mediana_3m": null,
    "fatia_cri_cra_lci": 0.0
   },
+  "RBED11": {
+   "cnpj": "13.873.457/0001-52",
+   "nome": "FUNDO DE INVESTIMENTO IMOBILIÁRIO RB RENDA EDUCACIONAL",
+   "data_referencia": "2025-02-01",
+   "vp_cota": 0.0,
+   "patrimonio": 0.0,
+   "cotas": 2355022.0,
+   "rendimentos": [
+    0.925261
+   ],
+   "rendimento_mediana_3m": 0.9252608320192305,
+   "fatia_cri_cra_lci": null
+  },
   "RBFM11": {
    "cnpj": "17.329.029/0001-14",
-   "nome": "RIO BRAVO FUNDOS DE INVESTIMENTO IMOBILIRIO - FII",
+   "nome": "RIO BRAVO FUNDOS DE INVESTIMENTO IMOBILIÁRIO - FII",
    "data_referencia": "2026-10-01",
    "vp_cota": 11.6104079413957,
    "patrimonio": 217649578.05,
@@ -5719,7 +6552,7 @@
   },
   "RBHG11": {
    "cnpj": "30.647.758/0001-87",
-   "nome": "RIO BRAVO CR?ITO IMOBILIRIO HIGH GRADE FII",
+   "nome": "RIO BRAVO CRÉDITO IMOBILIÁRIO HIGH GRADE FII",
    "data_referencia": "2026-10-01",
    "vp_cota": 87.3016391561272,
    "patrimonio": 189266199.72,
@@ -5737,7 +6570,7 @@
   },
   "RBHY11": {
    "cnpj": "37.899.479/0001-50",
-   "nome": "RIO BRAVO CR?ITO IMOB HIGH YIELD FUNDO DE INV. IMOB. - FII",
+   "nome": "RIO BRAVO CRÉDITO IMOB HIGH YIELD FUNDO DE INV. IMOB. - FII",
    "data_referencia": "2026-10-01",
    "vp_cota": 93.816574738382,
    "patrimonio": 177642153.35,
@@ -5782,7 +6615,7 @@
   },
   "RBOP11": {
    "cnpj": "13.500.306/0001-59",
-   "nome": "FUNDO DE INVESTIMENTO IMOBILIRIO RB OPORTUNIDADES - FII",
+   "nome": "FUNDO DE INVESTIMENTO IMOBILIÁRIO RB OPORTUNIDADES - FII",
    "data_referencia": "2026-10-01",
    "vp_cota": 725.824416214196,
    "patrimonio": 73790213.45,
@@ -5815,6 +6648,17 @@
    "rendimento_mediana_3m": 0.55035382732781,
    "fatia_cri_cra_lci": 0.0
   },
+  "RBRF11": {
+   "cnpj": "27.529.279/0001-51",
+   "nome": "RBR ALPHA FII",
+   "data_referencia": "2025-10-01",
+   "vp_cota": 8.571181,
+   "patrimonio": 1172603582.62,
+   "cotas": 136807700.0,
+   "rendimentos": [],
+   "rendimento_mediana_3m": null,
+   "fatia_cri_cra_lci": 0.0
+  },
   "RBRI11": {
    "cnpj": "32.441.656/0001-36",
    "nome": "RBR DESEN III FII RL",
@@ -5839,7 +6683,7 @@
   },
   "RBRL11": {
    "cnpj": "35.705.463/0001-33",
-   "nome": "PTRIA LOG?TICA II FII",
+   "nome": "PÁTRIA LOGÍSTICA II FII",
    "data_referencia": "2026-10-01",
    "vp_cota": 92.8253271158294,
    "patrimonio": 620726211.31,
@@ -5857,7 +6701,7 @@
   },
   "RBRP11": {
    "cnpj": "21.408.063/0001-51",
-   "nome": "FUNDO DE INVESTIMENTO IMOBILIARIO PTRIA PROPERTIES",
+   "nome": "FUNDO DE INVESTIMENTO IMOBILIARIO PÁTRIA PROPERTIES",
    "data_referencia": "2026-10-01",
    "vp_cota": 78.4041764951166,
    "patrimonio": 954899122.26,
@@ -5926,7 +6770,7 @@
   },
   "RBTS11": {
    "cnpj": "29.299.737/0001-39",
-   "nome": "RB CAPITAL TFO SITUS FUNDO DE INVESTIMENTO IMOBILIRIO - FII",
+   "nome": "RB CAPITAL TFO SITUS FUNDO DE INVESTIMENTO IMOBILIÁRIO - FII",
    "data_referencia": "2026-10-01",
    "vp_cota": 245.713656258293,
    "patrimonio": 13888964.42,
@@ -5953,6 +6797,17 @@
    "rendimento_mediana_3m": 0.08988311234399585,
    "fatia_cri_cra_lci": 0.0
   },
+  "RBVO11": {
+   "cnpj": "15.769.670/0001-44",
+   "nome": "RIO BRAVO CREDITO IMOBILIARIO II FI IMOBILIARIO",
+   "data_referencia": "2025-02-01",
+   "vp_cota": 0.0,
+   "patrimonio": 0.0,
+   "cotas": 0.0,
+   "rendimentos": [],
+   "rendimento_mediana_3m": null,
+   "fatia_cri_cra_lci": null
+  },
   "RCFA11": {
    "cnpj": "27.771.586/0001-44",
    "nome": "GRUPO RCFA FUNDO DE INVESTIMENTO IMOBILIARIO",
@@ -5977,7 +6832,7 @@
   },
   "RCRB11": {
    "cnpj": "03.683.056/0001-86",
-   "nome": "FUNDO DE INV. IMOBILIRIO RIO BRAVO RENDA CORPORATIVA",
+   "nome": "FUNDO DE INV. IMOBILIÁRIO RIO BRAVO RENDA CORPORATIVA",
    "data_referencia": "2026-10-01",
    "vp_cota": 190.215380292872,
    "patrimonio": 702026952.97,
@@ -6052,7 +6907,7 @@
   },
   "RECM11": {
    "cnpj": "56.430.935/0001-62",
-   "nome": "REC MULTIESTRAT?IA - FII RESPONSABILIDADE LTDA",
+   "nome": "REC MULTIESTRATÉGIA - FII RESPONSABILIDADE LTDA",
    "data_referencia": "2026-10-01",
    "vp_cota": 8.73313192155275,
    "patrimonio": 166370162.88,
@@ -6106,7 +6961,7 @@
   },
   "REIT11": {
    "cnpj": "16.841.067/0001-99",
-   "nome": "SINGULARE FUNDO DE INVESTIMENTO IMOBILIRIO - FII",
+   "nome": "SINGULARE FUNDO DE INVESTIMENTO IMOBILIÁRIO - FII",
    "data_referencia": "2026-10-01",
    "vp_cota": 291.806641055875,
    "patrimonio": 7671888.4,
@@ -6119,21 +6974,23 @@
   },
   "RELG11": {
    "cnpj": "37.112.770/0001-36",
-   "nome": "FUNDO DE INVESTIMENTO IMOBILIRIO REC LOG?TICA",
+   "nome": "FUNDO DE INVESTIMENTO IMOBILIÁRIO REC LOGÍSTICA",
    "data_referencia": "2026-08-01",
    "vp_cota": 78.8046069105612,
    "patrimonio": 28241916.22,
    "cotas": 358379.0,
    "rendimentos": [
+    0.794849,
+    0.839293,
     0.833132,
     0.782054
    ],
-   "rendimento_mediana_3m": 0.8075929776682647,
+   "rendimento_mediana_3m": 0.8331317294834237,
    "fatia_cri_cra_lci": 0.0
   },
   "REME11": {
    "cnpj": "63.051.078/0001-55",
-   "nome": "RB MULTIESTRAT?IA IMOBILIRIA FII RESPONSABILIDADE LIMITADA",
+   "nome": "RB MULTIESTRATÉGIA IMOBILIÁRIA FII RESPONSABILIDADE LIMITADA",
    "data_referencia": "2026-10-01",
    "vp_cota": 55.5380904368427,
    "patrimonio": 36382281.05,
@@ -6150,7 +7007,7 @@
   },
   "RENV11": {
    "cnpj": "54.174.907/0001-04",
-   "nome": "CPV ENERGIA FUNDO DE INVESTIMENTO IMOBILIRIO RESP LIMITADA",
+   "nome": "CPV ENERGIA FUNDO DE INVESTIMENTO IMOBILIÁRIO RESP LIMITADA",
    "data_referencia": "2026-10-01",
    "vp_cota": 14.3242862248903,
    "patrimonio": 14708091.15,
@@ -6223,7 +7080,7 @@
   },
   "RLMI11": {
    "cnpj": "11.233.841/0001-65",
-   "nome": "REAL MINAS FUNDO DE INVESTIMENTO IMOBILIRIO - FII",
+   "nome": "REAL MINAS FUNDO DE INVESTIMENTO IMOBILIÁRIO - FII",
    "data_referencia": "2026-10-01",
    "vp_cota": 260.490415778053,
    "patrimonio": 398349705.72,
@@ -6239,7 +7096,7 @@
   },
   "RMBS11": {
    "cnpj": "58.366.499/0001-35",
-   "nome": "REC MASTER FUNDO DE CRI COTAS AMORTIZVEIS FII RESP LTDA",
+   "nome": "REC MASTER FUNDO DE CRI COTAS AMORTIZÁVEIS FII RESP LTDA",
    "data_referencia": "2026-10-01",
    "vp_cota": 8.35507590483723,
    "patrimonio": 21190160.22,
@@ -6255,9 +7112,23 @@
    "rendimento_mediana_3m": 0.0821793897639463,
    "fatia_cri_cra_lci": 1.0
   },
+  "RNDP11": {
+   "cnpj": "15.394.563/0001-89",
+   "nome": "BB RENDA DE PAPÉIS IMOBILIÁRIOS FUNDO DE INVESTIMENTO IMOBIL",
+   "data_referencia": "2025-06-01",
+   "vp_cota": 0.0,
+   "patrimonio": 0.0,
+   "cotas": 0.0,
+   "rendimentos": [
+    0.687135,
+    0.791758
+   ],
+   "rendimento_mediana_3m": 0.7394464161854652,
+   "fatia_cri_cra_lci": null
+  },
   "RNGO11": {
    "cnpj": "15.006.286/0001-90",
-   "nome": "FUNDO DE INVESTIMENTO IMOBILIRIO RIO NEGRO",
+   "nome": "FUNDO DE INVESTIMENTO IMOBILIÁRIO RIO NEGRO",
    "data_referencia": "2026-10-01",
    "vp_cota": 84.2850465620329,
    "patrimonio": 225546784.6,
@@ -6273,6 +7144,17 @@
    "rendimento_mediana_3m": 0.5202039083868834,
    "fatia_cri_cra_lci": 0.0
   },
+  "RNOV11": {
+   "cnpj": "28.893.734/0001-66",
+   "nome": "IMMOB I FII",
+   "data_referencia": "2026-04-01",
+   "vp_cota": 6.37472171208439,
+   "patrimonio": 1030926.37,
+   "cotas": 161721.0,
+   "rendimentos": [],
+   "rendimento_mediana_3m": null,
+   "fatia_cri_cra_lci": null
+  },
   "ROOF11": {
    "cnpj": "38.456.598/0001-09",
    "nome": "FII ROOFTOP I",
@@ -6284,9 +7166,20 @@
    "rendimento_mediana_3m": null,
    "fatia_cri_cra_lci": 0.0
   },
+  "RPOR11": {
+   "cnpj": "12.927.767/0001-40",
+   "nome": "FUNDO DE INVESTIMENTO IMOBILIARIO DA REGIAO DO PORTO",
+   "data_referencia": "2025-06-01",
+   "vp_cota": 0.21467176619996,
+   "patrimonio": 62452773.33,
+   "cotas": 290922157.28,
+   "rendimentos": [],
+   "rendimento_mediana_3m": null,
+   "fatia_cri_cra_lci": null
+  },
   "RPRI11": {
    "cnpj": "42.502.842/0001-91",
-   "nome": "RBR PREMIUM RECEB?EIS IMOB FUNDO INVESTIMENTO IMOBILIRIO",
+   "nome": "RBR PREMIUM RECEBÍVEIS IMOB FUNDO INVESTIMENTO IMOBILIÁRIO",
    "data_referencia": "2026-10-01",
    "vp_cota": 99.1989727046589,
    "patrimonio": 344391851.11,
@@ -6364,6 +7257,23 @@
    "rendimento_mediana_3m": 0.582653679173937,
    "fatia_cri_cra_lci": 0.2621798493482029
   },
+  "RZAG11": {
+   "cnpj": "40.413.979/0001-44",
+   "nome": "FIAGRO RIZA AGRO IMOBILIÁRIO",
+   "data_referencia": "2025-05-01",
+   "vp_cota": 9.62662710190302,
+   "patrimonio": 654999799.33,
+   "cotas": 68040425.0,
+   "rendimentos": [
+    0.120004,
+    0.119876,
+    0.120217,
+    0.124692,
+    0.125252
+   ],
+   "rendimento_mediana_3m": 0.1246915159357474,
+   "fatia_cri_cra_lci": 0.9691298865320653
+  },
   "RZAK11": {
    "cnpj": "36.642.219/0001-31",
    "nome": "RIZA AKIN FII RL",
@@ -6434,7 +7344,7 @@
   },
   "RZTR11": {
    "cnpj": "36.501.128/0001-86",
-   "nome": "FUNDO DE INVESTIMENTO IMOBILIRIO RIZA TERRAX",
+   "nome": "FUNDO DE INVESTIMENTO IMOBILIÁRIO RIZA TERRAX",
    "data_referencia": "2026-10-01",
    "vp_cota": 100.301884025967,
    "patrimonio": 1890863033.13,
@@ -6487,9 +7397,26 @@
    "rendimento_mediana_3m": null,
    "fatia_cri_cra_lci": 0.0
   },
+  "SADI11": {
+   "cnpj": "32.903.521/0001-45",
+   "nome": "SAM - SANTANDER PAPEIS IMOBILIARIOS CDI FII RL",
+   "data_referencia": "2025-11-01",
+   "vp_cota": 8.72679754165472,
+   "patrimonio": 135150517.24,
+   "cotas": 15486840.0,
+   "rendimentos": [
+    0.113902,
+    0.113649,
+    0.114345,
+    0.113982,
+    0.114115
+   ],
+   "rendimento_mediana_3m": 0.11411463852476876,
+   "fatia_cri_cra_lci": 0.0
+  },
   "SAIC11": {
    "cnpj": "17.311.079/0001-74",
-   "nome": "FUNDO DE INVESTIMENTO IMOBILIRIO - FII SIA CORPORATE",
+   "nome": "FUNDO DE INVESTIMENTO IMOBILIÁRIO - FII SIA CORPORATE",
    "data_referencia": "2026-11-01",
    "vp_cota": 39.057696441311,
    "patrimonio": 55842350.91,
@@ -6500,7 +7427,7 @@
   },
   "SALI11": {
    "cnpj": "36.669.535/0001-05",
-   "nome": "VENUS FUNDO DE INVESTIMENTO IMOBILIRIO",
+   "nome": "VENUS FUNDO DE INVESTIMENTO IMOBILIÁRIO",
    "data_referencia": "2026-10-01",
    "vp_cota": 91.23808798,
    "patrimonio": 7259358.47,
@@ -6534,9 +7461,20 @@
    "rendimento_mediana_3m": 0.1054668931643449,
    "fatia_cri_cra_lci": 0.9662249670524486
   },
+  "SBFI11": {
+   "cnpj": "17.198.500/0001-82",
+   "nome": "SB FI NAS CADEIAS PRODUTIVAS AGROINDUSTRIAIS FIAGRO",
+   "data_referencia": "2025-08-01",
+   "vp_cota": 1749.44388605028,
+   "patrimonio": 154418163.49,
+   "cotas": 88267.0,
+   "rendimentos": [],
+   "rendimento_mediana_3m": null,
+   "fatia_cri_cra_lci": null
+  },
   "SCOO11": {
    "cnpj": "28.216.384/0001-01",
-   "nome": "SICOOB AG?CIAS FUNDO DE INVESTIMENTO IMOBILIRIO",
+   "nome": "SICOOB AGÊNCIAS FUNDO DE INVESTIMENTO IMOBILIÁRIO",
    "data_referencia": "2026-10-01",
    "vp_cota": 4.90610320454426,
    "patrimonio": 15892982.81,
@@ -6554,7 +7492,7 @@
   },
   "SEED11": {
    "cnpj": "35.689.497/0001-81",
-   "nome": "HEDGE SEED FUNDO DE INVESTIMENTO IMOBILIRIO",
+   "nome": "HEDGE SEED FUNDO DE INVESTIMENTO IMOBILIÁRIO",
    "data_referencia": "2026-10-01",
    "vp_cota": 91.5019559390244,
    "patrimonio": 150063207.74,
@@ -6572,7 +7510,7 @@
   },
   "SEQR11": {
    "cnpj": "09.517.273/0001-82",
-   "nome": "SEQU?A III RENDA IMOBILIRIA FII",
+   "nome": "SEQUÓIA III RENDA IMOBILIÁRIA FII",
    "data_referencia": "2026-10-01",
    "vp_cota": 97.25507157,
    "patrimonio": 161997320.72,
@@ -6637,7 +7575,7 @@
   },
   "SHPH11": {
    "cnpj": "03.507.519/0001-59",
-   "nome": "SHOPPING PTIO HIGIEN?OLIS FII DE RESPONSABILIDADE LIMITADA",
+   "nome": "SHOPPING PÁTIO HIGIENÓPOLIS FII DE RESPONSABILIDADE LIMITADA",
    "data_referencia": "2026-10-01",
    "vp_cota": 1036.1820278348,
    "patrimonio": 630983045.85,
@@ -6673,7 +7611,7 @@
   },
   "SJAU11": {
    "cnpj": "27.771.547/0001-47",
-   "nome": "SJ AU LOG?TICA FII",
+   "nome": "SJ AU LOGÍSTICA FII",
    "data_referencia": "2026-10-01",
    "vp_cota": 14.73163956,
    "patrimonio": 11685501.84,
@@ -6681,6 +7619,17 @@
    "rendimentos": [],
    "rendimento_mediana_3m": null,
    "fatia_cri_cra_lci": 0.0
+  },
+  "SLDZ11": {
+   "cnpj": "49.361.020/0001-87",
+   "nome": "FII LAV SLDZ DESENVOLVIMENTO IMOBILIARIO",
+   "data_referencia": "2025-05-01",
+   "vp_cota": -85.57996418,
+   "patrimonio": -430039.32,
+   "cotas": 5025.0,
+   "rendimentos": [],
+   "rendimento_mediana_3m": null,
+   "fatia_cri_cra_lci": null
   },
   "SMRE11": {
    "cnpj": "53.730.029/0001-95",
@@ -6692,6 +7641,17 @@
    "rendimentos": [],
    "rendimento_mediana_3m": null,
    "fatia_cri_cra_lci": 0.0
+  },
+  "SNAG11": {
+   "cnpj": "28.152.777/0001-90",
+   "nome": "SUNO AGRO - FIAGRO - IMOBILIÁRIO",
+   "data_referencia": "2025-08-01",
+   "vp_cota": 10.3152555789394,
+   "patrimonio": 626552265.15,
+   "cotas": 60740353.0,
+   "rendimentos": [],
+   "rendimento_mediana_3m": null,
+   "fatia_cri_cra_lci": 0.8790616137184327
   },
   "SNCI11": {
    "cnpj": "41.076.710/0001-82",
@@ -6706,7 +7666,7 @@
   },
   "SNEL11": {
    "cnpj": "43.741.171/0001-84",
-   "nome": "FUNDO DE INVESTIMENTO IMOBILIRIO SUNO ENERGIAS LIMPAS",
+   "nome": "FUNDO DE INVESTIMENTO IMOBILIÁRIO SUNO ENERGIAS LIMPAS",
    "data_referencia": "2026-10-01",
    "vp_cota": 8.06636654193874,
    "patrimonio": 1831345083.74,
@@ -6732,6 +7692,17 @@
    "rendimentos": [],
    "rendimento_mediana_3m": null,
    "fatia_cri_cra_lci": null
+  },
+  "SNFZ11": {
+   "cnpj": "53.313.475/0001-02",
+   "nome": "SUNO FAZENDAS FIAGRO-IMOBILIARIO",
+   "data_referencia": "2025-08-01",
+   "vp_cota": 10.0968743407838,
+   "patrimonio": 62625277.48,
+   "cotas": 6202442.0,
+   "rendimentos": [],
+   "rendimento_mediana_3m": null,
+   "fatia_cri_cra_lci": 0.24357973238984987
   },
   "SNLG11": {
    "cnpj": "40.041.711/0001-29",
@@ -6768,7 +7739,7 @@
   },
   "SOLR11": {
    "cnpj": "22.169.671/0001-13",
-   "nome": "SOLARIUM FII - FUNDO DE INVESTIMENTO IMOBILIRIO",
+   "nome": "SOLARIUM FII - FUNDO DE INVESTIMENTO IMOBILIÁRIO",
    "data_referencia": "2026-10-01",
    "vp_cota": 887.208255221516,
    "patrimonio": 60189646.49,
@@ -6779,7 +7750,7 @@
   },
   "SPAF11": {
    "cnpj": "18.311.024/0001-27",
-   "nome": "SPA FUNDO DE INVESTIMENTO IMOBILIRIO",
+   "nome": "SPA FUNDO DE INVESTIMENTO IMOBILIÁRIO",
    "data_referencia": "2026-10-01",
    "vp_cota": 1127.59693522626,
    "patrimonio": 12708017.46,
@@ -6815,7 +7786,7 @@
   },
   "SPMO11": {
    "cnpj": "40.225.262/0001-79",
-   "nome": "SUPREMO FUNDO DE INVESTIMENTO IMOBILIRIO",
+   "nome": "SUPREMO FUNDO DE INVESTIMENTO IMOBILIÁRIO",
    "data_referencia": "2026-11-01",
    "vp_cota": 168.614688025292,
    "patrimonio": 306246932.97,
@@ -6826,7 +7797,7 @@
   },
   "SPTW11": {
    "cnpj": "31.145.875/0001-05",
-   "nome": "BFC FUNDO DE INVESTIMENTO IMOBILIRIO",
+   "nome": "BFC FUNDO DE INVESTIMENTO IMOBILIÁRIO",
    "data_referencia": "2026-10-01",
    "vp_cota": 99.3007942436327,
    "patrimonio": 824633912.92,
@@ -6837,7 +7808,7 @@
   },
   "SPVJ11": {
    "cnpj": "27.538.422/0001-71",
-   "nome": "FUNDO IMOBILIRIO SUCCESPAR",
+   "nome": "FUNDO IMOBILIÁRIO SUCCESPAR",
    "data_referencia": "2026-10-01",
    "vp_cota": 24.64864557,
    "patrimonio": 155584469.24,
@@ -6921,7 +7892,7 @@
   },
   "SRVD11": {
    "cnpj": "38.082.796/0001-41",
-   "nome": "SERRA SUL FUNDO DE INVESTIMENTO IMOBILIRIO RESP ILIMITADA",
+   "nome": "SERRA SUL FUNDO DE INVESTIMENTO IMOBILIÁRIO RESP ILIMITADA",
    "data_referencia": "2026-10-01",
    "vp_cota": 0.163297580036278,
    "patrimonio": 15723274.17,
@@ -6929,6 +7900,17 @@
    "rendimentos": [],
    "rendimento_mediana_3m": null,
    "fatia_cri_cra_lci": 0.0
+  },
+  "STMB11": {
+   "cnpj": "49.935.515/0001-72",
+   "nome": "STONEX MB CREDITO AGRO FIAGRO-IMOBILIÁRIO",
+   "data_referencia": "2025-08-01",
+   "vp_cota": 132.6939922,
+   "patrimonio": 19904098.83,
+   "cotas": 150000.0,
+   "rendimentos": [],
+   "rendimento_mediana_3m": null,
+   "fatia_cri_cra_lci": 1.0
   },
   "STRX11": {
    "cnpj": "11.044.355/0001-07",
@@ -6985,7 +7967,7 @@
   },
   "TCIN11": {
    "cnpj": "34.197.700/0001-30",
-   "nome": "G5 CIDADE NOVA FUNDO DE INVESTIMENTO IMOBILIRIO",
+   "nome": "G5 CIDADE NOVA FUNDO DE INVESTIMENTO IMOBILIÁRIO",
    "data_referencia": "2026-10-01",
    "vp_cota": 44.6459784103281,
    "patrimonio": 38112380.88,
@@ -7007,7 +7989,7 @@
   },
   "TELD11": {
    "cnpj": "36.200.701/0001-11",
-   "nome": "TELLUS DESENVOLVIMENTO LOG?TICO FUNDO DE INV. IMOBILIRIO",
+   "nome": "TELLUS DESENVOLVIMENTO LOGÍSTICO FUNDO DE INV. IMOBILIÁRIO",
    "data_referencia": "2026-11-01",
    "vp_cota": 19.3100356551608,
    "patrimonio": 9071085.97,
@@ -7126,7 +8108,7 @@
   },
   "TMPS11": {
    "cnpj": "42.737.077/0001-99",
-   "nome": "ITA?TEMPUS FUNDO DE INVESTIMENTO IMOBILIRIO",
+   "nome": "ITAÚ TEMPUS FUNDO DE INVESTIMENTO IMOBILIÁRIO",
    "data_referencia": "2026-10-01",
    "vp_cota": 66.718856121957,
    "patrimonio": 65315625.14,
@@ -7220,7 +8202,7 @@
   },
   "TREV11": {
    "cnpj": "13.703.596/0001-38",
-   "nome": "TREVISO FUNDO DE INVESTIMENTO IMOBILIRI",
+   "nome": "TREVISO FUNDO DE INVESTIMENTO IMOBILIÁRI",
    "data_referencia": "2026-10-01",
    "vp_cota": 7315.80879211,
    "patrimonio": 7786840.94,
@@ -7251,7 +8233,7 @@
   },
   "TRPL11": {
    "cnpj": "63.320.393/0001-30",
-   "nome": "TERRAS PAULISTAS FI IMOBILIRIO DE PERMUTAS RESP LIMITADA",
+   "nome": "TERRAS PAULISTAS FI IMOBILIÁRIO DE PERMUTAS RESP LIMITADA",
    "data_referencia": "2026-10-01",
    "vp_cota": 1.23138070013105,
    "patrimonio": 54029906.67,
@@ -7273,7 +8255,7 @@
   },
   "TRXB11": {
    "cnpj": "36.368.925/0001-37",
-   "nome": "TRX REAL ESTATE II FUNDO DE INVESTIMENTO IMOBILIRIO - FII",
+   "nome": "TRX REAL ESTATE II FUNDO DE INVESTIMENTO IMOBILIÁRIO - FII",
    "data_referencia": "2026-10-01",
    "vp_cota": 106.857231227068,
    "patrimonio": 519969638.01,
@@ -7291,12 +8273,13 @@
   },
   "TRXF11": {
    "cnpj": "28.548.288/0001-52",
-   "nome": "TRX REAL ESTATE FUNDO DE INVESTIMENTO IMOBILIRIO - FII",
+   "nome": "TRX REAL ESTATE FUNDO DE INVESTIMENTO IMOBILIÁRIO - FII",
    "data_referencia": "2026-09-01",
    "vp_cota": 96.0018017617646,
    "patrimonio": 5993459781.25,
    "cotas": 62430701.0,
    "rendimentos": [
+    0.921171,
     0.92,
     1.460583,
     0.942801,
@@ -7337,7 +8320,7 @@
   },
   "TSER11": {
    "cnpj": "34.847.042/0001-84",
-   "nome": "PRIME OFFICES FUNDO DE INVESTIMENTO IMOBILIRIO - RESP LTDA",
+   "nome": "PRIME OFFICES FUNDO DE INVESTIMENTO IMOBILIÁRIO - RESP LTDA",
    "data_referencia": "2026-10-01",
    "vp_cota": 94.6426710732519,
    "patrimonio": 140592066.45,
@@ -7430,9 +8413,25 @@
    "rendimento_mediana_3m": 0.6466767055861954,
    "fatia_cri_cra_lci": 0.0
   },
+  "URHF11": {
+   "cnpj": "52.649.350/0001-87",
+   "nome": "URCA HEDGE FUND MULTIESTRATÉGIA IMOBILIÁ",
+   "data_referencia": "2026-10-01",
+   "vp_cota": 96.621113,
+   "patrimonio": 10668613.39,
+   "cotas": 110417.0,
+   "rendimentos": [
+    1.001709,
+    1.000127,
+    1.029121,
+    0.914772
+   ],
+   "rendimento_mediana_3m": 1.00012659927337,
+   "fatia_cri_cra_lci": 1.0
+  },
   "URPR11": {
    "cnpj": "34.508.872/0001-87",
-   "nome": "URCA PRIME RENDA FI IMOBILIRIO",
+   "nome": "URCA PRIME RENDA FI IMOBILIÁRIO",
    "data_referencia": "2026-10-01",
    "vp_cota": 85.33213435,
    "patrimonio": 1001278304.59,
@@ -7448,9 +8447,27 @@
    "rendimento_mediana_3m": 0.2974508299484087,
    "fatia_cri_cra_lci": 0.4383978693694525
   },
+  "VAHF11": {
+   "cnpj": "51.658.280/0001-60",
+   "nome": "FIAGRO VALORA",
+   "data_referencia": "2025-08-01",
+   "vp_cota": 10.06608992,
+   "patrimonio": 95429129.51,
+   "cotas": 9480258.0,
+   "rendimentos": [
+    0.120246,
+    0.120158,
+    0.130193,
+    0.129522,
+    0.149296,
+    0.138752
+   ],
+   "rendimento_mediana_3m": 0.1387521913880704,
+   "fatia_cri_cra_lci": 0.48756539969777163
+  },
   "VCJR11": {
    "cnpj": "32.400.250/0001-05",
-   "nome": "VECTIS JUROS REAL FUNDO DE INVESTIMENTO IMOBILIRIO - FII",
+   "nome": "VECTIS JUROS REAL FUNDO DE INVESTIMENTO IMOBILIÁRIO - FII",
    "data_referencia": "2026-10-01",
    "vp_cota": 95.0934316247588,
    "patrimonio": 1400152834.44,
@@ -7465,6 +8482,23 @@
    ],
    "rendimento_mediana_3m": 0.8273128551354014,
    "fatia_cri_cra_lci": 0.9914983339938396
+  },
+  "VCRA11": {
+   "cnpj": "42.502.827/0001-43",
+   "nome": "VECTIS DATAGRO CRÉD AGRONEGÓCIO FI NAS CADEIAS PROD AGRO IMO",
+   "data_referencia": "2025-05-01",
+   "vp_cota": 101.985381516304,
+   "patrimonio": 468512581.87,
+   "cotas": 4593919.0,
+   "rendimentos": [
+    1.003192,
+    0.960871,
+    0.99222,
+    0.99659,
+    0.475354
+   ],
+   "rendimento_mediana_3m": 0.9922196361931477,
+   "fatia_cri_cra_lci": 0.968045156028602
   },
   "VCRI11": {
    "cnpj": "41.081.374/0001-66",
@@ -7533,7 +8567,7 @@
   },
   "VERE11": {
    "cnpj": "08.693.497/0001-82",
-   "nome": "FUNDO DE INVESTIMENTO IMOBILIRIO VEREDA",
+   "nome": "FUNDO DE INVESTIMENTO IMOBILIÁRIO VEREDA",
    "data_referencia": "2026-10-01",
    "vp_cota": 533.121483427,
    "patrimonio": 341499249.59,
@@ -7566,6 +8600,22 @@
    ],
    "rendimento_mediana_3m": 0.05976152930076999,
    "fatia_cri_cra_lci": 0.21540401408118498
+  },
+  "VGIA11": {
+   "cnpj": "41.081.088/0001-09",
+   "nome": "VALORA CRA FIAGRO RL",
+   "data_referencia": "2025-08-01",
+   "vp_cota": 9.66357,
+   "patrimonio": 835465098.07,
+   "cotas": 86455117.0,
+   "rendimentos": [
+    0.079595,
+    0.087667,
+    0.072021,
+    0.146081
+   ],
+   "rendimento_mediana_3m": 0.087666624896,
+   "fatia_cri_cra_lci": 0.8047994774137825
   },
   "VGII11": {
    "cnpj": "52.649.680/0001-72",
@@ -7634,7 +8684,7 @@
   },
   "VGRH11": {
    "cnpj": "67.624.043/0001-19",
-   "nome": "HEDGE VGR CR?ITO FII DE RESP LTDA",
+   "nome": "HEDGE VGR CRÉDITO FII DE RESP LTDA",
    "data_referencia": "2026-10-01",
    "vp_cota": 97.3693944793145,
    "patrimonio": 54047414.01,
@@ -7680,6 +8730,17 @@
    "rendimento_mediana_3m": 1.30876870919166,
    "fatia_cri_cra_lci": 0.0
   },
+  "VICA11": {
+   "cnpj": "44.614.833/0001-18",
+   "nome": "VINCI CRÉDITO AGRO FIAGRO - RESPONSABILIDADE LIMITADA",
+   "data_referencia": "2025-08-01",
+   "vp_cota": 10.1894479254461,
+   "patrimonio": 390601817.87,
+   "cotas": 38333953.0,
+   "rendimentos": [],
+   "rendimento_mediana_3m": null,
+   "fatia_cri_cra_lci": 0.8622366352618513
+  },
   "VIDS11": {
    "cnpj": "32.527.552/0001-49",
    "nome": "VIC DESENVOLVIMENTO 20/21 FII",
@@ -7694,6 +8755,20 @@
    ],
    "rendimento_mediana_3m": 43.1518667002798,
    "fatia_cri_cra_lci": 0.0
+  },
+  "VIFI11": {
+   "cnpj": "31.547.855/0001-60",
+   "nome": "VINCI INSTRUMENTOS FINANCEIROS FII",
+   "data_referencia": "2025-04-01",
+   "vp_cota": 0.0,
+   "patrimonio": 0.0,
+   "cotas": 0.0,
+   "rendimentos": [
+    0.067766,
+    0.071037
+   ],
+   "rendimento_mediana_3m": 0.06940196791809314,
+   "fatia_cri_cra_lci": null
   },
   "VILG11": {
    "cnpj": "24.853.044/0001-22",
@@ -7748,7 +8823,7 @@
   },
   "VINO11": {
    "cnpj": "12.516.185/0001-70",
-   "nome": "VINCI OFFICES FUNDO DE INVESTIMENTO IMOBILIRIO",
+   "nome": "VINCI OFFICES FUNDO DE INVESTIMENTO IMOBILIÁRIO",
    "data_referencia": "2026-10-01",
    "vp_cota": 9.82073100384365,
    "patrimonio": 813414763.24,
@@ -7777,7 +8852,7 @@
   },
   "VISC11": {
    "cnpj": "17.554.274/0001-25",
-   "nome": "VINCI SHOPPING CENTERS FUNDO DE INVESTIMENTO IMOBILIRIO-FII",
+   "nome": "VINCI SHOPPING CENTERS FUNDO DE INVESTIMENTO IMOBILIÁRIO-FII",
    "data_referencia": "2026-10-01",
    "vp_cota": 116.844441352389,
    "patrimonio": 3368466335.75,
@@ -7795,7 +8870,7 @@
   },
   "VIUR11": {
    "cnpj": "36.445.587/0001-90",
-   "nome": "VINCI IM?EIS URBANOS FII - RESP LTDA",
+   "nome": "VINCI IMÓVEIS URBANOS FII - RESP LTDA",
    "data_referencia": "2026-10-01",
    "vp_cota": 3.635345,
    "patrimonio": 97958805.99,
@@ -7806,7 +8881,7 @@
   },
   "VJFD11": {
    "cnpj": "15.489.509/0001-17",
-   "nome": "JFDCAM FUNDO DE INVESTIMENTO IMOBILIRIO - FII",
+   "nome": "JFDCAM FUNDO DE INVESTIMENTO IMOBILIÁRIO - FII",
    "data_referencia": "2026-10-01",
    "vp_cota": 171.091441014664,
    "patrimonio": 834263991.83,
@@ -7818,6 +8893,17 @@
    ],
    "rendimento_mediana_3m": 0.8802654640204464,
    "fatia_cri_cra_lci": 0.0
+  },
+  "VLQI11": {
+   "cnpj": "58.698.057/0001-96",
+   "nome": "VINCI INSTRUMENTOS FINANCEIROS 3 FII",
+   "data_referencia": "2025-09-01",
+   "vp_cota": 0.132785848916341,
+   "patrimonio": 619817.52,
+   "cotas": 4667798.0,
+   "rendimentos": [],
+   "rendimento_mediana_3m": null,
+   "fatia_cri_cra_lci": 1.0
   },
   "VNSS11": {
    "cnpj": "63.952.812/0001-57",
@@ -7832,7 +8918,7 @@
   },
   "VOTS11": {
    "cnpj": "17.870.926/0001-30",
-   "nome": "TIVIO SECURITIES FUNDO DE INVESTIMENTO IMOBILIRIO",
+   "nome": "TIVIO SECURITIES FUNDO DE INVESTIMENTO IMOBILIÁRIO",
    "data_referencia": "2026-11-01",
    "vp_cota": 87.8556113263109,
    "patrimonio": 72736802.74,
@@ -7889,7 +8975,7 @@
   },
   "VREF11": {
    "cnpj": "16.924.913/0001-34",
-   "nome": "VISTA REAL ESTATE FUNDO DE INVESTIMENTO IMOBILIRIO",
+   "nome": "VISTA REAL ESTATE FUNDO DE INVESTIMENTO IMOBILIÁRIO",
    "data_referencia": "2026-10-01",
    "vp_cota": 0.0367394127229489,
    "patrimonio": 3089784.61,
@@ -7918,7 +9004,7 @@
   },
   "VRTM11": {
    "cnpj": "51.870.412/0001-13",
-   "nome": "FATOR VERITA MULTIESTRAT?IA FII",
+   "nome": "FATOR VERITA MULTIESTRATÉGIA FII",
    "data_referencia": "2026-10-01",
    "vp_cota": 9.14261273040559,
    "patrimonio": 429439902.5,
@@ -7936,7 +9022,7 @@
   },
   "VSHO11": {
    "cnpj": "23.740.595/0001-17",
-   "nome": "FUNDO DE INVESTIMENTO IMOBILIRIO VOTORANTIM SHOPPING",
+   "nome": "FUNDO DE INVESTIMENTO IMOBILIÁRIO VOTORANTIM SHOPPING",
    "data_referencia": "2026-11-01",
    "vp_cota": 120.390378216124,
    "patrimonio": 252675325.8,
@@ -7952,7 +9038,7 @@
   },
   "VSLH11": {
    "cnpj": "36.244.015/0001-42",
-   "nome": "VERSALHES RECEB?EIS IMOBILIRIOS FII",
+   "nome": "VERSALHES RECEBÍVEIS IMOBILIÁRIOS FII",
    "data_referencia": "2026-10-01",
    "vp_cota": 11.20043878,
    "patrimonio": 334490923.0,
@@ -7977,6 +9063,21 @@
    "cotas": 226505.5396,
    "rendimentos": [],
    "rendimento_mediana_3m": null,
+   "fatia_cri_cra_lci": 0.0
+  },
+  "VTLT11": {
+   "cnpj": "27.368.600/0001-63",
+   "nome": "FUNDO DE INVESTIMENTO IMOBILIÁRIO VOTORANTIM LOGÍSTICA",
+   "data_referencia": "2025-11-01",
+   "vp_cota": 90.5519026855792,
+   "patrimonio": 191517274.18,
+   "cotas": 2115000.0,
+   "rendimentos": [
+    0.990243,
+    0.9224,
+    1.003858
+   ],
+   "rendimento_mediana_3m": 0.9902429171192835,
    "fatia_cri_cra_lci": 0.0
   },
   "VTOT11": {
@@ -8019,7 +9120,7 @@
   },
   "VTVI11": {
    "cnpj": "21.500.514/0001-86",
-   "nome": "PARKING PARTNERS FUNDO DE INVESTIMENTO IMOBILIRIO - FII",
+   "nome": "PARKING PARTNERS FUNDO DE INVESTIMENTO IMOBILIÁRIO - FII",
    "data_referencia": "2026-11-01",
    "vp_cota": 22.1766737320493,
    "patrimonio": 39496301.09,
@@ -8031,6 +9132,17 @@
    ],
    "rendimento_mediana_3m": 0.11053147357062154,
    "fatia_cri_cra_lci": 0.0
+  },
+  "VTXI11": {
+   "cnpj": "23.740.552/0001-31",
+   "nome": "FUNDO DE INVESTIMENTO IMOBILIÁRIO VOTORANTIM PATRIMONIAL XII",
+   "data_referencia": "2025-09-01",
+   "vp_cota": 2.63999024154589,
+   "patrimonio": 273238.99,
+   "cotas": 103500.0,
+   "rendimentos": [],
+   "rendimento_mediana_3m": null,
+   "fatia_cri_cra_lci": null
   },
   "VVCO11": {
    "cnpj": "15.006.267/0001-63",
@@ -8045,7 +9157,7 @@
   },
   "VVCR11": {
    "cnpj": "23.120.027/0001-13",
-   "nome": "V2 RECEB?EIS FII RL",
+   "nome": "V2 RECEBÍVEIS FII RL",
    "data_referencia": "2026-11-01",
    "vp_cota": 10.318423,
    "patrimonio": 188610026.81,
@@ -8086,7 +9198,7 @@
   },
   "VXXV11": {
    "cnpj": "30.982.974/0001-89",
-   "nome": "GENESIS MULTIESTRAT?IA  FII",
+   "nome": "GENESIS MULTIESTRATÉGIA  FII",
    "data_referencia": "2026-10-01",
    "vp_cota": 516.504760894735,
    "patrimonio": 265429214.1,
@@ -8131,6 +9243,23 @@
    "rendimento_mediana_3m": 0.37015541090057746,
    "fatia_cri_cra_lci": 0.0
   },
+  "WSEC11": {
+   "cnpj": "43.440.579/0001-16",
+   "nome": "WARREN SECURITIES FII",
+   "data_referencia": "2025-11-01",
+   "vp_cota": 1.45560351,
+   "patrimonio": 3575704.58,
+   "cotas": 2456510.0,
+   "rendimentos": [
+    0.097681,
+    0.167655,
+    0.098051,
+    0.084483,
+    0.005173
+   ],
+   "rendimento_mediana_3m": 0.0844832385234944,
+   "fatia_cri_cra_lci": null
+  },
   "WTSP11": {
    "cnpj": "28.693.595/0001-27",
    "nome": "FII OURINVEST RE I - RESPONSABILIDADE LIMITADA",
@@ -8144,7 +9273,7 @@
   },
   "XBXO11": {
    "cnpj": "36.814.809/0001-02",
-   "nome": "R CAP 1810 - FUNDO DE INVESTIMENTO IMOBILIRIO",
+   "nome": "R CAP 1810 - FUNDO DE INVESTIMENTO IMOBILIÁRIO",
    "data_referencia": "2026-10-01",
    "vp_cota": 8.77582508052324,
    "patrimonio": 26701325.39,
@@ -8152,6 +9281,42 @@
    "rendimentos": [],
    "rendimento_mediana_3m": null,
    "fatia_cri_cra_lci": 0.0021345860766190084
+  },
+  "XPAG11": {
+   "cnpj": "43.741.189/0001-86",
+   "nome": "XP CRÉDITO AGRO - FI NAS CADEIAS PRODUTIVAS AGROINDUSTRIAIS",
+   "data_referencia": "2025-08-01",
+   "vp_cota": 9.71933697703328,
+   "patrimonio": 1448535197.55,
+   "cotas": 149036421.0,
+   "rendimentos": [
+    0.100026,
+    0.110159,
+    0.110018,
+    0.110199,
+    0.099958,
+    0.110373
+   ],
+   "rendimento_mediana_3m": 0.11019936660653995,
+   "fatia_cri_cra_lci": 0.8443962136006159
+  },
+  "XPCA11": {
+   "cnpj": "41.269.527/0001-01",
+   "nome": "XP CRÉDITO AGRÍCOLA-FUNDO DE INVESTIMENTO NAS CADEIAS PROD",
+   "data_referencia": "2025-08-01",
+   "vp_cota": 9.6435630279026,
+   "patrimonio": 439004652.63,
+   "cotas": 45523076.0,
+   "rendimentos": [
+    0.099993,
+    0.111132,
+    0.110021,
+    0.109949,
+    0.109986,
+    0.110496
+   ],
+   "rendimento_mediana_3m": 0.10998620765477077,
+   "fatia_cri_cra_lci": 0.8166048971186306
   },
   "XPCE11": {
    "cnpj": "24.853.060/0001-15",
@@ -8166,7 +9331,7 @@
   },
   "XPCI11": {
    "cnpj": "28.516.301/0001-91",
-   "nome": "XP CREDITO IMOBILIRIO FII",
+   "nome": "XP CREDITO IMOBILIÁRIO FII",
    "data_referencia": "2026-10-01",
    "vp_cota": 87.7117353958773,
    "patrimonio": 763228226.55,
@@ -8184,7 +9349,7 @@
   },
   "XPCM11": {
    "cnpj": "16.802.320/0001-03",
-   "nome": "XP CORPORATE MACA?FUNDO DE INVESTIMENTO IMOBILIRIO",
+   "nome": "XP CORPORATE MACAÉ FUNDO DE INVESTIMENTO IMOBILIÁRIO",
    "data_referencia": "2026-11-01",
    "vp_cota": 15.9596090024224,
    "patrimonio": 58712097.9,
@@ -8195,7 +9360,7 @@
   },
   "XPGC11": {
    "cnpj": "51.385.048/0001-04",
-   "nome": "FII XP GRUPO CARNA?A",
+   "nome": "FII XP GRUPO CARNAÚBA",
    "data_referencia": "2026-10-01",
    "vp_cota": 1090.32910185443,
    "patrimonio": 230655850.51,
@@ -8206,7 +9371,7 @@
   },
   "XPHB11": {
    "cnpj": "50.385.179/0001-10",
-   "nome": "XP HABITAT FUNDO DE INVESTIMENTO IMOBILIRIO",
+   "nome": "XP HABITAT FUNDO DE INVESTIMENTO IMOBILIÁRIO",
    "data_referencia": "2026-10-01",
    "vp_cota": 9.644235106,
    "patrimonio": 289327053.18,
@@ -8224,7 +9389,7 @@
   },
   "XPHF11": {
    "cnpj": "52.357.468/0001-31",
-   "nome": "XP HEDGE FUND FUNDO DE INVESTIMENTO IMOBILIRIO - FII",
+   "nome": "XP HEDGE FUND FUNDO DE INVESTIMENTO IMOBILIÁRIO - FII",
    "data_referencia": "2026-10-01",
    "vp_cota": 9.48763260745066,
    "patrimonio": 344751252.17,
@@ -8294,7 +9459,7 @@
   },
   "XPSF11": {
    "cnpj": "30.983.020/0001-90",
-   "nome": "XP SELECTION FUNDO DE INVESTIMENTO IMOBILIRIO - FII",
+   "nome": "XP SELECTION FUNDO DE INVESTIMENTO IMOBILIÁRIO - FII",
    "data_referencia": "2026-10-01",
    "vp_cota": 7.22982253856276,
    "patrimonio": 313066787.74,
@@ -8312,7 +9477,7 @@
   },
   "YAGO11": {
    "cnpj": "18.265.829/0001-81",
-   "nome": "YAGO FUNDO DE INVESTIMENTO IMOBILIRIO",
+   "nome": "YAGO FUNDO DE INVESTIMENTO IMOBILIÁRIO",
    "data_referencia": "2026-11-01",
    "vp_cota": -38668.1215800116,
    "patrimonio": -39856849.24,
@@ -8323,7 +9488,7 @@
   },
   "YEES11": {
    "cnpj": "51.385.174/0001-50",
-   "nome": "HEDGE YEES HABITA?ES ECON?ICAS FII",
+   "nome": "HEDGE YEES HABITAÇÕES ECONÔMICAS FII",
    "data_referencia": "2026-10-01",
    "vp_cota": 109.470846933333,
    "patrimonio": 32841254.08,
@@ -8352,7 +9517,7 @@
   },
   "ZAGH11": {
    "cnpj": "45.188.066/0001-95",
-   "nome": "ZAGROS MULTIESTRAT?IA FII RESPONSABILIDADE LIMITADA",
+   "nome": "ZAGROS MULTIESTRATÉGIA FII RESPONSABILIDADE LIMITADA",
    "data_referencia": "2026-10-01",
    "vp_cota": 8.49811286944455,
    "patrimonio": 199351485.08,
@@ -8406,7 +9571,7 @@
   },
   "ZIFI11": {
    "cnpj": "35.820.768/0001-96",
-   "nome": "ZION CAPITAL FUNDO DE INVESTIMENTO IMOBILIRIO - FII RL",
+   "nome": "ZION CAPITAL FUNDO DE INVESTIMENTO IMOBILIÁRIO - FII RL",
    "data_referencia": "2026-10-01",
    "vp_cota": 1530.03017795093,
    "patrimonio": 72653483.0,
