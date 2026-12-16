@@ -107,7 +107,6 @@ a{color:var(--accent)}
     <button role="tab" data-tab="valuation" aria-selected="false">Valuation de um fundo</button>
     <button role="tab" data-tab="metodo" aria-selected="false">Metodologia</button>
     <button role="tab" data-tab="carteira" aria-selected="false" id="tbCart" hidden>Minha carteira</button>
-    <button role="tab" data-tab="dy" aria-selected="false" id="tbDy" hidden>DY 12 meses</button>
   </nav>
 
   <section class="panel" id="tab-fundos">
@@ -170,9 +169,7 @@ a{color:var(--accent)}
     </div>
     <div class="tablebox" style="max-height:none"><table id="tCart"></table></div>
     <span class="hint">Preço do último fechamento; renda mensal estimada com o rendimento usado no valuation (ou o último pago, para fundos fora do painel). Sugestões de compra e venda em cotas inteiras, para levar cada fundo ao peso alvo. Cor do ticker: impacto da nova tributação de CRI, CRA e LCI.</span>
-  </section>
-
-  <section class="panel" id="tab-dy" hidden>
+  <div id="ctDy" style="display:flex;flex-direction:column;gap:14px;border-top:1px solid var(--line);padding-top:16px;margin-top:4px">
     <style>
       .dy-bars{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:6px;align-items:end;height:150px}
       .dy-bars div{display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%;gap:4px}
@@ -180,12 +177,14 @@ a{color:var(--accent)}
       .dy-bars span{font-size:11px;color:var(--muted);font-family:var(--f-data)}
       #tDy td.tot,#tDy tr.tot td{font-weight:600;background:var(--sunk)}
     </style>
-    <div><h2>DY pro rata em 12 meses</h2><p class="hint">Rendimentos dos últimos 12 meses das cotas que você tem hoje, mês a mês, e o DY que eles representam sobre o preço atual e sobre o seu preço médio. Só você vê esta aba.</p></div>
+    <div><h3>DY pro rata em 12 meses</h3><p class="hint">Rendimentos dos últimos 12 meses das cotas que você tem hoje, mês a mês, e o DY que eles representam sobre o preço atual e sobre o seu preço médio.</p></div>
     <div class="kpis" id="dyKpis"></div>
     <div><div class="label" style="margin-bottom:6px">Renda da carteira por mês</div><div class="dy-bars" id="dyBars"></div></div>
     <div class="tablebox" style="max-height:none"><table id="tDy"></table></div>
     <span class="hint">Histórico da Status Invest, um pagamento por mês, do mais antigo (esquerda) ao mais recente; meses ordenados até o mês atual. Fundo com menos de 12 pagamentos tem o total levado a 12 meses na proporção dos meses pagos (pro rata). Fundos fora do painel (liquidez abaixo de R$ 1 mi/dia) não têm histórico aqui.</span>
+  </div>
   </section>
+
 
   <section class="panel prose" id="tab-metodo" hidden>
     <h2>Como o preço justo é calculado</h2>
@@ -282,7 +281,7 @@ $("tk").addEventListener("change",e=>{const t=e.target.value.toUpperCase().trim(
 
 // ---------- Abas e metodologia ----------
 $("fConsulta").addEventListener("submit",e=>{e.preventDefault();const t=$("cTk").value.trim().toUpperCase();if(!t){$("cRes").textContent="";return}const c=COT[t];if(!c){$("cRes").textContent=t+": código não encontrado ou sem cotação no último pregão.";return}const fora=!F[t]?" · fora do painel (liquidez abaixo de R$ 1 mi/dia)":"";$("cRes").textContent=t+": "+fR(c.preco)+" (fechamento de "+c.data.split("-").reverse().join("/")+")"+fora});
-function show(n){["fundos","valuation","metodo","carteira","dy"].forEach(k=>$("tab-"+k).hidden=k!==n);document.querySelectorAll(".tabs button").forEach(b=>b.setAttribute("aria-selected",String(b.dataset.tab===n)))}
+function show(n){["fundos","valuation","metodo","carteira"].forEach(k=>$("tab-"+k).hidden=k!==n);document.querySelectorAll(".tabs button").forEach(b=>b.setAttribute("aria-selected",String(b.dataset.tab===n)))}
 document.querySelector(".tabs").addEventListener("click",e=>{const b=e.target.closest("[data-tab]");if(!b)return;if(b.dataset.tab==="valuation"&&!cur)open(rows.find(r=>r.rank_oportunidade===1)?.tk||TK[0]);show(b.dataset.tab)});
 const nEx=TK.filter(t=>F[t].excluido).length,nSu=TK.filter(t=>!F[t].excluido&&F[t].suspeito).length,nDv=TK.filter(t=>F[t].conferencia==="divergente").length;
 $("qual").textContent="Do retrato de "+TK.length+" fundos negociados na B3, "+nEx+" foram excluídos (encerrados, sem dados ou sem rendimento em 2026), "+nSu+" saíram por dados suspeitos (sem rendimento, sem preço, rendimento mensal acima de 4% do preço ou liquidez impossível) e "+nDv+" foram calculados mas ficaram fora do ranking por divergência com a Status Invest.";
@@ -295,9 +294,9 @@ render();
   if(!user||!db||!user.isOwner())return;
   const uid=await user.id();
   const ref=db.collection("data/users/"+uid).doc("carteira");
-  $("tbCart").hidden=false;$("tbDy").hidden=false;
+  $("tbCart").hidden=false;
   if(location.hash==="#carteira")show("carteira");
-  if(location.hash==="#dy")show("dy");
+  if(location.hash==="#dy")show("carteira");
   let C={itens:[]},pend=null,saving=false,timer=null;
   const preco=t=>ok(COT[t]?.preco)?COT[t].preco:(ok(F[t]?.preco)?F[t].preco:NaN);
   const renda=t=>F[t]?(ok(F[t].rendimento_usado)?F[t].rendimento_usado:F[t].rendimento_ultimo):NaN;
