@@ -1,0 +1,170 @@
+{
+  "lei": "Lei nº 15.588/2026 (DOU 16/12/2026): 5% de IR definitivo na carteira de FIIs e Fiagros sobre rendimentos de LCI, LCA, CRI, CRA e LIG emitidos a partir de 2027; títulos emitidos e integralizados até 31/12/2026 seguem isentos; debêntures incentivadas ficaram de fora; rendimentos distribuídos ao cotista pessoa física seguem isentos.",
+  "atualizado_em": "2026-12-16",
+  "fundos": {
+    "KNCR11": {
+      "impacto": "alto",
+      "nota": "Carteira majoritariamente em CRI, CRA ou LCA."
+    },
+    "MXRF11": {
+      "impacto": "alto",
+      "nota": "Carteira majoritariamente em CRI, CRA ou LCA."
+    },
+    "KNIP11": {
+      "impacto": "alto",
+      "nota": "Carteira majoritariamente em CRI, CRA ou LCA."
+    },
+    "CPTS11": {
+      "impacto": "alto",
+      "nota": "Carteira majoritariamente em CRI, CRA ou LCA."
+    },
+    "MCCI11": {
+      "impacto": "alto",
+      "nota": "Carteira majoritariamente em CRI, CRA ou LCA."
+    },
+    "KNSC11": {
+      "impacto": "alto",
+      "nota": "Carteira majoritariamente em CRI, CRA ou LCA."
+    },
+    "KNUQ11": {
+      "impacto": "alto",
+      "nota": "Carteira majoritariamente em CRI, CRA ou LCA."
+    },
+    "VGIR11": {
+      "impacto": "alto",
+      "nota": "Carteira majoritariamente em CRI, CRA ou LCA."
+    },
+    "KNHY11": {
+      "impacto": "alto",
+      "nota": "Carteira majoritariamente em CRI, CRA ou LCA."
+    },
+    "RBRY11": {
+      "impacto": "alto",
+      "nota": "Carteira majoritariamente em CRI, CRA ou LCA."
+    },
+    "BTHF11": {
+      "impacto": "alto",
+      "nota": "Carteira majoritariamente em CRI, CRA ou LCA."
+    },
+    "RECR11": {
+      "impacto": "alto",
+      "nota": "Carteira majoritariamente em CRI, CRA ou LCA."
+    },
+    "MCRE11": {
+      "impacto": "alto",
+      "nota": "Carteira majoritariamente em CRI, CRA ou LCA."
+    },
+    "PCIP11": {
+      "impacto": "alto",
+      "nota": "Carteira majoritariamente em CRI, CRA ou LCA."
+    },
+    "VGHF11": {
+      "impacto": "alto",
+      "nota": "Carteira majoritariamente em CRI, CRA ou LCA."
+    },
+    "BTCI11": {
+      "impacto": "alto",
+      "nota": "Carteira majoritariamente em CRI, CRA ou LCA."
+    },
+    "HGCR11": {
+      "impacto": "alto",
+      "nota": "Carteira majoritariamente em CRI, CRA ou LCA."
+    },
+    "VGIP11": {
+      "impacto": "alto",
+      "nota": "Carteira majoritariamente em CRI, CRA ou LCA."
+    },
+    "BINC11": {
+      "impacto": "alto",
+      "nota": "Carteira majoritariamente em CRI, CRA ou LCA."
+    },
+    "VRTA11": {
+      "impacto": "alto",
+      "nota": "Carteira majoritariamente em CRI, CRA ou LCA."
+    },
+    "XPCI11": {
+      "impacto": "alto",
+      "nota": "Carteira majoritariamente em CRI, CRA ou LCA."
+    },
+    "HABT11": {
+      "impacto": "alto",
+      "nota": "Carteira majoritariamente em CRI, CRA ou LCA."
+    },
+    "AFHI11": {
+      "impacto": "alto",
+      "nota": "Carteira majoritariamente em CRI, CRA ou LCA."
+    },
+    "OUJP11": {
+      "impacto": "alto",
+      "nota": "Carteira majoritariamente em CRI, CRA ou LCA."
+    },
+    "PSEC11": {
+      "impacto": "alto",
+      "nota": "Carteira majoritariamente em CRI, CRA ou LCA."
+    },
+    "KNCA11": {
+      "impacto": "alto",
+      "nota": "Carteira majoritariamente em CRI, CRA ou LCA."
+    },
+    "SNAG11": {
+      "impacto": "alto",
+      "nota": "Carteira majoritariamente em CRI, CRA ou LCA."
+    },
+    "RURA11": {
+      "impacto": "alto",
+      "nota": "Carteira majoritariamente em CRI, CRA ou LCA."
+    },
+    "VGIA11": {
+      "impacto": "alto",
+      "nota": "Carteira majoritariamente em CRI, CRA ou LCA."
+    },
+    "RZAG11": {
+      "impacto": "alto",
+      "nota": "Carteira majoritariamente em CRI, CRA ou LCA."
+    },
+    "RZLC11": {
+      "impacto": "parcial",
+      "nota": "Parte relevante em ativos reais com recompra (sale-leaseback), não em CRI."
+    },
+    "RZAK11": {
+      "impacto": "parcial",
+      "nota": "Parte relevante em ativos reais com recompra (sale-leaseback), não em CRI."
+    },
+    "KNHF11": {
+      "impacto": "parcial",
+      "nota": "Carteira mista de CRIs e shopping."
+    },
+    "TGAR11": {
+      "impacto": "parcial",
+      "nota": "CRIs e participação em incorporações."
+    },
+    "GARE11": {
+      "impacto": "parcial",
+      "nota": "Imóveis atípicos com parcela em CRI."
+    },
+    "JASC11": {
+      "impacto": "parcial",
+      "nota": "Carteira mista; fatia em CRI a confirmar."
+    },
+    "JSAF11": {
+      "impacto": "parcial",
+      "nota": "FOF: efeito indireto pelos FIIs de papel da carteira."
+    },
+    "HFOF11": {
+      "impacto": "parcial",
+      "nota": "FOF: efeito indireto pelos FIIs de papel da carteira."
+    },
+    "KISU11": {
+      "impacto": "parcial",
+      "nota": "FOF: efeito indireto pelos FIIs de papel da carteira."
+    },
+    "KFOF11": {
+      "impacto": "parcial",
+      "nota": "FOF: efeito indireto e ~3,5% em CRIs diretos."
+    },
+    "RZTR11": {
+      "impacto": "parcial",
+      "nota": "Fiagro de terras: exposição pequena a CRA."
+    }
+  }
+}

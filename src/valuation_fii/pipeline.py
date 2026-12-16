@@ -60,7 +60,9 @@ def avaliar(fundos: pd.DataFrame | None = None, cfg: dict | None = None, taxa_se
                  rendimento_media_12m=hc.media, rendimento_desvio=hc.desvio, rendimento_fonte=hc.fonte, dy_12m=f.dy_12m,
                  pvp=f.pvp, liquidez_diaria=f.liquidez_diaria, premio_setor=pr_setor, ajuste_risco=rk.total, premio=premio,
                  taxa_desconto=taxa, periodo=periodo, cap=cap, saude=(cfg["saude"].get(tk) or {}).get("n"),
-                 excluido=f.motivo_exclusao or "", suspeito="; ".join(susp))
+                 excluido=f.motivo_exclusao or "", suspeito="; ".join(susp),
+                 impacto_ir=(cfg.get("impacto_ir", {}).get(tk) or {}).get("impacto", ""),
+                 impacto_ir_nota=(cfg.get("impacto_ir", {}).get(tk) or {}).get("nota", ""))
         if not r["excluido"] and not susp and hc.rendimento > 0 and cap > 0.006:
             c = fcd.cenarios(hc.rendimento, taxa, periodo, cap)
             r.update(vj_base=c["base"], vj_otimista=c["otimista"], vj_pessimista=c["pessimista"])

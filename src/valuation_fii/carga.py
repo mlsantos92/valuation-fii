@@ -106,5 +106,6 @@ def carregar_config() -> dict:
         "ajustes": ler_json("ajustes_rendimento.json").get("fundos", {}),
         "premissas": ler_json("premissas_fundos.json"),
         "shopping": ler_json("shopping_premium.json").get("fundos", {}),
+        "impacto_ir": ler_json("impacto_tributario.json").get("fundos", {}),
         "meta": ler_json("metadados.json"),
     }

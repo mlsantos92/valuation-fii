@@ -55,6 +55,8 @@ td.txt{font-family:var(--f-body)}
 tbody tr{cursor:pointer}tbody tr:hover td{background:var(--accent-soft)}
 .pill{display:inline-block;padding:2px 8px;border-radius:999px;font-size:12px;font-weight:600}
 .pill.abaixo{background:var(--good-soft);color:var(--good)}.pill.dentro{background:var(--info-soft);color:var(--info)}.pill.acima{background:var(--bad-soft);color:var(--bad)}
+.tk-alto{color:#c2410c;font-weight:700}.tk-parcial{color:#a16207;font-weight:700}
+@media (prefers-color-scheme:dark){.tk-alto{color:#fb923c}.tk-parcial{color:#facc15}}
 .tag{font-size:10px;font-weight:700;color:var(--warn);background:var(--warn-soft);padding:1px 6px;border-radius:4px;margin-left:4px}
 .rank{font-weight:700;color:var(--good);margin-right:4px}
 .rbar{position:relative;width:150px;height:14px}
@@ -115,7 +117,7 @@ a{color:var(--accent)}
       <span class="hint" id="count"></span>
     </div>
     <div class="tablebox"><table id="tab"></table></div>
-    <span class="hint">Faixa: preço justo mínimo a máximo da matriz taxa × CAP de saída; traço no centro da matriz e ponto no preço. <span class="tag">≠SI</span> dados divergentes da Status Invest (fora do ranking). Clique num fundo para ver o valuation.</span>
+    <span class="hint">Faixa: preço justo mínimo a máximo da matriz taxa × CAP de saída; traço no centro da matriz e ponto no preço. <span class="tag">≠SI</span> dados divergentes da Status Invest (fora do ranking). Ticker <span class="tk-alto">laranja</span>: muito afetado pela nova tributação de 5% sobre CRI, CRA, LCI e LCA emitidos a partir de 2027 (Lei 15.588/2026); <span class="tk-parcial">amarelo</span>: impacto parcial. Clique num fundo para ver o valuation.</span>
   </section>
 
   <section id="tab-valuation" hidden>
@@ -197,7 +199,7 @@ function render(){
   $("count").textContent=list.length+" fundos";
   const cols=[["tk","Ticker"],["tipo","Tipo"],["setor","Setor"],["preco","Preço"],["rendimento_usado","Rend./mês"],["dy_12m","DY 12m"],["pvp","P/VP"],["liquidez_diaria","Liquidez/dia"],["premio","Prêmio"],["faixa_min","Justo mín."],["faixa_max","Justo máx."],["faixa","Faixa"],["desconto","Desconto"],["posicao","Posição"]];
   let h='<thead><tr>'+cols.map(([k,l])=>'<th'+(["tk","tipo","setor"].includes(k)?' class="txt"':'')+' data-k="'+k+'">'+l+(S.sort.k===k&&!S.rank?(S.sort.dir>0?" ↑":" ↓"):"")+'</th>').join("")+'</tr></thead><tbody>';
-  h+=list.map(r=>'<tr data-tk="'+r.tk+'"><td>'+(r.rank_oportunidade&&S.rank?'<span class="rank">'+r.rank_oportunidade+'º</span>':'')+r.tk+(r.conferencia==="divergente"?'<span class="tag" title="'+esc(r.conferencia_motivos)+'">≠SI</span>':'')+'</td><td class="txt">'+r.tipo+'</td><td class="txt" title="'+esc(r.segmento_fonte)+'">'+esc(r.setor)+'</td><td>'+fR(r.preco)+'</td><td>'+fR(r.rendimento_usado)+'</td><td>'+fP(r.dy_12m)+'</td><td>'+fN(r.pvp)+'</td><td>'+fBig(r.liquidez_diaria)+'</td><td>'+fP(r.premio,0)+'</td><td>'+fR(r.faixa_min)+'</td><td>'+fR(r.faixa_max)+'</td><td>'+rbar(r)+'</td><td>'+(r.desconto>0?"+":"")+fP(r.desconto)+'</td><td><span class="pill '+r.posicao+'">'+r.posicao+'</span></td></tr>').join("")||'<tr><td class="txt" colspan="14">Nenhum fundo com esses filtros.</td></tr>';
+  h+=list.map(r=>'<tr data-tk="'+r.tk+'"><td>'+(r.rank_oportunidade&&S.rank?'<span class="rank">'+r.rank_oportunidade+'º</span>':'')+(r.impacto_ir?'<span class="tk-'+r.impacto_ir+'" title="Nova tributação de 5% (Lei 15.588/2026): impacto '+r.impacto_ir+'. '+esc(r.impacto_ir_nota)+'">'+r.tk+'</span>':r.tk)+(r.conferencia==="divergente"?'<span class="tag" title="'+esc(r.conferencia_motivos)+'">≠SI</span>':'')+'</td><td class="txt">'+r.tipo+'</td><td class="txt" title="'+esc(r.segmento_fonte)+'">'+esc(r.setor)+'</td><td>'+fR(r.preco)+'</td><td>'+fR(r.rendimento_usado)+'</td><td>'+fP(r.dy_12m)+'</td><td>'+fN(r.pvp)+'</td><td>'+fBig(r.liquidez_diaria)+'</td><td>'+fP(r.premio,0)+'</td><td>'+fR(r.faixa_min)+'</td><td>'+fR(r.faixa_max)+'</td><td>'+rbar(r)+'</td><td>'+(r.desconto>0?"+":"")+fP(r.desconto)+'</td><td><span class="pill '+r.posicao+'">'+r.posicao+'</span></td></tr>').join("")||'<tr><td class="txt" colspan="14">Nenhum fundo com esses filtros.</td></tr>';
   $("tab").innerHTML=h+'</tbody>';
 }
 $("sum").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;if(b.hasAttribute("data-rank")){S.rank=!S.rank}else{const v=b.dataset.st;S.rank=false;S.st.has(v)?S.st.delete(v):S.st.add(v)}render()});
