@@ -181,7 +181,8 @@ a{color:var(--accent)}
     <div class="kpis" id="dyKpis"></div>
     <div><div class="label" style="margin-bottom:6px">Renda da carteira por mês</div><div class="dy-bars" id="dyBars"></div></div>
     <div class="tablebox" style="max-height:none"><table id="tDy"></table></div>
-    <span class="hint">Histórico da Status Invest, um pagamento por mês, do mais antigo (esquerda) ao mais recente; meses ordenados até o mês atual. Fundo com menos de 12 pagamentos tem o total levado a 12 meses na proporção dos meses pagos (pro rata). Fundos fora do painel (liquidez abaixo de R$ 1 mi/dia) não têm histórico aqui.</span>
+    <details id="ctMovBox"><summary class="label" style="cursor:pointer">Compras e vendas registradas</summary><div class="tablebox" style="max-height:320px;margin-top:8px"><table id="tMov"></table></div></details>
+    <span class="hint">Histórico da Status Invest, um pagamento por mês, do mais antigo (esquerda) ao mais recente; meses ordenados até o mês atual. Fundo com menos de 12 pagamentos tem o total levado a 12 meses na proporção dos meses pagos (pro rata). Cada mudança de cotas feita a partir de 16/12/2026 é registrada como compra ou venda na data do dia, ao preço de fechamento: cotas compradas só entram nos rendimentos pagos a partir do mês seguinte, e o preço médio é recalculado quando você não informa outro. A projeção usa as cotas atuais e o rendimento usado no valuation. Fundos fora do painel (liquidez abaixo de R$ 1 mi/dia) não têm histórico aqui.</span>
   </div>
   </section>
 
@@ -297,15 +298,15 @@ render();
   $("tbCart").hidden=false;
   if(location.hash==="#carteira")show("carteira");
   if(location.hash==="#dy")show("carteira");
-  let C={itens:[]},pend=null,saving=false,timer=null;
+  let C={itens:[],movs:[]},pend=null,saving=false,timer=null;
   const preco=t=>ok(COT[t]?.preco)?COT[t].preco:(ok(F[t]?.preco)?F[t].preco:NaN);
   const renda=t=>F[t]?(ok(F[t].rendimento_usado)?F[t].rendimento_usado:F[t].rendimento_ultimo):NaN;
-  const salvar=()=>{pend={itens:C.itens,atualizado:new Date().toISOString()};clearTimeout(timer);timer=setTimeout(flush,600)};
+  const salvar=()=>{pend={itens:C.itens,movs:C.movs,atualizado:new Date().toISOString()};clearTimeout(timer);timer=setTimeout(flush,600)};
   async function flush(){if(saving||!pend)return;saving=true;const d=pend;pend=null;$("ctSave").textContent="Salvando…";
     try{await ref.set(d);$("ctSave").textContent="Salvo."}catch(e){$("ctSave").textContent="Não foi possível salvar: "+(e&&e.message||e)}
     saving=false;if(pend)flush()}
   const to=setTimeout(()=>{$("ctSave").textContent="Sem resposta do armazenamento; tente recarregar a página."},10000);
-  ref.onSnapshot(s=>{clearTimeout(to);if(pend||saving||s.metadata?.hasPendingWrites)return;const d=s.exists?s.data():null;C={itens:Array.isArray(d?.itens)?JSON.parse(JSON.stringify(d.itens)):[]};draw()},e=>{clearTimeout(to);$("ctSave").textContent="Erro ao ler a carteira: "+(e&&e.message||e)});
+  ref.onSnapshot(s=>{clearTimeout(to);if(pend||saving||s.metadata?.hasPendingWrites)return;const d=s.exists?s.data():null;C={itens:Array.isArray(d?.itens)?JSON.parse(JSON.stringify(d.itens)):[],movs:Array.isArray(d?.movs)?JSON.parse(JSON.stringify(d.movs)):[]};draw()},e=>{clearTimeout(to);$("ctSave").textContent="Erro ao ler a carteira: "+(e&&e.message||e)});
   const fillList=()=>{$("ctTks").innerHTML=[...new Set([...Object.keys(COT),...TK])].sort().map(t=>'<option value="'+esc(t)+'">').join("")};
   fillList();setTimeout(()=>{fillList();draw()},2500);
   function plano(){
@@ -320,17 +321,31 @@ render();
       it.forEach(x=>{x.acao=x.dif>0&&ok(x.p)&&x.p>0?Math.floor(x.dif*k/x.p):0})}
     const gasto=it.reduce((a,x)=>a+(x.acao>0?x.acao*x.p:0),0),venda=it.reduce((a,x)=>a+(x.acao<0?-x.acao*x.p:0),0);
     return{it,tot,ap,somaAlvo,semAlvo,nAlvo:comAlvo.length,gasto,venda,vende}}
+  // movimentações: toda mudança de cotas a partir de hoje vira compra (ou venda) com a data do dia
+  const hojeISO=()=>{const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")};
+  function movimentar(x,antes){const delta=(x.cotas||0)-(antes||0);if(!delta)return;const p=preco(x.tk);
+    C.movs.push({data:hojeISO(),tk:x.tk,cotas:delta,preco:ok(p)?p:null});
+    if(delta>0&&ok(p)){const pmAnt=x._pmAntes!=null&&ok(+x._pmAntes)&&+x._pmAntes>0?+x._pmAntes:null;
+      if(!x._pmInformado)x.pm=pmAnt&&antes>0?+((antes*pmAnt+delta*p)/x.cotas).toFixed(4):(pmAnt??+p.toFixed(4))}
+    delete x._pmAntes;delete x._pmInformado}
+  // cotas que recebem o rendimento pago no mês ym (AAAA-MM): compras feitas nesse mês ou depois ainda não recebem
+  const cotasEm=(x,ym)=>x.cotas-C.movs.filter(m=>m.tk===x.tk&&m.data.slice(0,7)>=ym).reduce((a,m)=>a+m.cotas,0);
   const MES=["jan","fev","mar","abr","mai","jun","jul","ago","set","out","nov","dez"];
   function drawDy(){
-    const hoje=new Date(),meses=Array.from({length:12},(_,i)=>{const d=new Date(hoje.getFullYear(),hoje.getMonth()-11+i,1);return MES[d.getMonth()]+"/"+String(d.getFullYear()).slice(2)});
+    const hoje=new Date(),dts=Array.from({length:12},(_,i)=>new Date(hoje.getFullYear(),hoje.getMonth()-11+i,1)),
+      meses=dts.map(d=>MES[d.getMonth()]+"/"+String(d.getFullYear()).slice(2)),yms=dts.map(d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0"));
     const H=D.rendimentos||{},tot=Array(12).fill(0);let soma12=0,valor=0,custo=0;
     const linhas=C.itens.map(x=>{const h=(H[x.tk]||[]).slice(0,12),n=h.length,p=preco(x.tk);
       const serie=Array(12).fill(null);h.forEach((v,i)=>{serie[11-i]=v});
-      const porCota=h.reduce((a,v)=>a+v,0),ano=n?porCota*12/n:NaN,receb=ok(ano)?ano*x.cotas:NaN;
-      serie.forEach((v,i)=>{if(ok(v))tot[i]+=v*x.cotas});
-      if(ok(receb)){soma12+=receb;if(ok(p))valor+=p*x.cotas;if(ok(+x.pm)&&x.pm>0)custo+=x.pm*x.cotas}
+      const porCota=h.reduce((a,v)=>a+v,0),ano=n?porCota*12/n:NaN;
+      let rec=0;serie.forEach((v,i)=>{if(ok(v)){const q=Math.max(0,cotasEm(x,yms[i]));tot[i]+=v*q;rec+=v*q}});
+      const receb=n?rec*12/n:NaN;
+      // DY realizado sobre as cotas médias do período: compras recentes não diluem o DY dos meses em que ainda não existiam
+      const qMed=n?serie.reduce((a,v,i)=>a+(ok(v)?Math.max(0,cotasEm(x,yms[i])):0),0)/n:0;
+      if(ok(receb)){soma12+=receb;if(ok(p))valor+=p*qMed;if(ok(+x.pm)&&x.pm>0)custo+=x.pm*qMed}
       return{tk:x.tk,serie,n,cotas:x.cotas,ano,receb,dy:ok(p)&&ok(ano)?ano/p:NaN,yoc:ok(+x.pm)&&x.pm>0&&ok(ano)?ano/x.pm:NaN}});
-    $("dyKpis").innerHTML=[["Renda em 12 meses",fR(soma12)],["Média por mês",fR(soma12/12)],["DY sobre o preço atual",valor?fP(soma12/valor,2):"–"],["DY sobre o preço médio",custo?fP(soma12/custo,2):"–"]]
+    const proj=C.itens.reduce((a,x)=>{const r=renda(x.tk);return a+(ok(r)?r*x.cotas*12:0)},0),vAtual=C.itens.reduce((a,x)=>{const p=preco(x.tk);return a+(ok(p)?p*x.cotas:0)},0);
+    $("dyKpis").innerHTML=[["Renda recebida em 12 meses",fR(soma12)],["Média por mês",fR(soma12/12)],["DY sobre o preço atual",valor?fP(soma12/valor,2):"–"],["DY sobre o preço médio",custo?fP(soma12/custo,2):"–"],["Renda projetada, próximos 12 meses",fR(proj)],["DY projetado",vAtual?fP(proj/vAtual,2):"–"]]
       .map(([a,b],i)=>'<div class="kpi'+(i?'':' main')+'"><span class="label">'+a+'</span><span class="v">'+b+'</span></div>').join("");
     const mx=Math.max(...tot,1);
     $("dyBars").innerHTML=tot.map((v,i)=>'<div title="'+meses[i]+': '+fR(v)+'"><span>'+(v?fN(v,0):"")+'</span><i style="height:'+(v/mx*100).toFixed(1)+'%"></i><span>'+meses[i]+'</span></div>').join("");
@@ -342,8 +357,12 @@ render();
         '<td>'+(l.n?fR(l.ano):'<span class="hint">sem histórico</span>')+'</td><td>'+fR(l.receb)+'</td><td>'+fP(l.dy,2)+'</td><td>'+fP(l.yoc,2)+'</td></tr>'}).join("")+
         '<tr class="tot"><td class="txt">Carteira</td><td></td>'+tot.map(v=>'<td>'+(v?fN(v,2):'–')+'</td>').join("")+'<td></td><td>'+fR(soma12)+'</td><td>'+(valor?fP(soma12/valor,2):'–')+'</td><td>'+(custo?fP(soma12/custo,2):'–')+'</td></tr>'
       :'<tr><td class="txt" colspan="18">Adicione fundos na aba Minha carteira.</td></tr>')+'</tbody>'}
+  function drawMov(){const m=[...C.movs].reverse();
+    $("tMov").innerHTML='<thead><tr><th class="txt">Data</th><th class="txt">Fundo</th><th class="txt">Tipo</th><th>Cotas</th><th>Preço do dia</th><th>Valor</th></tr></thead><tbody>'+
+      (m.length?m.map(x=>'<tr><td class="txt">'+esc(x.data.split("-").reverse().join("/"))+'</td><td class="txt">'+esc(x.tk)+'</td><td class="txt">'+(x.cotas>0?'<span class="buy">Compra</span>':'<span class="sell">Venda</span>')+'</td><td>'+fN(Math.abs(x.cotas),0)+'</td><td>'+fR(x.preco)+'</td><td>'+fR(ok(x.preco)?Math.abs(x.cotas)*x.preco:NaN)+'</td></tr>').join("")
+      :'<tr><td class="txt" colspan="6">Nenhuma movimentação desde que o registro começou. Cada mudança de cotas a partir de agora entra aqui.</td></tr>')+'</tbody>'}
   function draw(){
-    drawDy();
+    drawDy();drawMov();
     const P=plano(),inv=C.itens.reduce((a,x)=>a+(ok(+x.pm)?x.cotas*x.pm:0),0),rm=P.it.reduce((a,x)=>a+(ok(renda(x.tk))?x.cotas*renda(x.tk):0),0);
     $("ctKpis").innerHTML=[["Valor atual",fR(P.tot)],["Custo (preço médio)",inv?fR(inv):"–"],["Resultado",inv?(P.tot>=inv?"+":"")+fP(P.tot/inv-1):"–"],["Renda mensal estimada",fR(rm)],["DY da carteira",P.tot?fP(rm*12/P.tot):"–"]]
       .map(([a,b],i)=>'<div class="kpi'+(i?'':' main')+'"><span class="label">'+a+'</span><span class="v">'+b+'</span></div>').join("");
@@ -367,13 +386,15 @@ render();
       :'<tr><td class="txt" colspan="11">Nenhum fundo ainda. Adicione o primeiro no formulário acima.</td></tr>')+'</tbody>'}
   $("ctForm").addEventListener("submit",e=>{e.preventDefault();const tk=$("ctTk").value.trim().toUpperCase(),q=Math.max(0,Math.round(+$("ctQt").value||0));
     if(!/^[A-Z]{4}\d{2}[A-Z]?$/.test(tk)){$("ctSave").textContent="Código inválido.";return}
-    const pm=parseFloat($("ctPm").value),al=parseFloat($("ctAl").value),i=C.itens.findIndex(x=>x.tk===tk);
-    const novo={tk,cotas:q,pm:ok(pm)?pm:(i>=0?C.itens[i].pm:null),alvo:ok(al)?al:(i>=0?C.itens[i].alvo:null)};
+    const pm=parseFloat($("ctPm").value),al=parseFloat($("ctAl").value),i=C.itens.findIndex(x=>x.tk===tk),antes=i>=0?C.itens[i].cotas:0;
+    const novo={tk,cotas:q,pm:ok(pm)?pm:(i>=0?C.itens[i].pm:null),alvo:ok(al)?al:(i>=0?C.itens[i].alvo:null),_pmAntes:i>=0?C.itens[i].pm:null,_pmInformado:ok(pm)};
+    movimentar(novo,antes);
     if(i>=0)C.itens[i]=novo;else C.itens.push(novo);
     $("ctForm").reset();salvar();draw()});
   $("tCart").addEventListener("change",e=>{const inp=e.target.closest("input[data-k]");if(!inp)return;const tk=inp.closest("tr").dataset.ct,x=C.itens.find(y=>y.tk===tk);if(!x)return;
-    const v=parseFloat(inp.value);x[inp.dataset.k]=inp.dataset.k==="cotas"?Math.max(0,Math.round(v||0)):(inp.value.trim()===""||!ok(v)?null:v);salvar();draw()});
-  $("tCart").addEventListener("click",e=>{const b=e.target.closest("[data-rm]");if(!b)return;const tk=b.closest("tr").dataset.ct;C.itens=C.itens.filter(x=>x.tk!==tk);salvar();draw()});
+    const v=parseFloat(inp.value),antes=x.cotas;x[inp.dataset.k]=inp.dataset.k==="cotas"?Math.max(0,Math.round(v||0)):(inp.value.trim()===""||!ok(v)?null:v);
+    if(inp.dataset.k==="cotas"){x._pmAntes=x.pm;x._pmInformado=false;movimentar(x,antes)}salvar();draw()});
+  $("tCart").addEventListener("click",e=>{const b=e.target.closest("[data-rm]");if(!b)return;const tk=b.closest("tr").dataset.ct,x=C.itens.find(y=>y.tk===tk);if(x&&x.cotas)C.movs.push({data:hojeISO(),tk,cotas:-x.cotas,preco:ok(preco(tk))?preco(tk):null});C.itens=C.itens.filter(y=>y.tk!==tk);salvar();draw()});
   ["ctAp","ctVd"].forEach(id=>$(id).addEventListener("input",draw));
   draw();
 })();
