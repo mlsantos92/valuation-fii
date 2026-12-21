@@ -1,12 +1,12 @@
 {
   "status": "ok",
   "fonte": "yahoo",
-  "aviso_brapi": "HTTP 429 {\"error\":true,\"message\":\"Limite mensal de 1.000 requisições atingido no plano Gratuito. 5.691 chamadas suas já foram recusadas neste ciclo. A cota considera os últimos 30 dias e é recalculada",
+  "aviso_brapi": "HTTP 429 {\"error\":true,\"message\":\"Limite mensal de 1.000 requisições atingido no plano Gratuito. 3.906 chamadas suas já foram recusadas neste ciclo. A cota considera os últimos 30 dias e é recalculada",
   "consultados": 484,
   "todos": true,
-  "com_cotacao": 418,
+  "com_cotacao": 409,
   "liquidos": 97,
   "sem_cotacao_liquidos": 1,
   "data_mais_recente": "2026-12-18",
-  "gerado_em": "2026-12-18 22:06"
+  "gerado_em": "2026-12-21 17:22"
 }
