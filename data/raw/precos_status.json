@@ -4,9 +4,9 @@
   "aviso_brapi": "HTTP 429 {\"error\":true,\"message\":\"Limite mensal de 1.000 requisições atingido no plano Gratuito. 3.460 chamadas suas já foram recusadas neste ciclo. A cota considera os últimos 30 dias e é recalculada",
   "consultados": 484,
   "todos": true,
-  "com_cotacao": 419,
+  "com_cotacao": 418,
   "liquidos": 97,
   "sem_cotacao_liquidos": 1,
   "data_mais_recente": "2026-12-22",
-  "gerado_em": "2026-12-22 23:01"
+  "gerado_em": "2026-12-23 15:02"
 }
