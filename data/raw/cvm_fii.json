@@ -1,6 +1,6 @@
 {
  "fonte": "CVM, dados abertos: informe mensal de FII",
- "gerado_em": "2026-12-26",
+ "gerado_em": "2026-12-28",
  "fundos": {
   "AAZQ11": {
    "cnpj": "44.625.826/0001-11",
@@ -4212,8 +4212,8 @@
    "cnpj": "21.500.500/0001-62",
    "nome": "OMNI MALLS FII",
    "data_referencia": "2026-11-01",
-   "vp_cota": 180.190156,
-   "patrimonio": 689495831.88,
+   "vp_cota": 180.196235,
+   "patrimonio": 689519091.19,
    "cotas": 3826490.0,
    "rendimentos": [
     1.522201,
@@ -4221,9 +4221,9 @@
     1.269001,
     0.030534,
     1.245851,
-    0.010631
+    1.320658
    ],
-   "rendimento_mediana_3m": 0.0305342772,
+   "rendimento_mediana_3m": 1.245850855118,
    "fatia_cri_cra_lci": 0.0
   },
   "IRDM11": {
@@ -9494,17 +9494,18 @@
    "cnpj": "28.757.546/0001-00",
    "nome": "XP MALLS FII",
    "data_referencia": "2026-11-01",
-   "vp_cota": 104.7579,
-   "patrimonio": 7109211779.28,
+   "vp_cota": 105.274534,
+   "patrimonio": 7144272261.67,
    "cotas": 67863252.0,
    "rendimentos": [
     0.628868,
     1.095635,
     0.939955,
-    0.483499
+    0.483499,
+    1.183812
    ],
    "rendimento_mediana_3m": 0.9399547064249999,
-   "fatia_cri_cra_lci": 0.017272963960319045
+   "fatia_cri_cra_lci": 0.017090173758546292
   },
   "XPSF11": {
    "cnpj": "30.983.020/0001-90",
