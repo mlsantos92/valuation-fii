@@ -2,11 +2,11 @@
   "status": "ok",
   "fonte": "brapi",
   "aviso_brapi": null,
-  "consultados": 97,
-  "todos": false,
+  "consultados": 484,
+  "todos": true,
   "com_cotacao": 436,
   "liquidos": 97,
   "sem_cotacao_liquidos": 1,
-  "data_mais_recente": "2026-12-28",
-  "gerado_em": "2026-12-29 01:10"
+  "data_mais_recente": "2026-12-29",
+  "gerado_em": "2026-12-29 16:00"
 }
