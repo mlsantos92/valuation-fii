@@ -1,12 +1,12 @@
 {
-  "atualizadoEm": "28/12/2026",
+  "atualizadoEm": "29/12/2026",
   "fonte": "Tesouro Transparente",
   "ipca": {
     "nome": "Tesouro IPCA+ 2032",
-    "taxa": 0.0736
+    "taxa": 0.0742
   },
   "pre": {
     "nome": "Tesouro Prefixado 2029",
-    "taxa": 0.1343
+    "taxa": 0.1349
   }
 }
