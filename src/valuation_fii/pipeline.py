@@ -13,11 +13,11 @@ from .risco import RISCO_PADRAO, ajuste_risco, haircut, mediana
 
 PERIODO_PADRAO = 10
 CAP_PADRAO = 0.09
-TAXA_SENS_BASE = 0.11   # matriz de sensibilidade: 10,5% / 11% / 11,5% (como na planilha original)
 LIQ_CORTE = 1e6
 
 
-def taxas_sensibilidade(base: float = TAXA_SENS_BASE) -> list[float]:
+def taxas_sensibilidade(base: float) -> list[float]:
+    """Taxa central e 0,5 p.p. para baixo e para cima."""
     return [base - fcd.PASSO, base, base + fcd.PASSO]
 
 
@@ -26,13 +26,13 @@ def taxa_basica(tesouro: dict) -> float:
     return (tesouro["ipca"]["taxa"] + tesouro["pre"]["taxa"]) / 2
 
 
-def avaliar(fundos: pd.DataFrame | None = None, cfg: dict | None = None, taxa_sens: float = TAXA_SENS_BASE,
+def avaliar(fundos: pd.DataFrame | None = None, cfg: dict | None = None, taxa_sens: float | None = None,
             risco: dict = RISCO_PADRAO) -> pd.DataFrame:
     fundos = carregar_fundos() if fundos is None else fundos
     cfg = carregar_config() if cfg is None else cfg
     premios, hist = cfg["premios"], cfg["hist"].get("fundos", {})
     base = taxa_basica(cfg["tesouro"])
-    taxas = taxas_sensibilidade(taxa_sens)
+    taxas = taxas_sensibilidade(base if taxa_sens is None else taxa_sens)  # a faixa acompanha o Tesouro
 
     setores = {tk: (cfg["premissas"].get(tk, {}).get("setor") or setor_automatico(f, premios)) for tk, f in fundos.iterrows()}
     papel = [f.dy_12m for tk, f in fundos.iterrows() if not f.motivo_exclusao and ok(f.dy_12m) and 0 < f.dy_12m <= 0.4

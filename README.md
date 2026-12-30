@@ -89,7 +89,8 @@ $$VJ = \sum_{t=1}^{n} \frac{12d}{(1+r)^t} + \frac{12d / c}{(1+r)^n}$$
 
 **Faixa de preço justo**
 - Vai do mínimo ao máximo de uma matriz 3×3.
-- As colunas são as taxas de 10,5%, 11% e 11,5%, cada uma × (1 + prêmio).
+- As colunas são a taxa básica −0,5 p.p., a taxa básica e a taxa básica +0,5 p.p., cada uma × (1 + prêmio).
+- A taxa básica muda todo dia útil, com as taxas do Tesouro Transparente. Até 29/12/2026, a coluna central era 11% fixo.
 - As linhas são o CAP de saída −0,5 p.p., o CAP e o CAP +0,5 p.p.
 
 **Ranking**

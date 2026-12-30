@@ -66,7 +66,7 @@ def test_paridade_com_painel_original():
     cfg = carregar_config()
     cfg["shopping"] = {}  # o painel original não separava shoppings premium
     cfg["cvm"] = {}       # nem conferia com a CVM
-    py = avaliar(cfg=cfg)
+    py = avaliar(cfg=cfg, taxa_sens=0.11)  # o painel original usava 11% fixo na faixa
     assert set(js) == set(py.index)
     for tk, r in js.items():
         p = py.loc[tk]

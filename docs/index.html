@@ -194,7 +194,7 @@ a{color:var(--accent)}
       <li><b>Taxa de desconto</b> = taxa básica × (1 + prêmio). A taxa básica é a média do Tesouro IPCA+ e do Prefixado mais curtos; o prêmio é o do setor ou o ajuste de risco do fundo (vacância, saúde), o que for maior.</li>
       <li><b>Shoppings</b>: premium (alto padrão, classes A e B) com prêmio de 3% e geral com 10%. Carteira mista recebe a média ponderada pela fatia premium do NOI (<code>data/raw/shopping_premium.json</code>).</li>
       <li><b>Rendimento</b> = média dos últimos 12 pagamentos menos um desvio padrão da oscilação até a mediana.</li>
-      <li><b>Faixa de preço justo</b>: matriz de taxas 10,5% / 11% / 11,5% (cada uma × (1 + prêmio)) por CAP de saída ±0,5 p.p.</li>
+      <li><b>Faixa de preço justo</b>: matriz com a taxa básica (média do Tesouro IPCA+ e do Prefixado, atualizada todo dia útil) e ±0,5 p.p. (cada uma × (1 + prêmio)) por CAP de saída ±0,5 p.p.</li>
       <li><b>Conferência</b>: o rendimento é comparado com a Status Invest e com o informe mensal que o fundo entrega à CVM (dados abertos, fonte oficial). Se a CVM confirma o rendimento, uma divergência com a Status Invest deixa de valer; se a CVM contradiz e a Status Invest não confirma, o fundo fica fora do ranking.</li>
       <li><b>Ranking</b>: fundos com preço abaixo do mínimo da faixa, dados conferidos com a Status Invest e a CVM e saúde diferente de Alerta, ordenados pelo desconto.</li>
     </ul>
@@ -274,7 +274,7 @@ function val(){
   fx.rows.forEach((x,i)=>{const X=pl+i*bw+bw*.18,w=bw*.64,rv=x.vp-x.saida;g+='<rect x="'+X+'" y="'+y(rv)+'" width="'+w+'" height="'+(y(0)-y(rv))+'" fill="var(--bar)" rx="2"><title>Ano '+x.t+': '+fR(rv)+'</title></rect>';if(x.saida)g+='<rect x="'+X+'" y="'+y(x.vp)+'" width="'+w+'" height="'+(y(rv)-y(x.vp))+'" fill="var(--bar2)" rx="2"><title>Saída: '+fR(x.saida)+'</title></rect>';g+='<text x="'+(X+w/2)+'" y="'+(H-6)+'" text-anchor="middle">'+x.t+'</text>'});
   $("chart").innerHTML='<div class="label" style="margin-bottom:6px">Valor presente por ano · cenário base (renda e, no último ano, saída)</div><div style="overflow-x:auto"><svg viewBox="0 0 '+W+' '+H+'" width="100%" style="min-width:420px">'+g+'</svg></div>';
   $("tFluxo").innerHTML='<thead><tr><th>Ano</th><th>Renda</th><th>Valor presente</th></tr></thead><tbody>'+fx.rows.map(x=>'<tr><td>'+x.t+'</td><td>'+fR(x.renda)+'</td><td>'+fR(x.vp)+'</td></tr>').join("")+'<tr><td class="txt"><b>Valor justo</b></td><td></td><td><b>'+fR(fx.tot)+'</b></td></tr></tbody>';
-  const tx=[.105,.11,.115];
+  const tx=[base-.005,base,base+.005];
   $("tSens").innerHTML='<thead><tr><th>CAP \\ taxa</th>'+tx.map(t=>'<th>'+fP(t)+'</th>').join("")+'</tr></thead><tbody>'+[c-.005,c,c+.005].map((cc,i)=>'<tr><td>'+fP(cc,2)+'</td>'+tx.map((t,j)=>'<td class="'+(i===1&&j===1?'c':'')+'">'+fR(fluxo(d,t*(1+pr),n,cc).tot)+'</td>').join("")+'</tr>').join("")+'</tbody>';
 }
 ["per","cap","pre"].forEach(id=>$(id).addEventListener("input",val));
